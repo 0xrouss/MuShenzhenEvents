@@ -111,6 +111,165 @@
   background: var(--green);
 }
 
+.mapFrame {
+  position: relative;
+  isolation: isolate;
+  block-size: clamp(18rem, 40vw, 25rem);
+  margin-block-end: 1.125rem;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-muted);
+}
+
+.mapCanvas:global(.leaflet-container) {
+  block-size: 100%;
+  outline-offset: -3px;
+  background: var(--surface-muted);
+  font-family: inherit;
+}
+
+@media (pointer: coarse) {
+  /* Keep page scrolling available when a tap re-enables map dragging. */
+  .mapCanvas:global(.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom) {
+    touch-action: pan-x pan-y;
+  }
+}
+
+.mapCanvas:global(.leaflet-container) :global(.leaflet-control-attribution) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mapCanvas:global(.leaflet-container) :global(.leaflet-control-attribution) a {
+  color: var(--link);
+}
+
+.mapControls {
+  position: absolute;
+  z-index: 1000;
+  inset-block-start: 0.65rem;
+  inset-inline-end: 0.65rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mapControls button, .mapPlaceClose {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mapControls button {
+  inline-size: 40px;
+  block-size: 40px;
+  box-shadow: 0 1px 4px #182a2326;
+}
+
+.mapControls button:hover, .mapPlaceClose:hover {
+  background: var(--surface-hover);
+}
+
+.mapPin {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.mapPin::before, .mapPin::after {
+  grid-area: 1 / 1;
+  content: "";
+}
+
+.mapPin::before {
+  inline-size: 20px;
+  block-size: 20px;
+  rotate: -45deg;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 2px;
+  background: #183d30;
+  box-shadow: 0 1px 4px #182a2366;
+}
+
+.mapPin::after {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: white;
+}
+
+.mapCanvas .mapCluster {
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  background: #183d30;
+  box-shadow: 0 1px 5px #182a2366;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.mapPin:focus-visible, .mapCluster:focus-visible {
+  outline-color: #1e674a;
+}
+
+.mapCanvas :global(.leaflet-popup-content-wrapper), .mapCanvas :global(.leaflet-popup-tip) {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.mapCanvas :global(.leaflet-popup-content-wrapper) {
+  border-radius: 12px;
+}
+
+.mapCanvas :global(.leaflet-popup-content) {
+  margin: 0;
+}
+
+.mapPlace {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.16rem;
+  padding: 0.75rem 2.4rem 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.mapPlace span {
+  color: var(--muted);
+}
+
+.mapCanvas .mapPlace a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 28px;
+  color: var(--link);
+  font-weight: 630;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mapPlaceClose {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  inline-size: 27px;
+  block-size: 27px;
+  border-color: transparent;
+  font-size: 1.12rem;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
@@ -296,6 +455,20 @@
 }
 
 @media (forced-colors: active) {
+  .mapPin::before, .mapCanvas .mapCluster {
+    border-color: ButtonBorder;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+
+  .mapPin::after {
+    background: ButtonText;
+  }
+
+  .mapPin:focus-visible, .mapCluster:focus-visible {
+    outline-color: Highlight;
+  }
+
   .categories a[aria-current] {
     border-color: Highlight;
     color: LinkText;

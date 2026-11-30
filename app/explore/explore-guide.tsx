@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowUpRight, Check, CircuitBoard, Clock3, Compass, Landmark, MapPin, Trees, Utensils, Waves } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
+import { useMemo } from "react";
 import { amapSearchUrl } from "../../lib/amap";
 import { useLanguage } from "../language-provider";
 import { categories, categoryLabels, type Category } from "./categories";
@@ -12,11 +14,18 @@ import styles from "./explore.module.css";
 
 const categoryIcons = { all: Compass, outdoors: Trees, culture: Landmark, food: Utensils, tech: CircuitBoard, coast: Waves };
 const filters = ["all", ...categories] as const;
+const ExploreMap = dynamic(() => import("./explore-map").then((mod) => mod.ExploreMap), {
+  ssr: false,
+  loading: () => <div className={styles.mapFrame} aria-hidden="true" />,
+});
 
 export function ExploreGuide({ category }: { category?: Category }) {
   const { language } = useLanguage();
   const text = guideText[language];
-  const places = category ? recommendations.filter((place) => place.category === category) : recommendations;
+  const places = useMemo(
+    () => category ? recommendations.filter((place) => place.category === category) : recommendations,
+    [category],
+  );
 
   return (
     <main id="main-content" className="shell main-content" tabIndex={-1}>
@@ -61,6 +70,8 @@ export function ExploreGuide({ category }: { category?: Category }) {
             })}
           </ul>
         </nav>
+
+        {places.length > 0 && <ExploreMap places={places} language={language} />}
 
         <ul className={styles.grid} role="list">
           {places.map((place) => {

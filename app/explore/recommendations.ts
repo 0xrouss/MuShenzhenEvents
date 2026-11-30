@@ -36,23 +36,26 @@ export const guideText = {
   },
 };
 
-type Recommendation = {
+export type Recommendation = {
   id: string;
   category: Category;
   name: LocalizedText;
   district: LocalizedText;
   duration: LocalizedText;
   description: LocalizedText;
+  coordinates: [latitude: number, longitude: number];
   mapQuery?: string;
   source: string;
 };
 
+// Amap points of interest converted from GCJ-02 to WGS84.
 export const recommendations: readonly Recommendation[] = [
   {
     id: "oct-loft",
     category: "culture",
     name: { en: "OCT-LOFT", zh: "华侨城创意文化园" },
     district: { en: "Nanshan", zh: "南山区" },
+    coordinates: [22.540251, 113.988511], // Amap B02F37UD4F
     duration: { en: "45–90 min", zh: "45–90 分钟" },
     description: {
       en: "Duck into galleries in converted factories and stop for coffee on Enping Street. The muShenzhen hub is in the north section of the park.",
@@ -65,6 +68,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "outdoors",
     name: { en: "Shenzhen Bay Park", zh: "深圳湾公园" },
     district: { en: "Nanshan / Futian", zh: "南山区／福田区" },
+    coordinates: [22.524432, 113.990033], // D2 metro exit, Amap BX10021864
     duration: { en: "1–2 hr", zh: "1–2 小时" },
     description: {
       en: "Take Line 9 to Shenzhen Bay Park and follow the waterfront west toward Houhai. Go in the late afternoon for softer light over the bay.",
@@ -77,6 +81,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "food",
     name: { en: "Dongmen Ding Food Street", zh: "东门町美食街" },
     district: { en: "Luohu", zh: "罗湖区" },
+    coordinates: [22.547189, 114.113958], // Amap B02F38IU9M
     duration: { en: "1–2 hr", zh: "1–2 小时" },
     description: {
       en: "Go with a friend and share your way through the stalls. Look for oyster omelets, ginger pork trotters, and buffalo-milk desserts.",
@@ -89,6 +94,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "culture",
     name: { en: "Nantou Ancient Town", zh: "南头古城" },
     district: { en: "Nanshan", zh: "南山区" },
+    coordinates: [22.546067, 113.916569], // Amap B02F37U89L
     duration: { en: "2–3 hr", zh: "2–3 小时" },
     description: {
       en: "Enter through the old South Gate, then turn down the side lanes for small exhibitions, design shops, and cafés.",
@@ -101,6 +107,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "tech",
     name: { en: "Huaqiangbei Electronics Markets", zh: "华强北电子市场" },
     district: { en: "Futian", zh: "福田区" },
+    coordinates: [22.544114, 114.082384], // SEG Electronics Market, Amap B02F38ZS3U
     duration: { en: "2–3 hr", zh: "2–3 小时" },
     description: {
       en: "Start at SEG Electronics Market for components, then browse the gadgets in nearby malls. Bring a part number if you have something specific in mind.",
@@ -114,6 +121,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "coast",
     name: { en: "Dameisha Beach Park", zh: "大梅沙海滨公园" },
     district: { en: "Yantian", zh: "盐田区" },
+    coordinates: [22.595240, 114.303106], // Amap B02F3001AA
     duration: { en: "Half day", zh: "半天" },
     description: {
       en: "Take Line 8 to Dameisha for a sandy beach backed by hills. Leave time for a walk along the Yantian seafront, too.",
@@ -126,6 +134,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "culture",
     name: { en: "Dafen Oil Painting Village", zh: "大芬油画村" },
     district: { en: "Longgang", zh: "龙岗区" },
+    coordinates: [22.612356, 114.131155], // Amap B02F37VM2F
     duration: { en: "2–3 hr", zh: "2–3 小时" },
     description: {
       en: "Browse painting workshops in the lanes and see what’s on at Dafen Art Museum. Ask a studio about a short painting session if you’d like to try it yourself.",
@@ -138,6 +147,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "food",
     name: { en: "Shuiwei 1368", zh: "水围1368文化街区" },
     district: { en: "Futian", zh: "福田区" },
+    coordinates: [22.521894, 114.056888], // Amap B0FFLCYPF7
     duration: { en: "1–2 hr", zh: "1–2 小时" },
     description: {
       en: "Come after dark for a late dinner or a drink. The alleys around the 1368 block are full of small restaurants, bars, and night-market stalls.",
@@ -150,6 +160,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "outdoors",
     name: { en: "Lianhua Hill Park", zh: "莲花山公园" },
     district: { en: "Futian", zh: "福田区" },
+    coordinates: [22.552144, 114.054799], // Kite Square, Amap B02F38OXYB
     duration: { en: "1–2 hr", zh: "1–2 小时" },
     description: {
       en: "Start near Kite Square and head up to the summit plaza for a view of the Civic Center framed by Futian’s towers.",
@@ -162,6 +173,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "coast",
     name: { en: "Dapeng Fortress", zh: "大鹏所城" },
     district: { en: "Dapeng New Area", zh: "大鹏新区" },
+    coordinates: [22.596944, 114.508866], // South gate, Amap B02F37VP4B
     duration: { en: "Full day", zh: "一天" },
     description: {
       en: "Walk through the south gate and explore the lanes of this Ming-era coastal garrison. Pair it with a seaside stop at nearby Jiaochangwei.",
@@ -174,6 +186,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "tech",
     name: { en: "OH Bay", zh: "欢乐港湾" },
     district: { en: "Bao’an", zh: "宝安区" },
+    coordinates: [22.547600, 113.878837], // Amap B0GDFSX0T6
     duration: { en: "2–3 hr", zh: "2–3 小时" },
     description: {
       en: "Browse the open-air shopping complex, then walk the Bao’an waterfront to the Bay Glory Ferris wheel. Time the ride for sunset if the sky is clear.",
@@ -186,6 +199,7 @@ export const recommendations: readonly Recommendation[] = [
     category: "outdoors",
     name: { en: "Wutong Mountain", zh: "梧桐山" },
     district: { en: "Luohu", zh: "罗湖区" },
+    coordinates: [22.582309, 114.214500], // Summit, Amap B0HGD77THA
     duration: { en: "Half day", zh: "半天" },
     description: {
       en: "Set aside half a day for the steep forest hike toward Shenzhen’s highest summit. Check the park’s trail notices before picking a route.",
