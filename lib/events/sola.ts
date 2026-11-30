@@ -5,6 +5,9 @@ const SOLA_EVENTS_URL = "https://api.sola.day/api/v1/events";
 const GROUP_NAME = "mushenzhen";
 const publicVisibilities = new Set(["normal", "open_registration"]);
 const testListingIds = new Set(["3n37ijqhrbsmc", "3n3ch32e2d37z"]);
+const publishedVenueById = new Map([
+  ["3n3bnq6otvqyt", "OCT-LOFT Creative Cultural Park, Shenzhen"], // Area in the public Future Human Lab listing
+]);
 
 type SolaEvent = {
   id: string;
@@ -72,7 +75,7 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
         endAt: new Date(event.end_time).toISOString(),
         allDay: false,
         status,
-        location: location || null,
+        location: location || publishedVenueById.get(event.id) || null,
         ...(address && { mapLocation: { address } }),
         imageUrl: event.image_url?.startsWith("https://") ? event.image_url : null,
         url: `https://sola.day/event/detail/${encodeURIComponent(event.id)}`,

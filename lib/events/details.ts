@@ -12,10 +12,10 @@ type Description = {
   translated: boolean;
 };
 
-const getNewListingText = unstable_cache(
-  async (source: EventSource, url: string) => localizeListingText(await fetchOriginalListingText({ source, url })),
+const getListingText = unstable_cache(
+  async (source: EventSource, url: string) => fetchOriginalListingText({ source, url }),
   ["mushenzhen-event-details"],
-  { revalidate: 3_600 },
+  { revalidate: 300 },
 );
 
 export const getEventDetails = cache(async (id: string) => {
@@ -32,14 +32,11 @@ export const getEventDetails = cache(async (id: string) => {
 
   const originals = (await Promise.all(event.listings.map(async ({ id, source, url }) => {
     let record = archive[url];
-    if (record?.original.imageUrl === undefined) {
-      try {
-        const fresh = await getNewListingText(source, url);
-        const { imageUrl, images } = fresh.original;
-        record = record ? { ...record, original: { ...record.original, imageUrl, images } } : fresh;
-      } catch (error) {
-        console.error(`Failed to load listing details for ${id}`, error);
-      }
+    try {
+      const original = await getListingText(source, url);
+      record = localizeListingText(original, record);
+    } catch (error) {
+      console.error(`Failed to load listing details for ${id}`, error);
     }
     return record ? { id, source, url, ...record } : null;
   }))).filter((record) => record !== null);

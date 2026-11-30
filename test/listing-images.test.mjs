@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { fetchOriginalListingText } from "../lib/events/listing-text.ts";
 
 test("Luma reads the published cover and deduplicates resized copies of attached images", async ({ mock }) => {
-  const cover = "https://images.lumacdn.com/uploads/cover.jpg";
+  const cover = "https://images.lumacdn.com/api-uploads/cover.jpg";
   const photo = "https://images.lumacdn.com/uploads/photo.png";
   const nextData = {
     props: { pageProps: { initialData: { data: {

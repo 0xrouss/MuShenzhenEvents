@@ -1,4 +1,4 @@
-import type { EventSource } from "./types";
+import type { CalendarEvent, EventSource } from "./types";
 
 export type OriginalListingText = {
   title: string;
@@ -16,8 +16,8 @@ export function listingImageUrl(value: unknown): string | null {
 
   if (image.hostname === "images.lumacdn.com") {
     // Luma also embeds resized versions of the same upload in descriptions.
-    image.pathname = image.pathname.replace(/^\/cdn-cgi\/image\/[^/]+(?=\/(?:uploads|event-social)\/)/, "");
-    if (!/^\/(?:uploads|event-social)\/.+/.test(image.pathname)) return null;
+    image.pathname = image.pathname.replace(/^\/cdn-cgi\/image\/[^/]+(?=\/(?:uploads|api-uploads|event-social)\/)/, "");
+    if (!/^\/(?:uploads|api-uploads|event-social)\/.+/.test(image.pathname)) return null;
   } else if (image.hostname !== "datastore.sola.day" || image.pathname === "/") {
     return null;
   }
@@ -32,7 +32,20 @@ export function listingImages(values: unknown[]): string[] {
 }
 
 type LumaDescriptionNode = { type?: string; attrs?: { src?: unknown }; content?: LumaDescriptionNode[] };
-type LumaPageData = { event?: { cover_url?: unknown }; description_mirror?: LumaDescriptionNode };
+type LumaPageData = {
+  event?: { api_id?: unknown; cover_url?: unknown; visibility?: unknown };
+  description_mirror?: LumaDescriptionNode;
+};
+type LumaEventData = {
+  "@type"?: string | string[];
+  name?: unknown;
+  description?: unknown;
+  image?: unknown;
+  startDate?: string;
+  endDate?: string;
+  eventStatus?: string;
+  location?: { "@type"?: string; name?: unknown };
+};
 
 function lumaPageData(markup: string): LumaPageData | undefined {
   const script = markup.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
@@ -77,7 +90,11 @@ export async function fetchOriginalListingText({ source, url }: ListingReference
     };
   }
 
-  if (!["luma.com", "www.luma.com", "lu.ma"].includes(listing.hostname)) {
+  return (await fetchLumaListing(listing)).original;
+}
+
+async function fetchLumaListing(listing: URL) {
+  if (listing.protocol !== "https:" || !["luma.com", "www.luma.com", "lu.ma"].includes(listing.hostname)) {
     throw new Error("Invalid Luma event URL");
   }
 
@@ -91,17 +108,43 @@ export async function fetchOriginalListingText({ source, url }: ListingReference
   const markup = await response.text();
   const blocks = markup.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
   for (const [, block] of blocks) {
-    const event: { "@type"?: string | string[]; name?: unknown; description?: unknown; image?: unknown } = JSON.parse(block);
+    const event: LumaEventData = JSON.parse(block);
     if (!event["@type"]?.includes("Event") || typeof event.name !== "string") continue;
     const data = lumaPageData(markup);
     const coverImages = Array.isArray(event.image) ? event.image : [event.image];
-    return {
+    const original: OriginalListingText = {
       title: event.name,
       description: typeof event.description === "string" ? event.description : null,
       imageUrl: listingImageUrl(data?.event?.cover_url) ?? listingImages(coverImages)[0] ?? null,
       images: listingImages(lumaDescriptionImages(data?.description_mirror)),
     };
+    return { event, original, data };
   }
 
   throw new Error("Luma did not publish event description data");
+}
+
+export async function fetchPublicLumaEvent(url: string): Promise<CalendarEvent> {
+  const { event, original, data } = await fetchLumaListing(new URL(url));
+  const id = data?.event?.api_id;
+  const start = Date.parse(event.startDate ?? "");
+  const end = Date.parse(event.endDate ?? "");
+  if (data?.event?.visibility !== "public" || typeof id !== "string" || !/^evt-[a-z0-9]+$/i.test(id)
+    || !Number.isFinite(start) || !Number.isFinite(end) || end < start) {
+    throw new Error("Luma did not publish a valid public event schedule");
+  }
+
+  const venue = event.location?.["@type"] === "Place" ? event.location.name : null;
+  return {
+    id: `luma:${id}`,
+    source: "luma",
+    title: original.title,
+    startAt: new Date(start).toISOString(),
+    endAt: new Date(end).toISOString(),
+    allDay: false,
+    status: event.eventStatus === "https://schema.org/EventCancelled" ? "cancelled" : "scheduled",
+    location: typeof venue === "string" ? venue.trim() || null : null,
+    imageUrl: original.imageUrl ?? null,
+    url,
+  };
 }

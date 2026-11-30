@@ -26,10 +26,10 @@ Every event has `titles` and `locations` objects with English and Chinese versio
 
 ## Refresh event descriptions
 
-`data/event-text.json` holds the last imported original title, description, and image URLs for each listing, plus the selected English and Chinese text. The detail page shows a cover and any additional listing images, and labels translated descriptions. New listings can fetch their public details on demand.
+`data/event-text.json` holds the last imported original title, description, and image URLs for each listing, plus the selected English and Chinese text. Event detail pages fetch public listing text on demand and cache each fetch for five minutes. They use saved translations while the original description matches and can fall back to the archive when a listing is unavailable.
 
 With the app running locally, run `npm run sync:text` to refresh the archive. The import prepares small cover thumbnails from the providers’ image CDNs and saves them in `public/event-thumbnails` for the schedule. The importer keeps the saved translations for source text that matches the archive and retains the previous record if a listing fails to load.
 
 Event records have source-prefixed IDs, titles, UTC start and end timestamps, and links to the original listings. Display dates in `Asia/Shanghai`. The end timestamp of an all-day event is exclusive. Location and image URLs are nullable when the feed omits them. Luma’s calendar feed omits cover images and sends some multi-day events as all-day ranges. [Luma calendar feed documentation](https://help.luma.com/p/ical-syncing#multi-day-events)
 
-Luma’s broader The Mu calendar is filtered to listings starting during the November 29–December 18, 2026 program, listings titled with muShenzhen, and the organizer’s November 26 SOGOOD ride. The Sola import follows every page of the public muShenzhen group listing.
+Luma’s broader The Mu calendar is filtered to listings starting during the November 29–December 18, 2026 program, listings titled with muShenzhen, and the organizer’s November 26 SOGOOD ride. The import also reads the public Ralphthon Jam and Founders Breakfast listings linked by program organizers. The Sola import follows every page of the public muShenzhen group listing.

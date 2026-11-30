@@ -35,6 +35,30 @@ test("an interleaved description keeps each heading and its linked text in the r
   });
 });
 
+const refundNotice = "【**Refund deadline:** No refunds the day before the event.】\n\n【**退票提醒：活动前一天起不接受退款。**】";
+
+test("a Sola listing with only a refund notice has no event description", () => {
+  const original = { title: "Workshop", description: refundNotice };
+  const record = localizeListingText(original);
+
+  assert.equal(record.original.description, refundNotice);
+  assert.deepEqual(record.descriptions, { en: null, zh: null });
+});
+
+test("adding a platform refund notice preserves an existing event translation", () => {
+  const title = "Workshop";
+  const description = "Bring a project to share.";
+  const previous = {
+    ...localizeListingText({ title, description }),
+    descriptions: { en: description, zh: "带上你的项目来分享。" },
+    translated: ["zh"],
+  };
+  const record = localizeListingText({ title, description: `${refundNotice}\n\n${description}` }, previous);
+
+  assert.deepEqual(record.descriptions, previous.descriptions);
+  assert.deepEqual(record.translated, ["zh"]);
+});
+
 test("a venue keeps its room identifier and shared building in both languages", () => {
   assert.deepEqual(localizeLocation("A Big Event Space, muShenzhen Hub / muShenzhen Hub · A 大舞台"), {
     en: "A Big Event Space, muShenzhen Hub",

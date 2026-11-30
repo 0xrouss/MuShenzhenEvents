@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       new URL("https://images.lumacdn.com/uploads/**"),
+      new URL("https://images.lumacdn.com/api-uploads/**"),
       new URL("https://images.lumacdn.com/event-social/**"),
       new URL("https://datastore.sola.day/**"),
     ],

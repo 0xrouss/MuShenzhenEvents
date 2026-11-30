@@ -7,6 +7,7 @@ const confirmedPairs = new Map([
   ["sola:3n2yajazg3m3g", "luma:evt-2BfqezBKA0fEUjI"], // ClawCon Shenzhen
   ["sola:3n2ya76yc543g", "luma:evt-oXDaHN8ZYVjU1KA"], // Huaqiu on-device computing session
   ["sola:3n2ya76tarq3g", "luma:evt-OsGJ3CdtuFtxeHY"], // AI assurance workshop and panel
+  ["sola:3n32ef546rjfj", "luma:evt-BLs8e0GHr7G3HCq"], // Ralphthon DayDream
   ["sola:3n32efauvhufj", "luma:evt-HVj97mJTdyD9RHP"], // AAIF Shenzhen meetup
   ["sola:3n37bugfzrvrk", "sola:3n3hharnbaotc"], // Reissued Hong Lok Club Farm trip
 ]);

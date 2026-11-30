@@ -42,8 +42,11 @@ const chineseTitles: Record<string, string> = {
   "muShenzhen AI Week": "muShenzhen 人工智能周",
   "Inside the Shenzhen Robotics Ecosystem: Meet the Makers": "走进深圳机器人生态：与创客面对面",
   "Ralphthon DayDream 🍺 FREE beer + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream 🍺 免费啤酒及最高 8,000 美元 Dream-1 使用额度",
+  "Ralphthon DayDream ☕ FREE coffee + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream ☕ 免费咖啡及最高 8,000 美元 Dream-1 使用额度",
+  "Ralphthon Jam 🍺 FREE beer · 3-min demos · win Even Realities G2+R1": "Ralphthon Jam 🍺 免费啤酒 · 3 分钟项目演示 · 赢取 Even Realities G2 + R1",
   "AAIF Shenzhen x muShenzhen Meetup #2 & AAIF 1st 🎂": "AAIF 深圳 × muShenzhen 第 2 次聚会暨 AAIF 一周年 🎂",
   "Freedom Hour": "自由时光",
+  "Fountain Workshop": "Fountain 工作坊",
   "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
 };
 
@@ -81,11 +84,16 @@ const locationSelections: Record<string, LocalizedText> = {
     zh: "广东省深圳市南山区华侨城创意文化园，518053",
   },
   "华侨城创意文化园北区C2展厅": { en: "C2 Exhibition Hall, OCT-LOFT North, Shenzhen", zh: "深圳华侨城创意文化园北区 C2 展厅" },
+  "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen": {
+    en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
+    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
+  },
   "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen (深圳南山区华侨城创意文化园北区 C2 展厅)": {
     en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
     zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
   },
   "OCT-LOFT Creative Cultural Park, Shenzhen": { en: "OCT-LOFT Creative Cultural Park, Shenzhen", zh: "深圳华侨城创意文化园" },
+  "muShenzhen · OCT-LOFT, Shenzhen": { en: "muShenzhen · OCT-LOFT, Shenzhen", zh: "muShenzhen · 深圳华侨城创意文化园" },
   "Shenzhen, Guangdong Province, China": { en: "Shenzhen, Guangdong, China", zh: "中国广东省深圳市" },
   "Nanshan, Shenzhen, Guangdong Province, China": { en: "Nanshan District, Shenzhen, Guangdong, China", zh: "中国广东省深圳市南山区" },
   "Litchee Lab / Litchee Lab": { en: "Litchee Lab", zh: "南荔工坊" },
@@ -98,11 +106,11 @@ const locationSelections: Record<string, LocalizedText> = {
   "A 大舞台 / A Big event space · muShenzhen Hub": {
     en: "A Big Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · A 大舞台",
   },
-  "A 大舞台 / A Big event space": { en: "A Big Event Space", zh: "A 大舞台" },
+  "A 大舞台 / A Big event space": { en: "A Big Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · A 大舞台" },
   "B Small Event Space, muShenzhen Hub / muShenzhen Hub · B 小剧场": {
     en: "B Small Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · B 小剧场",
   },
-  "B 小剧场 / Small event space": { en: "B Small Event Space", zh: "B 小剧场" },
+  "B 小剧场 / Small event space": { en: "B Small Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · B 小剧场" },
   "B 小剧场 / Small event space · muShenzhen Hub": {
     en: "B Small Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · B 小剧场",
   },
@@ -115,8 +123,8 @@ const locationSelections: Record<string, LocalizedText> = {
   "C 动手现场 / Workshop Room · muShenzhen Hub": {
     en: "C Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · C 动手现场",
   },
-  "C 动手现场 / Workshop Room": { en: "C Workshop Room", zh: "C 动手现场" },
-  "D 软着陆 / Soft Room": { en: "D Soft Room", zh: "D 软着陆" },
+  "C 动手现场 / Workshop Room": { en: "C Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · C 动手现场" },
+  "D 软着陆 / Soft Room": { en: "D Soft Room, muShenzhen Hub", zh: "muShenzhen 主会场 · D 软着陆" },
   "户外广场 Outdoor Plaza": { en: "Outdoor Plaza", zh: "户外广场" },
   "深圳·Jazz Bar": { en: "Jazz Bar, Shenzhen", zh: "深圳 · 爵士酒吧" },
   "江门·华秋电子": { en: "Huaqiu Electronics, Jiangmen", zh: "江门 · 华秋电子" },
@@ -194,8 +202,13 @@ function languageOf(value: string): Language | null {
   return chineseLetters >= englishWords ? "zh" : "en";
 }
 
+function descriptionBody(original: string | null): string {
+  return (original ?? "").replace(/[\u200B\uFEFF]/gu, "").replace(/\r\n/g, "\n").trim()
+    .replace(/^【\*\*Refund deadline:\*\*[^\n]*】\n+【\*\*退票提醒：[^\n]*】(?:\n+|$)/u, "");
+}
+
 export function splitDescription(original: string | null): LocalizedText {
-  const text = original?.replace(/[\u200B\uFEFF]/gu, "").replace(/\r\n/g, "\n").trim();
+  const text = descriptionBody(original);
   if (!text) return { en: null, zh: null };
 
   const languageSections = text.split(/^[ \t]*English[ \t]*$/m).map((section) => section.trim());
@@ -242,11 +255,16 @@ export function splitDescription(original: string | null): LocalizedText {
   };
 }
 
-export function localizeListingText(original: OriginalListingText): ArchivedListingText {
+export function localizeListingText(original: OriginalListingText, previous?: ArchivedListingText): ArchivedListingText {
+  const body = descriptionBody(original.description);
+  const sameDescription = previous && descriptionBody(previous.original.description) === body
+    && (body || previous.original.title === original.title);
+  const thumbnailUrl = previous?.original.imageUrl === original.imageUrl ? previous?.thumbnailUrl : undefined;
   return {
     original,
     titles: splitTitle(original.title),
-    descriptions: splitDescription(original.description),
-    translated: [],
+    descriptions: sameDescription ? previous.descriptions : splitDescription(original.description),
+    translated: sameDescription ? previous.translated : [],
+    ...(thumbnailUrl && { thumbnailUrl }),
   };
 }

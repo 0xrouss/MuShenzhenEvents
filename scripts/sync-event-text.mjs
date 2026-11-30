@@ -1,6 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { fetchOriginalListingText } from "../lib/events/listing-text.ts";
-import { localizeListingText } from "../lib/events/localize-text.ts";
+import { localizeListingText, splitDescription } from "../lib/events/localize-text.ts";
 import { cacheEventThumbnails } from "./cache-event-thumbnails.mjs";
 
 const directory = new URL("../data/", import.meta.url);
@@ -25,14 +25,7 @@ async function importListings() {
     const listing = listings[index++];
     try {
       const original = await fetchOriginalListingText(listing);
-      const previous = archive[listing.url];
-      const record = localizeListingText(original);
-      if (previous && previous.original.description === original.description
-        && (original.description?.trim() || previous.original.title === original.title)) {
-        record.descriptions = previous.descriptions;
-        record.translated = previous.translated;
-      }
-      archive[listing.url] = record;
+      archive[listing.url] = localizeListingText(original, archive[listing.url]);
       imported++;
     } catch (error) {
       failed++;
@@ -52,7 +45,7 @@ console.log(`Prepared ${prepared} of ${total} unique cover thumbnails.`);
 
 let incomplete = 0;
 for (const { title, listings } of feed.events) {
-  if (listings.every(({ url }) => archive[url] && !archive[url].original.description?.trim())) continue;
+  if (listings.every(({ url }) => archive[url] && !Object.values(splitDescription(archive[url].original.description)).some(Boolean))) continue;
   const missing = ["en", "zh"].filter((language) => !listings.some(({ url }) => archive[url]?.descriptions[language]?.trim()));
   if (missing.length) {
     incomplete++;

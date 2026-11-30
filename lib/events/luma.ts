@@ -1,5 +1,6 @@
 import ICAL from "ical.js";
 import { readCoordinates } from "./event-map";
+import { fetchPublicLumaEvent } from "./listing-text";
 import type { CalendarEvent } from "./types";
 
 export const LUMA_CALENDAR_URL = "https://luma.com/the_mu";
@@ -7,8 +8,12 @@ const LUMA_FEED_URL = "https://api.lu.ma/ics/get?entity=calendar&id=cal-1IFMkJfG
 const PROGRAM_START = Date.parse("2026-11-29T00:00:00+08:00");
 const PROGRAM_END = Date.parse("2026-12-19T00:00:00+08:00");
 const SOGOOD_RIDE_ID = "evt-sGy9nqmk1BbDOAf";
+// The organizers link these public listings from the program, and their own calendars host them.
+const linkedEventUrls = ["https://luma.com/team-j8tg", "https://luma.com/xs8p5f6w"];
 const publishedVenueById = new Map([
-  ["evt-1yi8HmHA7h33EyB", "OCT-LOFT Creative Cultural Park, Shenzhen"], // Park named in the public Claw Hack description
+  ["evt-1yi8HmHA7h33EyB", { feed: null, venue: "OCT-LOFT Creative Cultural Park, Shenzhen" }], // Claw Hack
+  ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", venue: "OCT-LOFT Creative Cultural Park, Shenzhen" }], // ClawCon
+  ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: "华侨城创意文化园北区C2展厅" }], // Hardware Playground
 ]);
 
 function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {
@@ -20,7 +25,7 @@ function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {
   return time.toJSDate().toISOString();
 }
 
-export async function fetchLumaEvents(): Promise<CalendarEvent[]> {
+async function fetchLumaCalendarEvents(): Promise<CalendarEvent[]> {
   const response = await fetch(LUMA_FEED_URL, {
     headers: { Accept: "text/calendar" },
     cache: "no-store",
@@ -55,9 +60,10 @@ export async function fetchLumaEvents(): Promise<CalendarEvent[]> {
     const eventUrl = event.description?.match(/Get up-to-date information at: (https:\/\/(?:luma\.com|lu\.ma)\/[^\s]+)/)?.[1];
     const label = event.location?.trim();
     const listedLocation = label && !/^https?:\/\//i.test(label) ? label : null;
-    const location = listedLocation ?? publishedVenueById.get(sourceId) ?? null;
+    const published = publishedVenueById.get(sourceId);
+    const location = published && listedLocation === published.feed ? published.venue : listedLocation;
     const geo = component.getFirstPropertyValue("geo");
-    const coordinates = listedLocation && Array.isArray(geo) ? readCoordinates(geo[0], geo[1]) : undefined;
+    const coordinates = location && location === listedLocation && Array.isArray(geo) ? readCoordinates(geo[0], geo[1]) : undefined;
     events.push({
       id: `luma:${sourceId}`,
       source: "luma",
@@ -73,5 +79,22 @@ export async function fetchLumaEvents(): Promise<CalendarEvent[]> {
     });
   }
 
+  return events;
+}
+
+export async function fetchLumaEvents(): Promise<CalendarEvent[]> {
+  const [events, linkedEvents] = await Promise.all([
+    fetchLumaCalendarEvents(),
+    Promise.allSettled(linkedEventUrls.map(fetchPublicLumaEvent)),
+  ]);
+  const ids = new Set(events.map(({ id }) => id));
+  for (const [index, result] of linkedEvents.entries()) {
+    if (result.status === "rejected") {
+      console.error(`Failed to load linked Luma event ${linkedEventUrls[index]}`, result.reason);
+    } else if (!ids.has(result.value.id)) {
+      events.push(result.value);
+      ids.add(result.value.id);
+    }
+  }
   return events;
 }

@@ -7,7 +7,7 @@ export type EventMap = { href: string; previewUrl: string | null };
 // OCT-LOFT North C2 entrance. Amap POI B0FFFWUJKZ, converted to WGS84.
 const mainHub = { latitude: 22.543800, longitude: 113.987220 };
 const mainHubName = "华侨城创意文化园北区C2展厅";
-const mainHubLocation = /华侨城创意文化园(?:北区)?\s*(?:oct\s*)?c2|\bmushenzhen hub\b|^(?:a\s*大舞台|b\s*小剧场|c\s*动手现场|d\s*软着陆)(?:\s*\/|$)/iu;
+const mainHubLocation = /华侨城创意文化园(?:北区)?\s*(?:oct\s*)?c2|\boct loft north zone c2 exhibition hall\b|\bmushenzhen hub\b|^(?:a\s*大舞台|b\s*小剧场|c\s*动手现场|d\s*软着陆)(?:\s*\/|$)/iu;
 
 // Amap POIs B02F37UD4F (OCT-LOFT) and B0LAPU3UK2 (inside Jingu Park).
 const octLoft = { latitude: 22.540251, longitude: 113.988511 };
@@ -42,7 +42,7 @@ export function eventMap(event: LocalizedEvent): EventMap | null {
   } else if (!address && /^华侨城创意文化园(?:[,，]|$)/u.test(location)) {
     coordinates = octLoft;
     keyword = "华侨城创意文化园";
-  } else if (location === "OCT-LOFT Creative Cultural Park, Shenzhen") {
+  } else if (location === "OCT-LOFT Creative Cultural Park, Shenzhen" || location === "muShenzhen · OCT-LOFT, Shenzhen") {
     coordinates = octLoft;
     keyword = "华侨城创意文化园";
     areaZoom = 15;
