@@ -1,0 +1,252 @@
+import type { OriginalListingText } from "./listing-text";
+import type { Language, LocalizedText } from "./types";
+
+export type ArchivedListingText = {
+  original: OriginalListingText;
+  titles: LocalizedText;
+  descriptions: LocalizedText;
+  translated: Language[];
+  thumbnailUrl?: string;
+};
+
+export type EventTextArchive = Record<string, ArchivedListingText>;
+
+const han = /\p{Script=Han}/u;
+const latin = /\p{Script=Latin}/u;
+const slashSeparator = /\s+[/／]\s+/u;
+const translationSeparator = /\s+[/／]\s+|\s*[|｜]\s*/u;
+
+const chineseTitles: Record<string, string> = {
+  "1st muShenzhen Community Call - 10AM China Time ☀️": "muShenzhen 第一次社区线上交流会 · 上午 10 点",
+  "1st muShenzhen Community Call - 10PM China Time 🌙": "muShenzhen 第一次社区线上交流会 · 晚上 10 点",
+  "2nd muShenzhen Community Call-The Garage 🔧": "muShenzhen 第二次社区线上交流会 · Garage 专场",
+  "3rd muShenzhen Community Call - Human Flourishing 10AM": "muShenzhen 第三次社区线上交流会 · 人类繁荣专场 · 上午 10 点",
+  "3rd muShenzhen Community Call - Human Flourishing 10PM": "muShenzhen 第三次社区线上交流会 · 人类繁荣专场 · 晚上 10 点",
+  "#4 muShenzhen Community Call - ShenZhen Life AMA": "muShenzhen 第四次社区线上交流会 · 深圳生活问答",
+  "muShenzhen x DevCon 8 Community Call Mumbai → Shenzhen": "muShenzhen × DevCon 8 社区线上交流会：从孟买到深圳",
+  "muShenzhen Community Call": "muShenzhen 社区线上交流会",
+  "LAST muShenzhen Community Call": "muShenzhen 最后一场社区线上交流会",
+  "muShenzhen🇨🇳 Join the maker city for 20 days in Shenzhen, China": "加入 muShenzhen，在深圳共创 20 天",
+  "muShenzhen Merch": "muShenzhen 周边",
+  "muShenzhen Movement & Future Mobility · Across Three Theme Weeks": "muShenzhen 运动与未来出行 · 贯穿三个主题周",
+  "muShenzhen Robotics Week is Coming soon": "muShenzhen 机器人周即将开启",
+  "muShenzhen Robotics Week": "muShenzhen 硬件与机器人周",
+  "BeyondTheScenes x muShenzhen Hardware Playground": "BeyondTheScenes × muShenzhen 硬件游乐场",
+  "Tech on, life on": "Tech On, Life On · 消费科技论坛",
+  "AI Assurance · Workshop & Panel": "AI 保障 · 工作坊与圆桌讨论",
+  "Garage Founder Story 1": "Garage 创始人故事（一）",
+  "Garage Founder Story 2": "Garage 创始人故事（二）",
+  "muShenzhen Biotech Week is Coming soon": "muShenzhen 生物科技周即将开启",
+  "muShenzhen Biotech Week": "muShenzhen 生命科技周",
+  "muShenzhen AI Week is Coming soon": "muShenzhen 人工智能周即将开启",
+  "muShenzhen AI Week": "muShenzhen 人工智能周",
+  "Inside the Shenzhen Robotics Ecosystem: Meet the Makers": "走进深圳机器人生态：与创客面对面",
+  "Ralphthon DayDream 🍺 FREE beer + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream 🍺 免费啤酒及最高 8,000 美元 Dream-1 使用额度",
+  "AAIF Shenzhen x muShenzhen Meetup #2 & AAIF 1st 🎂": "AAIF 深圳 × muShenzhen 第 2 次聚会暨 AAIF 一周年 🎂",
+  "Freedom Hour": "自由时光",
+  "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
+};
+
+const titleSelections: Record<string, LocalizedText> = {
+  "muShenzhen Opening｜来深圳，造未来": { en: "muShenzhen Opening Ceremony", zh: "muShenzhen 开幕仪式" },
+  "Claw Hack Shenzhen (OpenClaw黑客松与工作坊)": { en: "Claw Hack Shenzhen · OpenClaw Hackathon & Workshop", zh: "深圳 Claw Hack · OpenClaw 黑客松与工作坊" },
+  "ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华": { en: "ClawCon Shenzhen · Main Event", zh: "ClawCon 深圳 · 龙虾嘉年华" },
+  "给 AGI 装个暂停键: Verifying AI Safety Commitments": { en: "Verifying AI Safety Commitments", zh: "给 AGI 装个暂停键：核验 AI 安全承诺" },
+  "给AGI造个暂停键: Create a Stop Button for AGI": { en: "Create a Stop Button for AGI", zh: "给 AGI 造个暂停键" },
+  "[Close registration]江门 · 华秋电子工厂参访 / Huaqiu Electronics Factory Visit · Jiangmen": {
+    en: "Huaqiu Electronics Factory Visit · Jiangmen",
+    zh: "江门 · 华秋电子工厂参访",
+  },
+  "[Full Capacity, close registration]Seeed Studio 生产线参访 / Seeed Studio Production Line Visit": {
+    en: "Seeed Studio Production Line Visit",
+    zh: "Seeed Studio 生产线参访",
+  },
+  "太空科技与 AI 新药创制 · 陈宇综教授（深圳湾实验室 / 清华大学） / Space Tech & AI Drug Discovery · Prof. Yuzong Chen (SZBL / Tsinghua)": {
+    en: "Space Tech & AI Drug Discovery · Prof. Yuzong Chen (SZBL / Tsinghua)",
+    zh: "太空科技与 AI 新药创制 · 陈宇综教授（深圳湾实验室 / 清华大学）",
+  },
+};
+
+const locationSelections: Record<string, LocalizedText> = {
+  "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园E栋101": {
+    en: "SOGOOD Base, Room 101, Building E, Jingu Entrepreneurship Park, Longzhu 4th Road, Nanshan District, Shenzhen",
+    zh: "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园 E 栋 101",
+  },
+  "Oct Creative Exhibition Center, OCT Chuang Yi Zhan Shi Zhong Xin, 科技园 Nan Shan Qu, Shen Zhen Shi, Guang Dong Sheng, China, 518053": {
+    en: "OCT Creative Exhibition Center, Science and Technology Park, Nanshan District, Shenzhen, Guangdong, China 518053",
+    zh: "OCT 创意展示中心，广东省深圳市南山区科技园，518053",
+  },
+  "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053": {
+    en: "OCT-LOFT Creative Cultural Park, Nanshan District, Shenzhen, Guangdong, China 518053",
+    zh: "广东省深圳市南山区华侨城创意文化园，518053",
+  },
+  "华侨城创意文化园北区C2展厅": { en: "C2 Exhibition Hall, OCT-LOFT North, Shenzhen", zh: "深圳华侨城创意文化园北区 C2 展厅" },
+  "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen (深圳南山区华侨城创意文化园北区 C2 展厅)": {
+    en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
+    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
+  },
+  "OCT-LOFT Creative Cultural Park, Shenzhen": { en: "OCT-LOFT Creative Cultural Park, Shenzhen", zh: "深圳华侨城创意文化园" },
+  "Shenzhen, Guangdong Province, China": { en: "Shenzhen, Guangdong, China", zh: "中国广东省深圳市" },
+  "Nanshan, Shenzhen, Guangdong Province, China": { en: "Nanshan District, Shenzhen, Guangdong, China", zh: "中国广东省深圳市南山区" },
+  "Litchee Lab / Litchee Lab": { en: "Litchee Lab", zh: "南荔工坊" },
+  "LitcheeLab（南荔工坊 · 香山仓集）": { en: "Litchee Lab · Xiangshan Cangji", zh: "南荔工坊 · 香山仓集" },
+  "muShenzhen Hub": { en: "muShenzhen Hub", zh: "muShenzhen 主会场" },
+  "muShenzhen, Shenzhen": { en: "muShenzhen, Shenzhen", zh: "深圳 · muShenzhen" },
+  "A Big Event Space, muShenzhen Hub / muShenzhen Hub · A 大舞台": {
+    en: "A Big Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · A 大舞台",
+  },
+  "A 大舞台 / A Big event space · muShenzhen Hub": {
+    en: "A Big Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · A 大舞台",
+  },
+  "A 大舞台 / A Big event space": { en: "A Big Event Space", zh: "A 大舞台" },
+  "B Small Event Space, muShenzhen Hub / muShenzhen Hub · B 小剧场": {
+    en: "B Small Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · B 小剧场",
+  },
+  "B 小剧场 / Small event space": { en: "B Small Event Space", zh: "B 小剧场" },
+  "B 小剧场 / Small event space · muShenzhen Hub": {
+    en: "B Small Event Space, muShenzhen Hub", zh: "muShenzhen 主会场 · B 小剧场",
+  },
+  "Workshop Room, muShenzhen Hub / muShenzhen Hub · 动手现场": {
+    en: "Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · 动手现场",
+  },
+  "Workshop Room (C), muShenzhen Hub / muShenzhen Hub · C 动手现场": {
+    en: "C Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · C 动手现场",
+  },
+  "C 动手现场 / Workshop Room · muShenzhen Hub": {
+    en: "C Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · C 动手现场",
+  },
+  "C 动手现场 / Workshop Room": { en: "C Workshop Room", zh: "C 动手现场" },
+  "D 软着陆 / Soft Room": { en: "D Soft Room", zh: "D 软着陆" },
+  "户外广场 Outdoor Plaza": { en: "Outdoor Plaza", zh: "户外广场" },
+  "深圳·Jazz Bar": { en: "Jazz Bar, Shenzhen", zh: "深圳 · 爵士酒吧" },
+  "江门·华秋电子": { en: "Huaqiu Electronics, Jiangmen", zh: "江门 · 华秋电子" },
+  "深圳·Seeed Studio 生产线": { en: "Seeed Studio Production Line, Bao’an, Shenzhen", zh: "深圳宝安 · Seeed Studio 生产线" },
+  "Hong Lok Club Farm / 惠州康乐会农场": { en: "Hong Lok Club Farm, Huizhou", zh: "惠州康乐会农场" },
+  "会畅科技研发中心 / Huichang Technology R&D Center": {
+    en: "Minrray Building, Huichang Technology R&D Center, Longgang, Shenzhen", zh: "深圳龙岗 · 会畅科技研发中心（明日大厦）",
+  },
+  "合成生物学大设施 · 光明科学城 / Synthetic Biology Research Facility · Guangming Science City": {
+    en: "Shenzhen Synthetic Biology Research Infrastructure, Guangming Science City", zh: "深圳合成生物研究重大科技基础设施 · 光明科学城",
+  },
+};
+
+function locationKey(label: string): string {
+  return label.normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").replace(/\s*([/|·,])\s*/gu, "$1").trim();
+}
+
+const locationsByLabel = new Map(Object.entries(locationSelections).map(([label, versions]) => [locationKey(label), versions]));
+
+function translatedPair(value: string): { en: string; zh: string } | null {
+  const slashParts = value.split(slashSeparator);
+  const parts = (slashParts.length === 2 ? slashParts : value.split(translationSeparator)).map((part) => part.trim());
+  if (parts.length !== 2) return null;
+  const [first, second] = parts;
+  if (han.test(first) && !han.test(second) && latin.test(second)) return { en: second, zh: first };
+  if (han.test(second) && !han.test(first) && latin.test(first)) return { en: first, zh: second };
+  return null;
+}
+
+export function splitTitle(original: string): LocalizedText {
+  const title = original.trim();
+  if (Object.hasOwn(titleSelections, title)) return titleSelections[title];
+  if (Object.hasOwn(chineseTitles, title)) return { en: title, zh: chineseTitles[title] };
+
+  const prefix = title.match(/^【([^】]+)】\s*(.+)$/u);
+  if (prefix) {
+    const label = translatedPair(prefix[1]);
+    const body = translatedPair(prefix[2]);
+    if (label && body) return { en: `${body.en} · ${label.en}`, zh: `${body.zh} · ${label.zh}` };
+  }
+
+  const session = title.match(/^(.+)\s+·\s+(\d{2}-\d{2} \d{2}:\d{2}[–-]\d{2}:\d{2})$/u);
+  if (session) {
+    const names = translatedPair(session[1]);
+    if (names) return { en: `${names.en} · ${session[2]}`, zh: `${names.zh} · ${session[2]}` };
+  }
+
+  const clauses = title.split(/\s+·\s+/u).map(translatedPair);
+  if (clauses.length > 1 && clauses.every((clause) => clause !== null)) {
+    return { en: clauses.map(({ en }) => en).join(" · "), zh: clauses.map(({ zh }) => zh).join(" · ") };
+  }
+
+  return translatedPair(title) ?? (han.test(title) ? { en: null, zh: title } : { en: title || null, zh: null });
+}
+
+export function localizeLocation(original: string | null): LocalizedText {
+  const label = original?.trim();
+  if (!label) return { en: null, zh: null };
+
+  const known = locationsByLabel.get(locationKey(label));
+  if (known) return known;
+
+  const parts = label.split(translationSeparator).map((part) => part.trim());
+  const name = parts.length === 2 && locationKey(parts[0]) === locationKey(parts[1]) ? parts[0] : label;
+  return translatedPair(name) ?? (han.test(name) ? { en: null, zh: name } : { en: name, zh: null });
+}
+
+function languageOf(value: string): Language | null {
+  const text = value.replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/[^\s)]+/g, "");
+  const chineseLetters = (text.match(/\p{Script=Han}/gu) ?? []).length;
+  const englishWords = (text.match(/\p{Script=Latin}+/gu) ?? []).length;
+  if (!chineseLetters && !englishWords) return null;
+  return chineseLetters >= englishWords ? "zh" : "en";
+}
+
+export function splitDescription(original: string | null): LocalizedText {
+  const text = original?.replace(/[\u200B\uFEFF]/gu, "").replace(/\r\n/g, "\n").trim();
+  if (!text) return { en: null, zh: null };
+
+  const languageSections = text.split(/^[ \t]*English[ \t]*$/m).map((section) => section.trim());
+  if (languageSections.length === 2 && languageOf(languageSections[0]) === "zh" && languageOf(languageSections[1]) === "en") {
+    return { zh: languageSections[0], en: languageSections[1] };
+  }
+
+  const sections = text.split(/^[ \t]*(?:-{3,}|\*{3,})[ \t]*$/m).map((section) => section.trim());
+  if (sections.length === 2) {
+    const languages = sections.map(languageOf);
+    // A divider between two consistently different languages preserves each section's formatting.
+    if (languages[0] && languages[1] && languages[0] !== languages[1] && sections.every((section, index) => {
+      const prose = section.split("\n").map(languageOf).filter((language) => language !== null);
+      return prose.every((language) => language === languages[index]);
+    })) {
+      return languages[0] === "en" ? { en: sections[0], zh: sections[1] } : { en: sections[1], zh: sections[0] };
+    }
+  }
+
+  const lines: Record<Language, string[]> = { en: [], zh: [] };
+  let activeLanguage: Language = languageOf(text) ?? "en";
+  for (const line of text.split("\n")) {
+    if (!line.trim()) {
+      lines.en.push("");
+      lines.zh.push("");
+      continue;
+    }
+
+    const prefix = line.match(/^(\s*(?:(?:#{1,6}|[-*+])\s+)?)(.*)$/u);
+    const pair = prefix && !/[\[\]<>]/u.test(prefix[2]) ? translatedPair(prefix[2]) : null;
+    if (pair && prefix) {
+      lines.en.push(prefix[1] + pair.en);
+      lines.zh.push(prefix[1] + pair.zh);
+      continue;
+    }
+
+    activeLanguage = languageOf(line) ?? activeLanguage;
+    lines[activeLanguage].push(line);
+  }
+
+  return {
+    en: lines.en.join("\n").replace(/\n{3,}/g, "\n\n").trim() || null,
+    zh: lines.zh.join("\n").replace(/\n{3,}/g, "\n\n").trim() || null,
+  };
+}
+
+export function localizeListingText(original: OriginalListingText): ArchivedListingText {
+  return {
+    original,
+    titles: splitTitle(original.title),
+    descriptions: splitDescription(original.description),
+    translated: [],
+  };
+}

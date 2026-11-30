@@ -1,0 +1,87 @@
+import type { CalendarEvent, SourceEvent } from "./types";
+
+export const SOLA_CALENDAR_URL = "https://sola.day/event/mushenzhen";
+const SOLA_EVENTS_URL = "https://api.sola.day/api/v1/events";
+const GROUP_NAME = "mushenzhen";
+const publicVisibilities = new Set(["normal", "open_registration"]);
+const testListingIds = new Set(["3n37ijqhrbsmc", "3n3ch32e2d37z"]);
+
+type SolaEvent = {
+  id: string;
+  group: { name: string };
+  title: string;
+  start_time: string;
+  end_time: string;
+  visibility: string;
+  status: string;
+  venue: { name: string } | null;
+  place: { name: string; address: string | null } | null;
+  image_url: string | null;
+  external_url?: string | null;
+};
+
+type SolaPage = {
+  data: SolaEvent[];
+  meta: { page: number; next_page: number | null };
+};
+
+export async function fetchSolaEvents(): Promise<SourceEvent[]> {
+  const events: SourceEvent[] = [];
+  const signal = AbortSignal.timeout(15_000);
+
+  for (let page: number | null = 1; page !== null;) {
+    const query = new URLSearchParams({ group_id: GROUP_NAME, page: String(page), limit: "100" });
+    const response = await fetch(`${SOLA_EVENTS_URL}?${query}`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Sola events page ${page} returned HTTP ${response.status}`);
+    }
+
+    const payload = (await response.json()) as SolaPage;
+    if (!Array.isArray(payload?.data) || payload.meta?.page !== page) {
+      throw new Error(`Sola returned an invalid events page ${page}`);
+    }
+    const nextPage: number | null = payload.meta.next_page;
+    if (nextPage !== null && nextPage !== page + 1) {
+      throw new Error(`Sola returned invalid pagination for events page ${page}`);
+    }
+
+    for (const event of payload.data) {
+      if (event.group?.name !== GROUP_NAME || !publicVisibilities.has(event.visibility) || testListingIds.has(event.id)) continue;
+      if (!event.id || !event.title?.trim() || !event.start_time || !event.end_time) {
+        throw new Error(`Sola events page ${page} contains an incomplete event`);
+      }
+
+      const address = event.place?.address?.trim();
+      const venue = event.venue?.name?.trim();
+      const place = event.place?.name?.trim() || address;
+      const location = [...new Set([venue, place].filter(Boolean))].join(" · ");
+      let status: CalendarEvent["status"] = "scheduled";
+      if (event.status === "closed") status = "closed";
+      if (event.status === "cancelled" || event.status === "cancelling") status = "cancelled";
+
+      events.push({
+        id: `sola:${event.id}`,
+        source: "sola",
+        title: event.title.trim(),
+        startAt: new Date(event.start_time).toISOString(),
+        endAt: new Date(event.end_time).toISOString(),
+        allDay: false,
+        status,
+        location: location || null,
+        ...(address && { mapLocation: { address } }),
+        imageUrl: event.image_url?.startsWith("https://") ? event.image_url : null,
+        url: `https://sola.day/event/detail/${encodeURIComponent(event.id)}`,
+        externalUrl: event.external_url,
+      });
+    }
+
+    page = nextPage;
+  }
+
+  return events;
+}

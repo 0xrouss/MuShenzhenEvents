@@ -1,0 +1,339 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(15rem, 29vw, 19rem);
+  padding: clamp(1.5rem, 4.4vw, 3.65rem);
+  overflow: clip;
+  border-radius: 23px;
+  color: #fff;
+  background: #142f24;
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #102c22 0%, #102c22e8 27%, #102c228a 51%, #102c220d 81%);
+  content: "";
+}
+
+.heroText h1 {
+  max-inline-size: 12ch;
+  font-size: clamp(2.65rem, 6.1vw, 4.7rem);
+  font-weight: 740;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+
+.heroText h1:lang(zh) {
+  letter-spacing: -0.035em;
+}
+
+.heroText p {
+  max-inline-size: 39ch;
+  margin-block-start: 1rem;
+  color: #e5f1e7;
+  font-size: clamp(0.98rem, 2vw, 1.13rem);
+  line-height: 1.52;
+}
+
+.places {
+  margin-block-start: clamp(1.5rem, 4vw, 2.6rem);
+}
+
+.sectionHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(1.48rem, 2.8vw, 1.9rem);
+  font-weight: 690;
+  letter-spacing: -0.043em;
+}
+
+.sectionHeading p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+
+.headingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+}
+
+.makerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: 44px;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--link);
+  background: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 630;
+  scroll-margin-block-start: 1rem;
+}
+
+.makerLink:hover {
+  border-color: var(--hover-line);
+  background: var(--surface-hover);
+}
+
+.makerLink:target {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.makerLink svg {
+  flex: none;
+}
+
+.categories {
+  margin-block: 0.9rem 1.25rem;
+}
+
+.categories ul, .grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categories ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.categories a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 620;
+}
+
+.categories a:hover {
+  border-color: var(--hover-line);
+  background: var(--surface-hover);
+}
+
+.categories a[aria-current] {
+  border-color: var(--green);
+  color: var(--on-green);
+  background: var(--green);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+  gap: 1.125rem;
+}
+
+.card {
+  --category-surface: var(--event-surface);
+  --category-ink: var(--event-ink);
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.card[data-category="culture"] {
+  --category-surface: var(--violet-surface);
+  --category-ink: var(--violet-ink);
+}
+
+.card[data-category="food"] {
+  --category-surface: var(--warning-surface);
+  --category-ink: var(--warning-ink);
+}
+
+@supports (color: light-dark(white, black)) {
+  .card[data-category="tech"] {
+    --category-surface: light-dark(#e6eff8, #263b50);
+    --category-ink: light-dark(#2d4e70, #c0dcf5);
+  }
+
+  .card[data-category="coast"] {
+    --category-surface: light-dark(#e3f3f1, #213c3c);
+    --category-ink: light-dark(#235552, #adede5);
+  }
+}
+
+.cardImage {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 8 / 5;
+  border-start-start-radius: 15px;
+  border-start-end-radius: 15px;
+  background: var(--surface-muted);
+  object-fit: cover;
+}
+
+.cardHeader, .description, .cardLinks {
+  margin-inline: 1rem;
+}
+
+.cardHeader {
+  margin-block-start: 0.9rem;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin-block-end: 0.65rem;
+  font-size: 0.74rem;
+}
+
+.categoryTag {
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  color: var(--category-ink);
+  background: var(--category-surface);
+  font-weight: 650;
+}
+
+.duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--muted);
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.card h3 {
+  font-size: 1.23rem;
+  font-weight: 680;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+.location {
+  margin-block-start: 0.3rem;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.description {
+  padding-block: 0.65rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.cardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  margin-block-start: auto;
+  border-block-start: 1px solid var(--line);
+}
+
+.cardLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 44px;
+  border-radius: 3px;
+  color: var(--link);
+  font-size: 0.83rem;
+  font-weight: 630;
+}
+
+.cardLinks a:hover, .credits a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cardLinks a svg {
+  flex: none;
+}
+
+.credits {
+  margin-block-start: 1.3rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.credits summary {
+  min-block-size: 32px;
+  inline-size: fit-content;
+  padding-block: 0.4rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.credits ul {
+  display: grid;
+  gap: 0.4rem;
+  padding-inline-start: 1.2rem;
+}
+
+.credits a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-block-size: 13rem;
+    border-radius: 17px;
+  }
+
+  .heroText p {
+    margin-block-start: 0.8rem;
+  }
+
+  .heroImage {
+    object-position: 57% center;
+  }
+
+  .hero::after {
+    background: linear-gradient(90deg, #102c22f7, #102c22c4 57%, #102c2250);
+  }
+
+  .cardImage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (forced-colors: active) {
+  .categories a[aria-current] {
+    border-color: Highlight;
+    color: LinkText;
+  }
+}
