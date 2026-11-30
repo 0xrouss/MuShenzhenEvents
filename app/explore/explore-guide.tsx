@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Check, CircuitBoard, Clock3, Compass, Landmark, MapPin, Trees, Utensils, Waves } from "lucide-react";
+import { ArrowUpRight, Check, CircuitBoard, Clock3, Compass, Landmark, MapPin, Trees, Utensils, Waves } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { amapSearchUrl } from "../../lib/amap";
 import { useLanguage } from "../language-provider";
+import { categories, categoryLabels, type Category } from "./categories";
 import { photoCredits } from "./photo-credits";
-import { categories, categoryLabels, guideText, recommendations, type Category } from "./recommendations";
+import { guideText, recommendations } from "./recommendations";
 import styles from "./explore.module.css";
 
 const categoryIcons = { all: Compass, outdoors: Trees, culture: Landmark, food: Utensils, tech: CircuitBoard, coast: Waves };
@@ -16,7 +17,6 @@ export function ExploreGuide({ category }: { category?: Category }) {
   const { language } = useLanguage();
   const text = guideText[language];
   const places = category ? recommendations.filter((place) => place.category === category) : recommendations;
-  const makerHref = category ? `/explore/maker-events?category=${category}` : "/explore/maker-events";
 
   return (
     <main id="main-content" className="shell main-content" tabIndex={-1}>
@@ -38,12 +38,7 @@ export function ExploreGuide({ category }: { category?: Category }) {
       <section className={styles.places}>
         <div className={styles.sectionHeading}>
           <h2>{text.thingsToDo}</h2>
-          <div className={styles.headingActions}>
-            <Link id="maker-events" href={makerHref} className={styles.makerLink}>
-              {text.makerEventsLink} <ArrowRight aria-hidden="true" size={15} />
-            </Link>
-            <p role="status">{text.placeCount(places.length)}</p>
-          </div>
+          <p role="status">{text.placeCount(places.length)}</p>
         </div>
         <nav aria-label={text.filter} className={styles.categories}>
           <ul>

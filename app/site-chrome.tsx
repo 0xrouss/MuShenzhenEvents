@@ -1,46 +1,165 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, ChevronDown, Clock3, Languages, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarDays, ChevronDown, Compass, Cpu, Languages, MapPin, SlidersHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { chooseLanguage } from "../lib/language";
+import { categories } from "./explore/categories";
 import { useLanguage } from "./language-provider";
 import { ThemeSelect } from "./theme-select";
+
+const makerEventsPath = "/explore/maker-events";
+const settingsId = "site-settings";
+// Match the phone header styles in globals.css.
+const phoneHeaderQuery = "(max-width: 640px)";
+
+function subscribeToPhoneHeader(onChange: () => void) {
+  const media = window.matchMedia(phoneHeaderQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function getPhoneHeader() {
+  return window.matchMedia(phoneHeaderQuery).matches;
+}
 
 export function SiteHeader() {
   const { language, setLanguage, text } = useLanguage();
   const pathname = usePathname();
-  return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">{text.skipToContent}</a>
-      <div className="shell header-content">
-        <Link className="brand" href="/">
-          <span className="brand-mark"><CalendarDays aria-hidden="true" size={19} /></span>
-          muShenzhen
+  const phoneHeader = useSyncExternalStore(subscribeToPhoneHeader, getPhoneHeader, () => false);
+  const nativeSettings = phoneHeader && "popoverTargetElement" in HTMLButtonElement.prototype;
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const fallbackSettingsOpen = phoneHeader && !nativeSettings && settingsOpen;
+  const navigationRef = useRef<HTMLElement>(null);
+  const settingsRef = useRef<HTMLDivElement>(null);
+  const settingsPanelRef = useRef<HTMLDivElement>(null);
+  const settingsToggleRef = useRef<HTMLButtonElement>(null);
+  const categoryValues = useSearchParams().getAll("category");
+  const isExplore = pathname === "/explore";
+  const isMakerEvents = pathname === makerEventsPath;
+  const category = (isExplore || isMakerEvents) && categoryValues.length === 1
+    ? categories.find((id) => id === categoryValues[0])
+    : undefined;
+  const makerEventsHref = category ? `${makerEventsPath}?category=${category}` : makerEventsPath;
+  const destinations = [
+    { key: "schedule", href: "/", label: text.scheduleNav, current: pathname === "/", Icon: CalendarDays },
+    { key: "explore", href: "/explore", label: text.exploreNav, current: isExplore, Icon: Compass },
+    { key: "maker-events", id: "maker-events", href: makerEventsHref, label: text.makerEventsNav, current: isMakerEvents, Icon: Cpu },
+  ];
+
+  useEffect(() => {
+    const navigation = navigationRef.current;
+    if (!phoneHeader || !navigation) return;
+
+    const rootStyle = document.documentElement.style;
+    const reserveNavigationSpace = () => {
+      rootStyle.setProperty("--phone-nav-height", `${navigation.offsetHeight}px`);
+    };
+    reserveNavigationSpace();
+    const observer = new ResizeObserver(reserveNavigationSpace);
+    observer.observe(navigation, { box: "border-box" });
+    return () => {
+      observer.disconnect();
+      rootStyle.removeProperty("--phone-nav-height");
+    };
+  }, [phoneHeader]);
+
+  useEffect(() => {
+    if (!fallbackSettingsOpen) return;
+
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !settingsRef.current?.contains(event.target)) setSettingsOpen(false);
+    }
+    function dismissOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setSettingsOpen(false);
+      if (settingsRef.current?.contains(document.activeElement)) settingsToggleRef.current?.focus();
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [fallbackSettingsOpen]);
+
+  function toggleSettings(event: MouseEvent<HTMLButtonElement>) {
+    if (nativeSettings) {
+      event.currentTarget.focus({ preventScroll: true });
+      const offset = event.currentTarget.getBoundingClientRect().bottom + window.scrollY + 6;
+      settingsPanelRef.current?.style.setProperty("--settings-offset", `${offset}px`);
+    } else {
+      setSettingsOpen((open) => !open);
+    }
+  }
+
+  function closeSettings() {
+    const panel = settingsPanelRef.current;
+    if (nativeSettings && panel?.matches(":popover-open")) panel.hidePopover();
+    setSettingsOpen(false);
+  }
+
+  const navigation = (
+    <nav key="navigation" ref={navigationRef} className="site-nav" aria-label={text.mainNavigation}>
+      {destinations.map(({ key, id, href, label, current, Icon }) => (
+        <Link key={key} id={id} href={href} aria-current={current ? "page" : undefined} onNavigate={closeSettings}>
+          <span className="site-nav-icon"><Icon size={17} aria-hidden="true" /></span>
+          <span>{label}</span>
         </Link>
-        <nav className="site-nav" aria-label={text.mainNavigation}>
-          <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>{text.scheduleNav}</Link>
-          <Link href="/explore" aria-current={pathname === "/explore" ? "page" : pathname.startsWith("/explore/") ? "location" : undefined}>
-            {text.exploreNav}
-          </Link>
-        </nav>
-        <div className="header-controls">
-          <div className="timezone" role="group" aria-label={text.shenzhenTime}>
-            <Clock3 aria-hidden="true" size={16} />
-            <span className="timezone-label">{text.shenzhenTime}</span>
-            <span className="timezone-offset">UTC+8</span>
-          </div>
+      ))}
+    </nav>
+  );
+  const controls = (
+    <div key="controls" ref={settingsRef} className="header-settings">
+      <button
+        ref={settingsToggleRef}
+        className="header-settings-toggle"
+        type="button"
+        aria-label={text.settings}
+        aria-controls={settingsId}
+        aria-expanded={nativeSettings ? undefined : fallbackSettingsOpen}
+        popoverTarget={nativeSettings ? settingsId : undefined}
+        onClick={toggleSettings}
+      >
+        <SlidersHorizontal size={19} aria-hidden="true" />
+      </button>
+      <div
+        ref={settingsPanelRef}
+        id={settingsId}
+        className="header-controls"
+        popover={nativeSettings ? "auto" : undefined}
+        data-open={fallbackSettingsOpen || undefined}
+      >
+        <div className="header-setting">
+          <label className="header-setting-label" htmlFor="site-language">{text.language}</label>
           <div className="language-select">
             <Languages className="language-icon" aria-hidden="true" size={16} />
-            <select className="control" aria-label={text.language} value={language} onChange={(event) => setLanguage(chooseLanguage(event.target.value))}>
+            <select id="site-language" className="control" aria-label={text.language} value={language} onChange={(event) => setLanguage(chooseLanguage(event.target.value))}>
               <option value="en" lang="en">English</option>
               <option value="zh" lang="zh-CN">简体中文</option>
             </select>
             <ChevronDown className="language-chevron" aria-hidden="true" size={14} />
           </div>
-          <ThemeSelect />
         </div>
+        <div className="header-setting">
+          <label className="header-setting-label" htmlFor="site-appearance">{text.theme}</label>
+          <ThemeSelect id="site-appearance" />
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <header className="site-header">
+      <a className="skip-link" href="#main-content">{text.skipToContent}</a>
+      <div className="shell header-content">
+        <Link className="brand" href="/" onNavigate={closeSettings}>
+          <span className="brand-mark"><CalendarDays aria-hidden="true" size={19} /></span>
+          muShenzhen
+        </Link>
+        {phoneHeader ? [controls, navigation] : [navigation, controls]}
       </div>
     </header>
   );

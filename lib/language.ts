@@ -18,6 +18,7 @@ export function eventLocation(event: LocalizedEvent, language: Language): string
 
 export const messages = {
   en: {
+    settings: "Settings",
     language: "Language",
     theme: "Appearance",
     themeOptions: { system: "System", light: "Light", dark: "Dark" },
@@ -26,6 +27,7 @@ export const messages = {
     mainNavigation: "Main navigation",
     scheduleNav: "Schedule",
     exploreNav: "Explore",
+    makerEventsNav: "Maker events",
     schedule: "Event schedule",
     city: "Shenzhen, China",
     programDates: "Main program · Nov 29 – Dec 18, 2026",
@@ -69,6 +71,7 @@ export const messages = {
     translatedFrom: (source: string) => `Translated from ${source}`,
   },
   zh: {
+    settings: "设置",
     language: "语言",
     theme: "外观",
     themeOptions: { system: "跟随系统", light: "浅色", dark: "深色" },
@@ -77,6 +80,7 @@ export const messages = {
     mainNavigation: "主导航",
     scheduleNav: "活动日程",
     exploreNav: "探索深圳",
+    makerEventsNav: "创客活动",
     schedule: "活动日程",
     city: "中国深圳",
     programDates: "主会期 · 2026 年 11 月 29 日至 12 月 18 日",

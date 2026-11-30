@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { shenzhenDay } from "../../../lib/events/days";
 import { getRequestLanguage } from "../../../lib/request-language";
-import { categories } from "../recommendations";
+import { categories } from "../categories";
 import { upcomingMakerDays } from "./events";
 import { MakerAgenda } from "./maker-agenda";
 import { makerText } from "./messages";

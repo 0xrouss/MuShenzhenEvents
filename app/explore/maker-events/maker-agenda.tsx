@@ -86,21 +86,11 @@ export function MakerAgenda({ days, backHref }: { days: readonly MakerDay[]; bac
             ))}
           </div>
         ) : (
-          <div className={`schedule-message ${styles.empty}`} role="status">
+          <div className="schedule-message" role="status">
             <span className="message-icon"><CalendarX aria-hidden="true" size={22} /></span>
             <p>{text.noUpcomingEvents}</p>
           </div>
         )}
-
-        <aside className={styles.sources} aria-labelledby="maker-calendars">
-          <h2 id="maker-calendars">{copy.moreEventCalendars}</h2>
-          <a href="https://angelmr.dev/shenzhen" target="_blank" rel="noreferrer">
-            {copy.angelCalendar} <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-          <a href="https://shenzhenassistant.com/events" target="_blank" rel="noreferrer">
-            Shenzhen Assistant <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-        </aside>
       </div>
     </main>
   );

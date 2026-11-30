@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The development badge overlaps the phone navigation.
+  devIndicators: false,
   images: {
     remotePatterns: [
       new URL("https://images.lumacdn.com/uploads/**"),

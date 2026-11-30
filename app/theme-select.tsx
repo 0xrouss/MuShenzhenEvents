@@ -12,7 +12,7 @@ function applyTheme(theme: Theme) {
   if (!CSS.supports("selector(:has(*))")) document.documentElement.style.colorScheme = scheme;
 }
 
-export function ThemeSelect() {
+export function ThemeSelect({ id }: { id?: string }) {
   const { text } = useLanguage();
   const [theme, setTheme] = useState<Theme>("system");
   const [systemTheme, setSystemTheme] = useState<Exclude<Theme, "system">>();
@@ -62,7 +62,7 @@ export function ThemeSelect() {
     <div className="control theme-select">
       <ThemeIcon size={17} aria-hidden="true" />
       <ChevronDown size={12} aria-hidden="true" />
-      <select aria-label={text.theme} title={text.theme} value={theme} onChange={(event) => selectTheme(chooseTheme(event.currentTarget.value))}>
+      <select id={id} aria-label={text.theme} title={text.theme} value={theme} onChange={(event) => selectTheme(chooseTheme(event.currentTarget.value))}>
         <option value="system">{systemTheme ? text.systemTheme(text.themeOptions[systemTheme]) : text.themeOptions.system}</option>
         <option value="light">{text.themeOptions.light}</option>
         <option value="dark">{text.themeOptions.dark}</option>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getRequestLanguage } from "../../lib/request-language";
+import { categories } from "./categories";
 import { ExploreGuide } from "./explore-guide";
-import { categories, guideText } from "./recommendations";
+import { guideText } from "./recommendations";
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = guideText[await getRequestLanguage()];
