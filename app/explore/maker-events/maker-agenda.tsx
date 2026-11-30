@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight, CalendarDays, CalendarX, MapPin } from "lucide-react";
+import { ArrowUpRight, CalendarDays, CalendarX, MapPin } from "lucide-react";
 import Link from "next/link";
 import { amapSearchUrl } from "../../../lib/amap";
 import { formatDay } from "../../../lib/events/days";
@@ -68,7 +68,7 @@ export function MakerAgenda({ days, backHref }: { days: readonly MakerDay[]; bac
   return (
     <main id="main-content" className="shell main-content" tabIndex={-1}>
       <Link className="detail-back" href={backHref}>
-        <ArrowLeft aria-hidden="true" size={17} /> {text.exploreNav}
+        {text.exploreNav}
       </Link>
       <ShenzhenHero title={copy.title} subtitle={copy.intro} />
 
