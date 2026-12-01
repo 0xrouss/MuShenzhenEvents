@@ -1,4 +1,4 @@
-# muShenzhen Events
+# muMaxxing
 
 A Next.js schedule for public muShenzhen listings. It reads both feeds on demand and caches each successful import for five minutes. No database or API keys are required. [Luma calendar](https://luma.com/the_mu) · [Sola group](https://sola.day/event/mushenzhen)
 

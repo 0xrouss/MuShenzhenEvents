@@ -5,7 +5,7 @@ import { guideText } from "./recommendations";
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = guideText[await getRequestLanguage()];
-  return { title: `${text.title} | muShenzhen`, description: text.intro };
+  return { title: text.title, description: text.intro };
 }
 
 export default function ExplorePage() {

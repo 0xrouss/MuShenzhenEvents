@@ -8,7 +8,7 @@ import { makerText } from "./messages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const text = makerText[await getRequestLanguage()];
-  return { title: `${text.title} | muShenzhen`, description: text.intro };
+  return { title: text.title, description: text.intro };
 }
 
 export default async function MakerEventsPage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {

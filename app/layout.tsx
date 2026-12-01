@@ -9,8 +9,11 @@ import "@fontsource-variable/geist";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Event Schedule | muShenzhen",
-  description: "Browse the muShenzhen event schedule from Luma and Sola Day in Shenzhen time.",
+  title: {
+    default: "Event Schedule | muMaxxing",
+    template: "%s | muMaxxing",
+  },
+  description: "Browse public muShenzhen events from Luma and Sola Day in Shenzhen time.",
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

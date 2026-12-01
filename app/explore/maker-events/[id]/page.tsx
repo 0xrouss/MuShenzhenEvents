@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = makerEvents.find((item) => item.id === id);
   if (!event) notFound();
   const language = await getRequestLanguage();
-  return { title: `${event.name[language]} | muShenzhen`, description: event.description[language] };
+  return { title: event.name[language], description: event.description[language] };
 }
 
 export default async function MakerEventDetailPage({ params, searchParams }: Props) {

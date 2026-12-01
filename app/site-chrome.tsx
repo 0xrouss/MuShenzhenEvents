@@ -161,7 +161,7 @@ export function SiteHeader() {
       <div className="shell header-content">
         <Link className="brand" href="/" onNavigate={closeSettings}>
           <span className="brand-mark"><CalendarDays aria-hidden="true" size={19} /></span>
-          muShenzhen
+          muMaxxing
         </Link>
         {phoneHeader ? [controls, navigation] : [navigation, controls]}
       </div>

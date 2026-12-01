@@ -18,7 +18,7 @@ type DetailPageProps = {
 export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
   const { id } = await params;
   const [detail, language] = await Promise.all([getEventDetails(id), getRequestLanguage()]);
-  return detail ? { title: `${eventTitle(detail.event, language)} | muShenzhen` } : {};
+  return detail ? { title: eventTitle(detail.event, language) } : {};
 }
 
 function renderDescription(description: NonNullable<Awaited<ReturnType<typeof getEventDetails>>>["descriptions"]["en"]) {

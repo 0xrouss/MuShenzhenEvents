@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const place = recommendations.find((item) => item.id === id);
   if (!place) notFound();
   const language = await getRequestLanguage();
-  return { title: `${place.name[language]} | Explore Shenzhen | muShenzhen`, description: place.description[language] };
+  return { title: `${place.name[language]} | Explore Shenzhen`, description: place.description[language] };
 }
 
 export default async function ExplorePlacePage({ params, searchParams }: Props) {
