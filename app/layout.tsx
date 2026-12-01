@@ -4,7 +4,7 @@ import { locales } from "../lib/language";
 import { getRequestLanguage } from "../lib/request-language";
 import { restoreThemeBeforePaint, systemColorScheme } from "../lib/theme";
 import { LanguageProvider } from "./language-provider";
-import { SiteFooter, SiteHeader } from "./site-chrome";
+import { SiteHeader } from "./site-chrome";
 import "@fontsource-variable/geist";
 import "./globals.css";
 
@@ -26,7 +26,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <LanguageProvider initialLanguage={language}>
           <SiteHeader />
           {children}
-          <SiteFooter />
         </LanguageProvider>
       </body>
     </html>

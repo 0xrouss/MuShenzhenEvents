@@ -1485,31 +1485,6 @@ button.agenda-calendar-day[aria-current="true"] {
   to { transform: rotate(360deg); }
 }
 
-.site-footer {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-top: 27px;
-  padding-block: 15px 21px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.81rem;
-}
-
-.site-footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding-block: 4px;
-  border-radius: 3px;
-  color: var(--link);
-  font-weight: 620;
-}
-
-.site-footer a:hover {
-  text-decoration: underline;
-}
-
 .detail-page {
   padding-top: 24px;
 }

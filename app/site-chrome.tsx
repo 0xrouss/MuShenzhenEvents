@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, ChevronDown, Compass, Cpu, Languages, MapPin, SlidersHorizontal } from "lucide-react";
+import { CalendarDays, ChevronDown, Compass, Cpu, Languages, MapPin, SlidersHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -201,22 +201,5 @@ export function ShenzhenHero({ title, subtitle, children }: { title: string; sub
         {children}
       </div>
     </section>
-  );
-}
-
-export function SiteFooter() {
-  const { text } = useLanguage();
-  const pathname = usePathname();
-  if (isWithin(pathname, "/explore")) return null;
-  return (
-    <footer className="shell site-footer">
-      <span>{text.sources}</span>
-      <a href="https://luma.com/the_mu" target="_blank" rel="noreferrer">
-        Luma <ArrowUpRight aria-hidden="true" size={14} />
-      </a>
-      <a href="https://sola.day/event/mushenzhen" target="_blank" rel="noreferrer">
-        Sola Day <ArrowUpRight aria-hidden="true" size={14} />
-      </a>
-    </footer>
   );
 }
