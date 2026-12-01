@@ -13,6 +13,21 @@ const sources = {
   sola: { url: SOLA_CALENDAR_URL, fetchEvents: fetchSolaEvents },
 };
 const firstScheduleDay = "2026-11-26";
+// Sola renders these default covers in the browser with the listing title and start time.
+const solaDefaultCovers = new Map([
+  ["sola:3n3llfx333mw7", {
+    title: "Physical AI Basics Workshop",
+    startAt: "2026-12-04T05:30:00.000Z",
+    imageUrl: "/event-covers/physical-ai-basics.webp",
+    thumbnailUrl: "/event-thumbnails/physical-ai-basics.webp",
+  }],
+  ["sola:3n3itv4rj7rr3", {
+    title: "Fountain Workshop",
+    startAt: "2026-12-08T06:00:00.000Z",
+    imageUrl: "/event-covers/fountain-workshop.webp",
+    thumbnailUrl: "/event-thumbnails/fountain-workshop.webp",
+  }],
+]);
 
 const getCachedEvents = unstable_cache(
   async (source: EventSource) => {
@@ -50,11 +65,15 @@ export async function getEvents(selectedSources: EventSource[] = ["luma", "sola"
     .map((event) => {
       const titles = event.listings.map(({ title }) => splitTitle(title));
       const [archivedCover] = listingImages(event.listings.map(({ url }) => archive[url]?.original.imageUrl));
-      const imageUrl = archivedCover ?? listingImageUrl(event.imageUrl);
+      const publishedCover = archivedCover ?? listingImageUrl(event.imageUrl);
+      const fallback = event.listings.map(({ id, title, startAt }) => {
+        const cover = solaDefaultCovers.get(id);
+        return cover?.title === title && cover.startAt === startAt ? cover : undefined;
+      }).find(Boolean);
       return {
         ...event,
-        imageUrl,
-        thumbnailUrl: imageUrl ? thumbnails.get(imageUrl) ?? null : null,
+        imageUrl: publishedCover ?? fallback?.imageUrl ?? null,
+        thumbnailUrl: publishedCover ? thumbnails.get(publishedCover) ?? null : fallback?.thumbnailUrl ?? null,
         titles: { en: titles.find(({ en }) => en)?.en ?? null, zh: titles.find(({ zh }) => zh)?.zh ?? null },
         locations: localizeLocation(event.location),
       };

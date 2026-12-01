@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { readEventTextArchive } from "./archive";
 import { getEvents } from "./index";
-import { fetchOriginalListingText, listingImageUrl, listingImages } from "./listing-text";
+import { fetchOriginalListingText, listingImages } from "./listing-text";
 import { localizeListingText } from "./localize-text";
 import type { EventSource, Language } from "./types";
 
@@ -50,7 +50,8 @@ export const getEventDetails = cache(async (id: string) => {
     }
   }
 
-  const imageUrl = listingImages(originals.map(({ original }) => original.imageUrl))[0] ?? listingImageUrl(event.imageUrl);
+  const [publishedCover] = listingImages(originals.map(({ original }) => original.imageUrl));
+  const imageUrl = publishedCover ?? event.imageUrl;
   const images = listingImages(originals.flatMap(({ original }) => original.images ?? []))
     .filter((image) => image !== imageUrl);
 
