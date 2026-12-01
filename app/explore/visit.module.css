@@ -168,13 +168,13 @@
   font-size: 0.82rem;
 }
 
-.related ul {
+.related ul, .panel .programLinks {
   gap: 0.25rem;
   padding: 0;
   list-style: none;
 }
 
-.related a {
+.related a, .programLinks a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;

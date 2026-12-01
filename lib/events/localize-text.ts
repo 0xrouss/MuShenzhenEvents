@@ -31,6 +31,7 @@ const chineseTitles: Record<string, string> = {
   "muShenzhen Movement & Future Mobility · Across Three Theme Weeks": "muShenzhen 运动与未来出行 · 贯穿三个主题周",
   "muShenzhen Robotics Week is Coming soon": "muShenzhen 机器人周即将开启",
   "muShenzhen Robotics Week": "muShenzhen 硬件与机器人周",
+  "Litchee Lab Paid Workshop": "南荔工坊付费工作坊",
   "BeyondTheScenes x muShenzhen Hardware Playground": "BeyondTheScenes × muShenzhen 硬件游乐场",
   "Tech on, life on": "Tech On, Life On · 消费科技论坛",
   "AI Assurance · Workshop & Panel": "AI 保障 · 工作坊与圆桌讨论",
@@ -41,6 +42,7 @@ const chineseTitles: Record<string, string> = {
   "muShenzhen AI Week is Coming soon": "muShenzhen 人工智能周即将开启",
   "muShenzhen AI Week": "muShenzhen 人工智能周",
   "Inside the Shenzhen Robotics Ecosystem: Meet the Makers": "走进深圳机器人生态：与创客面对面",
+  "Physical AI Basics Workshop": "物理 AI 入门工作坊",
   "Ralphthon DayDream 🍺 FREE beer + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream 🍺 免费啤酒及最高 8,000 美元 Dream-1 使用额度",
   "Ralphthon DayDream ☕ FREE coffee + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream ☕ 免费咖啡及最高 8,000 美元 Dream-1 使用额度",
   "Ralphthon Jam 🍺 FREE beer · 3-min demos · win Even Realities G2+R1": "Ralphthon Jam 🍺 免费啤酒 · 3 分钟项目演示 · 赢取 Even Realities G2 + R1",
@@ -54,6 +56,10 @@ const titleSelections: Record<string, LocalizedText> = {
   "muShenzhen Opening｜来深圳，造未来": { en: "muShenzhen Opening Ceremony", zh: "muShenzhen 开幕仪式" },
   "Claw Hack Shenzhen (OpenClaw黑客松与工作坊)": { en: "Claw Hack Shenzhen · OpenClaw Hackathon & Workshop", zh: "深圳 Claw Hack · OpenClaw 黑客松与工作坊" },
   "ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华": { en: "ClawCon Shenzhen · Main Event", zh: "ClawCon 深圳 · 龙虾嘉年华" },
+  "Thursday Night Bouldering | 周四夜攀｜香蕉攀岩（华侨城欢乐时光）": {
+    en: "Thursday Night Bouldering · Banana Climbing",
+    zh: "周四夜攀 · 香蕉攀岩",
+  },
   "给 AGI 装个暂停键: Verifying AI Safety Commitments": { en: "Verifying AI Safety Commitments", zh: "给 AGI 装个暂停键：核验 AI 安全承诺" },
   "给AGI造个暂停键: Create a Stop Button for AGI": { en: "Create a Stop Button for AGI", zh: "给 AGI 造个暂停键" },
   "[Close registration]江门 · 华秋电子工厂参访 / Huaqiu Electronics Factory Visit · Jiangmen": {
@@ -70,6 +76,11 @@ const titleSelections: Record<string, LocalizedText> = {
   },
 };
 
+const c2ExhibitionHall = {
+  en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
+  zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
+};
+
 const locationSelections: Record<string, LocalizedText> = {
   "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园E栋101": {
     en: "SOGOOD Base, Room 101, Building E, Jingu Entrepreneurship Park, Longzhu 4th Road, Nanshan District, Shenzhen",
@@ -83,15 +94,11 @@ const locationSelections: Record<string, LocalizedText> = {
     en: "OCT-LOFT Creative Cultural Park, Nanshan District, Shenzhen, Guangdong, China 518053",
     zh: "广东省深圳市南山区华侨城创意文化园，518053",
   },
-  "华侨城创意文化园北区C2展厅": { en: "C2 Exhibition Hall, OCT-LOFT North, Shenzhen", zh: "深圳华侨城创意文化园北区 C2 展厅" },
-  "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen": {
-    en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
-    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
-  },
-  "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen (深圳南山区华侨城创意文化园北区 C2 展厅)": {
-    en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
-    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
-  },
+  "华侨城创意文化园北区C2展厅": c2ExhibitionHall,
+  "华侨城创意文化园北区 C2 展厅, 深圳 / C2 Exhibition Hall, North Zone, OCT-LOFT, Shenzhen": c2ExhibitionHall,
+  "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen": c2ExhibitionHall,
+  "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen (深圳南山区华侨城创意文化园北区 C2 展厅)": c2ExhibitionHall,
+  "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen": c2ExhibitionHall,
   "OCT-LOFT Creative Cultural Park, Shenzhen": { en: "OCT-LOFT Creative Cultural Park, Shenzhen", zh: "深圳华侨城创意文化园" },
   "muShenzhen · OCT-LOFT, Shenzhen": { en: "muShenzhen · OCT-LOFT, Shenzhen", zh: "muShenzhen · 深圳华侨城创意文化园" },
   "Shenzhen, Guangdong Province, China": { en: "Shenzhen, Guangdong, China", zh: "中国广东省深圳市" },
@@ -126,6 +133,8 @@ const locationSelections: Record<string, LocalizedText> = {
   "C 动手现场 / Workshop Room": { en: "C Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · C 动手现场" },
   "D 软着陆 / Soft Room": { en: "D Soft Room, muShenzhen Hub", zh: "muShenzhen 主会场 · D 软着陆" },
   "户外广场 Outdoor Plaza": { en: "Outdoor Plaza", zh: "户外广场" },
+  "香蕉攀岩（华侨城欢乐时光店）": { en: "Banana Climbing, OCT PARK Happy Time", zh: "香蕉攀岩（华侨城欢乐时光店）" },
+  "腾讯·前海企鹅岛 / Tencent Penguin Island": { en: "Tencent Penguin Island, Qianhai, Shenzhen", zh: "深圳前海 · 腾讯企鹅岛" },
   "深圳·Jazz Bar": { en: "Jazz Bar, Shenzhen", zh: "深圳 · 爵士酒吧" },
   "江门·华秋电子": { en: "Huaqiu Electronics, Jiangmen", zh: "江门 · 华秋电子" },
   "深圳·Seeed Studio 生产线": { en: "Seeed Studio Production Line, Bao’an, Shenzhen", zh: "深圳宝安 · Seeed Studio 生产线" },

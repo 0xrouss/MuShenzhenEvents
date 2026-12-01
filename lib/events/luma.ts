@@ -10,10 +10,12 @@ const PROGRAM_END = Date.parse("2026-12-19T00:00:00+08:00");
 const SOGOOD_RIDE_ID = "evt-sGy9nqmk1BbDOAf";
 // The organizers link these public listings from the program, and their own calendars host them.
 const linkedEventUrls = ["https://luma.com/team-j8tg", "https://luma.com/xs8p5f6w"];
+const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map([
-  ["evt-1yi8HmHA7h33EyB", { feed: null, venue: "OCT-LOFT Creative Cultural Park, Shenzhen" }], // Claw Hack
-  ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", venue: "OCT-LOFT Creative Cultural Park, Shenzhen" }], // ClawCon
-  ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: "华侨城创意文化园北区C2展厅" }], // Hardware Playground
+  ["evt-1yi8HmHA7h33EyB", { feed: null, venue: c2ExhibitionHall }], // Claw Hack
+  ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", venue: c2ExhibitionHall }], // ClawCon
+  ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: c2ExhibitionHall }], // Hardware Playground
+  ["evt-7YKB47JhsA5Gpfs", { feed: null, venue: "Nanshan, Shenzhen, Guangdong Province, China" }], // Robotics tour
 ]);
 
 function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {

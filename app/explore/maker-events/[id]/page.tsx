@@ -23,6 +23,7 @@ export default async function MakerEventDetailPage({ params, searchParams }: Pro
   const event = makerEvents.find((item) => item.id === id);
   const details = makerEventDetails[id];
   if (!event || !details) notFound();
+  const { references, ...visitDetails } = details;
   const category = exploreCategory(query.category);
   const hours = details.hours ?? (event.hours ? { en: event.hours, zh: event.hours } : undefined);
 
@@ -31,7 +32,8 @@ export default async function MakerEventDetailPage({ params, searchParams }: Pro
       name={event.name}
       category={makerLabel}
       dates={event.dates}
-      details={{ ...details, hours, address: event.venue }}
+      programLinks={references}
+      details={{ ...visitDetails, hours, address: event.venue }}
       coordinates={event.coordinates}
       copyAddress={event.mapQuery ? event.venue.zh : undefined}
       back={{ href: withExploreCategory("/explore/maker-events", category), label: makerLabel }}

@@ -52,6 +52,7 @@ type VisitPageProps = {
   photo?: { id: ExplorePhotoId; credit: PhotoCredit };
   details: VisitInformation;
   dates?: readonly { start: string; end?: string }[];
+  programLinks?: VisitInformation["references"];
   coordinates?: Coordinates;
   copyAddress?: string;
   back: { href: string; label: LocalizedText };
@@ -59,7 +60,7 @@ type VisitPageProps = {
 };
 
 export function VisitPage({
-  name, description, category, district, appointment, photo, details, dates, coordinates, copyAddress,
+  name, description, category, district, appointment, photo, details, dates, programLinks, coordinates, copyAddress,
   back, related,
 }: VisitPageProps) {
   const { language, locale, text: siteText } = useLanguage();
@@ -147,6 +148,11 @@ export function VisitPage({
               )}
               {details.admission && <div><dt>{text.admission}</dt><dd>{details.admission[language]}</dd></div>}
             </dl>
+            {programLinks && programLinks.length > 0 && (
+              <ul className={styles.programLinks} role="list">
+                {programLinks.map(({ href, label }) => <li key={href}><a href={href}>{label[language]}</a></li>)}
+              </ul>
+            )}
           </section>
         )}
       </div>

@@ -19,7 +19,7 @@ const getCachedEvents = unstable_cache(
     const events = await sources[source].fetchEvents();
     return { events, fetchedAt: new Date().toISOString() };
   },
-  ["mushenzhen-public-listings-v2"],
+  ["mushenzhen-public-listings-v3"],
   { revalidate: 300 },
 );
 
