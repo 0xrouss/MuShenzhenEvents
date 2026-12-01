@@ -1,0 +1,21 @@
+.photoInfo {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.photoInfo summary {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.photoInfo a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

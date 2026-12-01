@@ -1,22 +1,25 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, CalendarX, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, CalendarX, MapPin } from "lucide-react";
 import Link from "next/link";
-import { amapSearchUrl } from "../../../lib/amap";
 import { formatDay } from "../../../lib/events/days";
 import { AgendaDay, AgendaEventCard } from "../../agenda-cards";
 import { useLanguage } from "../../language-provider";
 import { ShenzhenHero } from "../../site-chrome";
+import { withExploreCategory, type Category } from "../categories";
+import { guideText } from "../recommendations";
 import type { MakerDay, MakerOccurrence } from "./events";
 import { makerText } from "./messages";
 import styles from "./maker-agenda.module.css";
 
 const shortDate = { month: "short", day: "numeric" } as const;
 
-function MakerCard({ event }: { event: MakerOccurrence }) {
+function MakerCard({ event, category }: { event: MakerOccurrence; category?: Category }) {
   const { language, locale, text } = useLanguage();
   const copy = makerText[language];
+  const guide = guideText[language];
   const name = event.name[language];
+  const href = withExploreCategory(`/explore/maker-events/${event.id}`, category);
 
   return (
     <AgendaEventCard
@@ -47,13 +50,13 @@ function MakerCard({ event }: { event: MakerOccurrence }) {
       )}
       actions={(
         <div className={`event-labels ${styles.actions}`}>
-          <a className={`event-source ${styles.details}`} href={event.source} target="_blank" rel="noreferrer" aria-label={copy.eventDetailsFor(name)}>
-            {copy.eventDetails} <ArrowUpRight aria-hidden="true" size={14} />
-          </a>
+          <Link className={`event-source ${styles.details}`} href={href} prefetch={false} aria-label={copy.eventDetailsFor(name)}>
+            {copy.eventDetails} <ArrowRight aria-hidden="true" size={14} />
+          </Link>
           {event.mapQuery && (
-            <a className={`event-source ${styles.map}`} href={amapSearchUrl(event.mapQuery)} target="_blank" rel="noreferrer" aria-label={`${text.openInAmap} · ${name}`}>
-              <MapPin aria-hidden="true" size={14} /> {text.openInAmap}
-            </a>
+            <Link className={`event-source ${styles.map}`} href={`${href}#location`} prefetch={false} aria-label={event.coordinates ? guide.mapFor(name) : guide.locationFor(name)}>
+              <MapPin aria-hidden="true" size={14} /> {event.coordinates ? guide.map : guide.location}
+            </Link>
           )}
         </div>
       )}
@@ -61,7 +64,7 @@ function MakerCard({ event }: { event: MakerOccurrence }) {
   );
 }
 
-export function MakerAgenda({ days, backHref }: { days: readonly MakerDay[]; backHref: string }) {
+export function MakerAgenda({ days, backHref, category }: { days: readonly MakerDay[]; backHref: string; category?: Category }) {
   const { language, locale, text } = useLanguage();
   const copy = makerText[language];
 
@@ -79,7 +82,7 @@ export function MakerAgenda({ days, backHref }: { days: readonly MakerDay[]; bac
               <AgendaDay key={day} day={day} id={`maker-${day}`} locale={locale}>
                 <ol className="event-list" role="list">
                   {events.map((event) => (
-                    <li key={`${event.id}-${event.start}`}><MakerCard event={event} /></li>
+                    <li key={`${event.id}-${event.start}`}><MakerCard event={event} category={category} /></li>
                   ))}
                 </ol>
               </AgendaDay>

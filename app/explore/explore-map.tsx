@@ -5,10 +5,22 @@ import "leaflet-gesture-handling/dist/leaflet-gesture-handling.css";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import { Maximize, Minus, Plus } from "lucide-react";
 import { useEffect, useRef, type KeyboardEvent } from "react";
-import { amapSearchUrl } from "../../lib/amap";
 import type { Language } from "../../lib/events/types";
-import { guideText, type Recommendation } from "./recommendations";
+import { guideText, type Coordinates, type LocalizedText } from "./recommendations";
 import styles from "./explore.module.css";
+
+export type MapLocation = {
+  id?: string;
+  name: LocalizedText;
+  coordinates: Coordinates;
+  subtitle?: LocalizedText;
+  href?: string;
+};
+
+export type MapSelection = {
+  placeId: string;
+  keyboardTrigger?: HTMLButtonElement;
+};
 
 const mapText = {
   en: {
@@ -37,13 +49,13 @@ const mapText = {
   },
 };
 
-function fitPlaces(map: LeafletMap | null, places: readonly Recommendation[]) {
+function fitPlaces(map: LeafletMap | null, places: readonly MapLocation[]) {
   if (!map) return;
   map.closePopup();
   map.fitBounds(places.map((place) => place.coordinates), {
     paddingTopLeft: [24, 28],
     paddingBottomRight: [60, 28],
-    maxZoom: 14,
+    maxZoom: places.length === 1 ? 16 : 14,
     animate: false,
   });
 }
@@ -56,7 +68,7 @@ function handleClusterSpace(event: KeyboardEvent<HTMLDivElement>) {
   if (event.type === "keyup") target.click();
 }
 
-function placeMarker(map: LeafletMap, place: Recommendation, language: Language) {
+function placeMarker(map: LeafletMap, place: MapLocation, language: Language) {
   const name = place.name[language];
   const text = guideText[language];
   const pin = document.createElement("button");
@@ -70,20 +82,27 @@ function placeMarker(map: LeafletMap, place: Recommendation, language: Language)
   details.className = styles.mapPlace;
   const title = document.createElement("strong");
   title.textContent = name;
-  const district = document.createElement("span");
-  district.textContent = place.district[language];
-  const directions = document.createElement("a");
-  directions.href = amapSearchUrl(place.mapQuery ?? place.name.zh);
-  directions.target = "_blank";
-  directions.rel = "noreferrer";
-  directions.textContent = text.map;
-  directions.setAttribute("aria-label", text.mapFor(name));
+  details.append(title);
+  if (place.subtitle) {
+    const subtitle = document.createElement("span");
+    subtitle.textContent = place.subtitle[language];
+    details.append(subtitle);
+  }
   const close = document.createElement("button");
   close.type = "button";
   close.className = styles.mapPlaceClose;
   close.textContent = "×";
   close.setAttribute("aria-label", mapText[language].close);
-  details.append(title, district, directions, close);
+  let popupAction: HTMLElement = close;
+  if (place.href) {
+    const link = document.createElement("a");
+    link.href = place.href;
+    link.textContent = text.visitorInfo;
+    link.setAttribute("aria-label", text.visitorInfoFor(name));
+    popupAction = link;
+    details.append(link);
+  }
+  details.append(close);
 
   const placePin = marker(place.coordinates, {
     keyboard: false,
@@ -106,6 +125,10 @@ function placeMarker(map: LeafletMap, place: Recommendation, language: Language)
     pin.focus({ preventScroll: true });
   }
 
+  function focusDetails() {
+    popupAction.focus({ preventScroll: true });
+  }
+
   pin.addEventListener("focus", () => {
     if (pin.matches(":focus-visible")) map.panInside(place.coordinates, { padding: [20, 20], animate: false });
   });
@@ -117,15 +140,22 @@ function placeMarker(map: LeafletMap, place: Recommendation, language: Language)
   });
   placePin.on("popupopen", () => {
     pin.setAttribute("aria-expanded", "true");
-    if (pin.matches(":focus-visible")) directions.focus({ preventScroll: true });
+    if (pin.matches(":focus-visible")) focusDetails();
   });
   placePin.on("popupclose", () => pin.setAttribute("aria-expanded", "false"));
-  return placePin;
+  return { place, layer: placePin, focusDetails };
 }
 
-export function ExploreMap({ places, language }: { places: readonly Recommendation[]; language: Language }) {
+export function ExploreMap({ places, language, label, selection }: {
+  places: readonly MapLocation[];
+  language: Language;
+  label?: string;
+  selection?: MapSelection;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap>(null);
+  const markersRef = useRef<{ group: MarkerClusterGroup; pins: ReturnType<typeof placeMarker>[] }>(null);
+  const pendingSelectionRef = useRef<MapSelection>(null);
   const text = mapText[language];
 
   useEffect(() => {
@@ -137,6 +167,7 @@ export function ExploreMap({ places, language }: { places: readonly Recommendati
       maxZoom: 19,
       zoomSnap: 0.25,
       zoomControl: false,
+      zoomAnimation: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       scrollWheelZoom: false,
       gestureHandling: true,
       gestureHandlingOptions: { text: text.gestures, duration: 1000 },
@@ -144,7 +175,7 @@ export function ExploreMap({ places, language }: { places: readonly Recommendati
     const map = createMap(container, options) as LeafletMap & { gestureHandling: Handler };
     map.attributionControl.setPrefix(false);
     tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> · ODbL',
     }).addTo(map);
     mapRef.current = map;
 
@@ -163,6 +194,7 @@ export function ExploreMap({ places, language }: { places: readonly Recommendati
     fitPlaces(map, places);
     const group = new MarkerClusterGroup({
       maxClusterRadius: 34,
+      animate: false, // Keep marker changes in sync with programmatic map moves and resets.
       showCoverageOnHover: false,
       clusterLabel: (cluster) => guideText[language].placeCount(cluster.getChildCount()),
       iconCreateFunction: (cluster) => divIcon({
@@ -171,10 +203,55 @@ export function ExploreMap({ places, language }: { places: readonly Recommendati
         iconSize: [34, 34],
       }),
     }) as MarkerClusterGroup & Layer; // The cluster package ships types for Leaflet 2, but also supports 1.9.
-    group.addLayers(places.map((place) => placeMarker(map, place, language)));
+    const pins = places.map((place) => placeMarker(map, place, language));
+    group.addLayers(pins.map(({ layer }) => layer));
     group.addTo(map);
-    return () => { group.remove(); };
+    markersRef.current = { group, pins };
+    return () => {
+      markersRef.current = null;
+      group.remove();
+    };
   }, [places, language]);
+
+  useEffect(() => {
+    if (!selection) return;
+    const map = mapRef.current;
+    const markers = markersRef.current;
+    const target = markers?.pins.find(({ place }) => place.id === selection.placeId);
+    if (!map || !markers || !target) return;
+
+    pendingSelectionRef.current = selection;
+    const { group } = markers;
+    const { layer, place } = target;
+    const frame = requestAnimationFrame(() => {
+      if (pendingSelectionRef.current !== selection || markersRef.current !== markers) return;
+
+      map.setView(place.coordinates, Math.max(map.getZoom(), 15), { animate: false });
+      if (group.getVisibleParent(layer) !== layer) {
+        map.setView(place.coordinates, map.getMaxZoom(), { animate: false });
+        const cluster = group.getVisibleParent(layer);
+        // Center the remaining cluster before it spreads out overlapping pins.
+        if (cluster && cluster !== layer) map.panTo(cluster.getLatLng(), { animate: false });
+      }
+
+      group.zoomToShowLayer(layer, () => {
+        if (pendingSelectionRef.current !== selection || markersRef.current !== markers) return;
+        pendingSelectionRef.current = null;
+        layer.openPopup();
+        if (selection.keyboardTrigger === document.activeElement) target.focusDetails();
+      });
+    });
+
+    return () => {
+      pendingSelectionRef.current = null;
+      cancelAnimationFrame(frame);
+    };
+  }, [selection]);
+
+  function resetView() {
+    pendingSelectionRef.current = null;
+    fitPlaces(mapRef.current, places);
+  }
 
   return (
     <div className={styles.mapFrame}>
@@ -185,7 +262,7 @@ export function ExploreMap({ places, language }: { places: readonly Recommendati
         <button type="button" aria-label={text.zoomOut} title={text.zoomOut} onClick={() => mapRef.current?.zoomOut()}>
           <Minus aria-hidden="true" size={19} />
         </button>
-        <button type="button" aria-label={text.fit} title={text.fit} onClick={() => fitPlaces(mapRef.current, places)}>
+        <button type="button" aria-label={text.fit} title={text.fit} onClick={resetView}>
           <Maximize aria-hidden="true" size={17} />
         </button>
       </div>
@@ -193,7 +270,7 @@ export function ExploreMap({ places, language }: { places: readonly Recommendati
         ref={containerRef}
         className={styles.mapCanvas}
         role="group"
-        aria-label={text.label}
+        aria-label={label ?? text.label}
         onKeyDown={handleClusterSpace}
         onKeyUp={handleClusterSpace}
       />

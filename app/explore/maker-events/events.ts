@@ -1,4 +1,5 @@
 import type { Language } from "../../../lib/events/types";
+import type { Coordinates } from "../recommendations";
 
 type LocalizedText = Record<Language, string>;
 type DateRange = { start: string; end?: string };
@@ -10,6 +11,7 @@ type MakerEvent = {
   hours?: string;
   venue: LocalizedText;
   mapQuery?: string;
+  coordinates?: Coordinates;
   description: LocalizedText;
   source: string;
 };
@@ -17,13 +19,14 @@ type MakerEvent = {
 export type MakerOccurrence = Omit<MakerEvent, "dates"> & DateRange;
 export type MakerDay = { day: string; events: MakerOccurrence[] };
 
-const events: readonly MakerEvent[] = [
+export const makerEvents: readonly MakerEvent[] = [
   {
     id: "dmp-expo",
     name: { en: "DMP Greater Bay Area Industrial Expo", zh: "DMP 大湾区工业博览会" },
     dates: [{ start: "2026-12-03", end: "2026-12-06" }],
     venue: { en: "Shenzhen World Exhibition & Convention Center, 1 Zhancheng Rd, Bao’an", zh: "深圳国际会展中心（宝安区展城路 1 号）" },
     mapQuery: "深圳国际会展中心（宝安）",
+    coordinates: [22.700480, 113.769070], // OpenStreetMap way 1005694758
     description: {
       en: "See industrial automation, machining and 3D printing. Dec 3–5, 09:30–17:00. Dec 6, 09:30–14:00. Last entry is one hour before closing. Admission is free for trade visitors. You can use a passport for online registration and badge pickup.",
       zh: "参观工业自动化、机械加工和 3D 打印展区。12 月 3 至 5 日 09:30–17:00，12 月 6 日 09:30–14:00。每日闭馆前一小时停止入场。专业观众免费，可凭护照预登记和现场领证。",
@@ -37,6 +40,7 @@ const events: readonly MakerEvent[] = [
     hours: "19:00–22:00",
     venue: { en: "Room 314-E, HKUST Shenzhen IER Building, 9 Yuexing 1st Road, Nanshan", zh: "南山区粤兴一道 9 号香港科技大学产学研大楼 314-E 室" },
     mapQuery: "香港科技大学深圳产学研大楼",
+    coordinates: [22.533970, 113.938370], // OpenStreetMap way 215919957
     description: {
       en: "Bring a project or come hear what Shenzhen’s open hardware and software community is building. The Thursday meetup is free and open to drop-ins.",
       zh: "带上自己的项目，或来听听深圳的开源软硬件爱好者最近在做什么。周四聚会免费，可直接到场。",
@@ -62,6 +66,7 @@ const events: readonly MakerEvent[] = [
     hours: "09:00–18:00",
     venue: { en: "Bolin Ballroom, 3F, Sheraton Shenzhen Nanshan, 4088 Liuxian Blvd", zh: "深圳博林天瑞喜来登酒店 3 楼博林宴会厅（南山区留仙大道 4088 号）" },
     mapQuery: "深圳博林天瑞喜来登酒店",
+    coordinates: [22.586050, 113.966920], // OpenStreetMap way 1021451967
     description: {
       en: "Explore Qualcomm’s robotics platforms, SDKs and development tools. The program includes more than 90 demos across three exhibition zones and the robotics competition awards. Apply to attend.",
       zh: "了解高通机器人平台、SDK 和开发工具。大会设有三大展区、90 多项演示，并将颁发机器人大赛奖项。参加活动需申请报名。",
@@ -74,6 +79,7 @@ const events: readonly MakerEvent[] = [
     dates: [{ start: "2026-12-12", end: "2026-12-13" }],
     venue: { en: "Vanke Cloud Design Commune, Nanshan", zh: "南山区万科云设计公社" },
     mapQuery: "万科云设计公社",
+    coordinates: [22.578900, 113.935418], // Vanke Design Commune
     description: {
       en: "Meet the makers behind robots and open hardware projects. The Dec 12 Innovation Forum explores embodied intelligence at the Maker Garden Stage. Alpha Camp workshops require a separate pass.",
       zh: "看机器人和开源硬件展品，与创客交流。12 月 12 日的创新论坛在创客花园舞台讨论具身智能。Alpha Camp 工作坊需另购通票。",
@@ -87,6 +93,7 @@ const events: readonly MakerEvent[] = [
     hours: "09:30–17:30",
     venue: { en: "Fuzi Conference Center, Pengrunda Plaza West Tower, 11F", zh: "鹏润达广场西座 11 楼夫子国际会议中心" },
     mapQuery: "鹏润达广场西座",
+    coordinates: [22.521360, 113.936280], // OpenStreetMap way 737426474
     description: {
       en: "Join talks and workshops on AI, cloud tools, and app development. Talks are in Mandarin and admission requires a paid ticket.",
       zh: "参加 AI、云工具和应用开发主题的演讲与工作坊。演讲使用普通话，入场需购票。",
@@ -115,6 +122,7 @@ const events: readonly MakerEvent[] = [
       zh: "南山区海德一道 1218 号深圳湾万象城 D 区 3 层 DL307，BASE 数字艺术中心",
     },
     mapQuery: "深圳湾万象城 BASE数字艺术中心",
+    coordinates: [22.520203, 113.936004], // Shenzhen Bay MixC Zone D
     description: {
       en: "Try consumer AI devices at the demo tables and meet the teams behind them. Look for the Public ticket for Dec 15.",
       zh: "在展台上手体验消费级 AI 设备，和产品团队聊聊。购票时选择 12 月 15 日公众日门票。",
@@ -126,7 +134,7 @@ const events: readonly MakerEvent[] = [
 export function upcomingMakerDays(today: string): MakerDay[] {
   const days = new Map<string, MakerOccurrence[]>();
 
-  for (const { dates, ...event } of events) {
+  for (const { dates, ...event } of makerEvents) {
     for (const date of dates) {
       if ((date.end ?? date.start) < today) continue;
       // An ongoing fair belongs under today's heading and keeps its original date range.

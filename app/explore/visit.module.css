@@ -1,0 +1,191 @@
+.visitPage {
+  padding-block-end: 2rem;
+}
+
+.hero {
+  padding: clamp(1.35rem, 3.8vw, 2.45rem);
+}
+
+.heroWithPhoto {
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 40%);
+  align-items: center;
+  gap: clamp(1.1rem, 3vw, 2.05rem);
+}
+
+.context {
+  display: block;
+}
+
+.lead, .chineseName {
+  color: #e1efe5;
+  line-height: 1.55;
+}
+
+.lead {
+  max-inline-size: 55ch;
+}
+
+.chineseName {
+  font-size: 0.9rem;
+}
+
+.photo {
+  margin: 0;
+  overflow: clip;
+  border: 1px solid #dae9d041;
+  border-radius: 12px;
+}
+
+.photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  padding: 0.45rem 0.65rem;
+  color: #e1efe5;
+  background: #13231c;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bodyGrid {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+  margin-block-start: 1.05rem;
+}
+
+.bodyWithFacts {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+
+.panel, .location {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+
+.panel :where(p, li), .location :where(p, dd) {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel h3 {
+  margin-block-start: 0.25rem;
+  font-size: 0.97rem;
+}
+
+.panel ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.facts, .transit {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.facts dt, .transit dt {
+  font-size: 0.86rem;
+  font-weight: 680;
+}
+
+.facts dd, .transit dd {
+  margin-inline-start: 0;
+  color: var(--muted);
+}
+
+.panel .dates {
+  list-style: none;
+  padding: 0;
+}
+
+.location, .related {
+  margin-block-start: 1rem;
+}
+
+.location {
+  scroll-margin-block-start: 1rem;
+}
+
+.location h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.location > :last-child {
+  margin-block-end: 0;
+}
+
+.addressChinese, .copyAddress > span {
+  font-size: 0.91rem;
+}
+
+.copyAddress {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.copyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+}
+
+.copyActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-block-size: 40px;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--link);
+  background: var(--surface);
+  font-size: 0.83rem;
+  font-weight: 620;
+}
+
+.copyActions button:hover {
+  background: var(--surface-hover);
+}
+
+.copyStatus {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.related ul {
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.related a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 32px;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .heroWithPhoto, .bodyWithFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

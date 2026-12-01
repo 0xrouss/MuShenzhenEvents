@@ -59,14 +59,14 @@ export function ThemeSelect({ id }: { id?: string }) {
   const ThemeIcon = theme === "light" ? Sun : theme === "dark" ? Moon : SunMoon;
 
   return (
-    <div className="control theme-select">
-      <ThemeIcon size={17} aria-hidden="true" />
-      <ChevronDown size={12} aria-hidden="true" />
+    <div className="select-field theme-select">
+      <span className="theme-indicator" aria-hidden="true"><ThemeIcon size={17} /></span>
       <select id={id} aria-label={text.theme} title={text.theme} value={theme} onChange={(event) => selectTheme(chooseTheme(event.currentTarget.value))}>
         <option value="system">{systemTheme ? text.systemTheme(text.themeOptions[systemTheme]) : text.themeOptions.system}</option>
         <option value="light">{text.themeOptions.light}</option>
         <option value="dark">{text.themeOptions.dark}</option>
       </select>
+      <ChevronDown className="select-chevron" aria-hidden="true" size={16} />
     </div>
   );
 }

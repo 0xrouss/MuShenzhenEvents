@@ -1,0 +1,90 @@
+import type { VisitInformation } from "../visit-information";
+
+export const makerEventDetails: Record<string, VisitInformation> = {
+  "dmp-expo": {
+    about: {
+      en: "The four-day trade show brings together machining, industrial automation, additive manufacturing, and other factory technologies. Visitors can compare manufacturing equipment and meet suppliers.",
+      zh: "这场为期四天的行业展会汇集机械加工、工业自动化、增材制造及其他工厂技术。参观者可比较制造设备并与供应商交流。",
+    },
+    hours: { en: "Dec 3–5, 09:30–17:00. Dec 6, 09:30–14:00. Last entry is one hour before closing.", zh: "12 月 3–5 日 09:30–17:00，12 月 6 日 09:30–14:00。闭馆前一小时停止入场。" },
+    admission: { en: "Free for trade visitors with real-name registration.", zh: "专业观众实名登记后免费入场。" },
+    transit: { en: "Use Lines 12 or 20 to Shenzhen World. The venue is the Bao’an exhibition center on Zhancheng Road.", zh: "乘地铁 12 或 20 号线至国展站，展馆位于宝安区展城路。" },
+    tips: [
+      { en: "Register through the DMP website or its WeChat mini-program. International visitors can use a passport and should bring it to collect their badge.", zh: "通过大湾区工博会官网或微信小程序登记。境外观众可用护照登记，现场领证时请带同一本护照。" },
+    ],
+  },
+  szdiy: {
+    about: {
+      en: "SZDIY’s Thursday gathering is an open meet-up for people who build hardware and software. Bring a project to share, ask for help with a build, or listen to what other makers are working on.",
+      zh: "深圳 DIY 的周四开放聚会面向软硬件爱好者。可以带项目来分享、就制作问题求助，或听听其他创客最近在做什么。",
+    },
+    admission: { en: "Free. Drop in during the meetup.", zh: "免费，聚会期间可直接到场。" },
+    transit: { en: "Line 9 to Yuehaimen, Exit A. Walk about 300 metres southwest to the HKUST building and take the lift to Room 314-E.", zh: "地铁 9 号线粤海门站 A 口，向西南步行约 300 米至香港科技大学产学研大楼，前往 314-E 室。" },
+  },
+  kickstarter: {
+    about: {
+      en: "Kickstarter China’s sixth creators’ summit covers its year in crowdfunding, the retail opportunities that come after a campaign, and the role of creators in launching products. Meet founders and try some of their projects.",
+      zh: "第六届 Kickstarter 中国创造者年会回顾年度众筹动态，讨论众筹结束后的零售机会和内容创作者在产品发布中的作用。现场可认识创业者并体验部分项目。",
+    },
+    admission: { en: "Apply for a free place by Dec 2 at 23:00. The organizer approves places and sends the venue to accepted attendees.", zh: "请于 12 月 2 日 23:00 前申请免费名额。主办方审核后向通过者发送具体地址。" },
+    tips: [
+      { en: "Check-in runs from 14:30 to 15:00. The program includes an annual recap, panel discussions, and time to meet other creators.", zh: "14:30–15:00 签到。议程包括年度回顾、圆桌讨论和创造者交流。" },
+    ],
+  },
+  "qualcomm-robotics": {
+    about: {
+      en: "Qualcomm’s developer conference covers computing platforms, operating systems, AI software, and SDKs for robotics. More than 30 partners and over 90 demos feature across three zones, with sessions on perception, control, and interaction.",
+      zh: "高通开发者大会介绍机器人计算平台、操作系统、AI 软件和 SDK。三大展区汇集 30 多家合作伙伴及 90 多项演示，内容涉及感知、控制和交互。",
+    },
+    admission: { en: "Apply through the organizer. Approved registrations include a lunch voucher and a gift listed by the organizer.", zh: "通过主办方渠道申请。主办方公告显示，报名成功可领取午餐券及礼品。" },
+    tips: [
+      { en: "The program includes the awards for the Qualcomm Embodied AI and Robotics Competition. Go to the Bolin Ballroom on the third floor of the Sheraton.", zh: "议程包括高通具身智能与机器人大赛颁奖。会场在喜来登酒店三楼博林宴会厅。" },
+    ],
+  },
+  "maker-faire": {
+    about: {
+      en: "Meet makers working on robotics, open hardware, AI, and digital fabrication. The Dec 12 Innovation Forum at the open-air Maker Garden Stage focuses on embodied intelligence.",
+      zh: "与机器人、开源硬件、AI 和数字制造领域的创客交流。12 月 12 日，室外创客花园舞台的创新论坛聚焦具身智能。",
+    },
+    admission: { en: "The Innovation Forum welcomes walk-ins. Alpha Camp passes and workshop sign-ups are handled separately by the organizer.", zh: "创新论坛可直接到场。Alpha Camp 通票及工作坊由主办方单独办理报名。" },
+    transit: { en: "Use Line 13 to Shigu, Exit B, for the Design Commune in Xili.", zh: "可乘地铁 13 号线至石鼓站 B 口，前往西丽设计公社。" },
+    tips: [
+      { en: "Choose workshops in advance if you want hands-on sessions. Exhibits and talks run across the two-day fair.", zh: "想参加动手活动，可提前选定工作坊。展览与分享贯穿两天。" },
+    ],
+    related: ["chaihuo-makerspace", "akimbo-xili-design-commune"],
+    references: [
+      { label: { en: "Innovation Forum program", zh: "创新论坛议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/19/2026-innovation-forum-theme-and-speaker-lineup-revealed-maker-renaissance-a-new-world-for-makers-in-the-age-of-embodied-intelligence/" },
+      { label: { en: "Alpha Camp program", zh: "Alpha Camp 活动安排" }, href: "https://www.shenzhenmakerfaire.com/2026/11/04/alpha-camp-two-days-of-hands-on-discovery-at-maker-faire-shenzhen-2026/" },
+    ],
+  },
+  devfest: {
+    about: {
+      en: "GDG Shenzhen’s DevFest brings Greater Bay Area developers together for talks and hands-on sessions about AI, cloud services, developer tools, and how to build the next generation of apps.",
+      zh: "深圳谷歌开发者社区的 DevFest 汇集大湾区开发者，通过演讲与动手环节讨论 AI、云服务、开发工具和下一代应用开发。",
+    },
+    admission: { en: "Paid ticket through GDG Shenzhen. Talks are in Mandarin.", zh: "通过深圳 GDG 购票，演讲使用普通话。" },
+    tips: [
+      { en: "Use the west tower of Pengrunda Plaza. The conference center is on the 11th floor.", zh: "请从鹏润达广场西座进入，会议中心在 11 楼。" },
+    ],
+  },
+  "seeed-hitour": {
+    about: {
+      en: "See the robotics production chain during a visit to RPS for machining, Seeed’s Agile Manufacturing Center for PCB assembly and testing, and Seeed Studio headquarters for a discussion with its Fusion team.",
+      zh: "沿机器人的生产链参观 RPS 机械加工厂、Seeed 敏捷制造中心的电路板组装及测试，并到矽递总部与 Fusion 团队交流。",
+    },
+    admission: { en: "Free with approval. Apply for the full day, morning (08:30–12:30), or afternoon (14:30–17:00). The organizer prioritizes full-day applicants.", zh: "申请通过后免费。可申请全天、上午场（08:30–12:30）或下午场（14:30–17:00），全天申请者优先。" },
+    tips: [
+      { en: "Morning check-in starts at 08:00. RPS comes first, with Seeed’s assembly center around 11:00, lunch and networking at 13:00, and the headquarters visit from 14:30.", zh: "上午 08:00 开始签到，先去 RPS，约 11:00 参访矽递组装中心，13:00 午餐交流，14:30 起参观总部。" },
+    ],
+    related: ["seeed-studio", "seeed-studio-store"],
+  },
+  "pulse-open": {
+    about: {
+      en: "PULSE OPEN is the public hands-on day at the hardware showcase. Try consumer AI devices at the demo tables, meet their teams, and see the main hall’s projection installation.",
+      zh: "PULSE OPEN 是硬件展的公众体验日，可在展台试用消费级 AI 设备、与团队交流，并看主展厅的投影装置。",
+    },
+    admission: { en: "Choose the Public ticket for Dec 15. The organizer lists it separately from the launch show and founder sessions.", zh: "请选择 12 月 15 日公众日门票，发布会和创始人活动另有安排。" },
+    transit: { en: "Use the Houhai metro connection to Shenzhen Bay MixC, then head to Zone D, Level 3, unit DL307.", zh: "从后海地铁站连通深圳湾万象城，再前往 D 区 3 层 DL307。" },
+    related: ["pollyfab-mixc", "bambu-lab-mixc"],
+  },
+};

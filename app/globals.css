@@ -202,12 +202,12 @@ a {
   white-space: nowrap;
 }
 
-.site-nav a:hover, .site-nav a[aria-current="page"] {
+.site-nav a:hover, .site-nav a[aria-current] {
   color: var(--ink);
   background: var(--surface-hover);
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
@@ -233,29 +233,91 @@ a {
   display: none;
 }
 
-.language-select {
+.select-field {
   position: relative;
+  min-inline-size: 0;
 }
 
-.language-select select {
+.select-field > select, .theme-indicator {
+  border: 1px solid var(--muted);
+  border-color: color-mix(in srgb, var(--muted) 70%, var(--line));
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.select-field > select {
   appearance: none;
-  padding-inline: 32px 29px;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding-block: 0.4rem;
+  padding-inline: 0.875rem 2.5rem;
+  font-size: max(1rem, 1em);
+  font-weight: 600;
 }
 
-.language-select svg {
+.select-field > svg {
   position: absolute;
-  top: 50%;
+  inset-block-start: 50%;
   color: var(--muted);
   transform: translateY(-50%);
   pointer-events: none;
 }
 
-.language-icon {
-  left: 10px;
+.select-chevron {
+  inset-inline-end: 0.875rem;
 }
 
-.language-chevron {
-  right: 9px;
+.language-icon, .theme-indicator {
+  display: none;
+}
+
+@media (hover: hover) {
+  .select-field > select:hover, .theme-select:hover .theme-indicator {
+    background: var(--surface-hover);
+  }
+}
+
+@media (width > 640px) {
+  .language-select > select {
+    min-block-size: 38px;
+    padding-inline: 2rem 1.875rem;
+    font-size: 0.83rem;
+  }
+
+  .language-icon {
+    display: block;
+    inset-inline-start: 0.625rem;
+  }
+
+  .header-setting .select-chevron {
+    inset-inline-end: 0.625rem;
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  .theme-indicator {
+    display: flex;
+    align-items: center;
+    inline-size: 3.375rem;
+    min-block-size: 38px;
+    padding-inline-start: 0.625rem;
+    color: var(--muted);
+  }
+
+  .theme-select > select {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    min-block-size: 0;
+    padding: 0;
+    opacity: 0;
+  }
+
+  .theme-select:has(> select:focus-visible) .theme-indicator {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
 }
 
 .main-content {
@@ -316,6 +378,24 @@ a {
   color: #edf5eb;
   font-size: 1.04rem;
   font-weight: 520;
+}
+
+.hero-byline {
+  margin-block-start: 0.55rem;
+  color: #edf5eb;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.hero-byline a {
+  color: #dbf4af;
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-byline a:focus-visible {
+  outline-color: currentColor;
 }
 
 .schedule-content {
@@ -417,33 +497,6 @@ a {
 .control:disabled {
   color: var(--disabled-ink);
   background: var(--surface-muted);
-}
-
-.control.theme-select {
-  position: relative;
-  min-inline-size: 44px;
-  gap: 3px;
-  overflow: clip;
-  padding-inline: 7px;
-  color: var(--muted);
-}
-
-.control.theme-select, .control.theme-select:hover {
-  border-color: ButtonText;
-  border-color: light-dark(#7d8d81, #758b7c);
-}
-
-.theme-select select {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  opacity: 0;
-}
-
-.theme-select:has(> select:focus-visible) {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
 }
 
 .date-jump {
@@ -1821,7 +1874,7 @@ button.agenda-calendar-day[aria-current="true"] {
     overflow-wrap: anywhere;
   }
 
-  .site-nav a[aria-current="page"] {
+  .site-nav a[aria-current] {
     background: transparent;
     font-weight: 700;
     text-decoration: none;
@@ -1835,7 +1888,7 @@ button.agenda-calendar-day[aria-current="true"] {
     border-radius: 9px;
   }
 
-  .site-nav a[aria-current="page"] .site-nav-icon {
+  .site-nav a[aria-current] .site-nav-icon {
     color: var(--green);
     background: var(--soft-green);
   }
@@ -1856,7 +1909,7 @@ button.agenda-calendar-day[aria-current="true"] {
     background: transparent;
   }
 
-  .header-settings-toggle:is(:hover, [aria-expanded="true"]) {
+  .header-settings-toggle:is(:hover, [aria-expanded="true"], :has(+ .header-controls:popover-open)) {
     background: var(--surface-hover);
   }
 
@@ -1867,15 +1920,16 @@ button.agenda-calendar-day[aria-current="true"] {
     inset: auto;
     inset-inline-end: 0;
     inset-block-start: calc(100% + 6px);
-    inline-size: min(248px, calc(100vw - 32px));
+    inline-size: min(16rem, calc(100vw - 2rem));
     max-block-size: calc(100dvh - var(--phone-nav-height) - 72px);
     margin: 0;
-    padding: 10px;
+    padding: 0.875rem;
     overflow: auto;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
+    border-radius: 14px;
+    background: var(--surface-raised);
     color: var(--ink);
+    box-shadow: 0 12px 32px var(--scroll-shadow);
   }
 
   .header-controls[popover] {
@@ -1885,52 +1939,20 @@ button.agenda-calendar-day[aria-current="true"] {
 
   .header-controls:is([data-open], :popover-open) {
     display: grid;
-    gap: 6px;
+    gap: 0.875rem;
   }
 
   .header-setting {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 10px;
-    padding-inline-start: 4px;
+    display: grid;
+    gap: 0.375rem;
+    min-inline-size: 0;
   }
 
   .header-setting-label {
     display: block;
-    font-size: 0.875rem;
-    font-weight: 550;
-  }
-
-  .header-setting .language-select, .header-setting .theme-select, .header-controls select {
-    max-inline-size: 100%;
-  }
-
-  .header-controls .control {
-    min-block-size: 46px;
-  }
-
-  .header-controls select {
-    font-size: 1rem;
-  }
-
-  .header-controls .theme-select {
-    padding-inline: 0;
-    overflow: visible;
-    border-color: var(--line);
-  }
-
-  .header-controls .theme-select svg {
-    display: none;
-  }
-
-  .header-controls .theme-select select {
-    position: static;
-    inline-size: auto;
-    opacity: 1;
-    padding-inline: 7px;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 650;
   }
 
   .brand {
@@ -1942,18 +1964,6 @@ button.agenda-calendar-day[aria-current="true"] {
     width: 30px;
     height: 30px;
     border-radius: 8px;
-  }
-
-  .language-select select {
-    padding-inline: 8px 20px;
-  }
-
-  .language-chevron {
-    right: 6px;
-  }
-
-  .language-icon {
-    display: none;
   }
 
   .main-content {
@@ -2121,12 +2131,13 @@ button.agenda-calendar-day[aria-current="true"] {
     --focus-ring: Highlight;
   }
 
-  .control.theme-select, .control.theme-select:hover {
+  .theme-indicator {
     border-color: ButtonText;
     color: ButtonText;
+    background: ButtonFace;
   }
 
-  .site-nav a[aria-current="page"] .site-nav-icon {
+  .site-nav a[aria-current] .site-nav-icon {
     border: 1px solid currentColor;
   }
 
