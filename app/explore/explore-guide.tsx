@@ -8,7 +8,6 @@ import { useLanguage } from "../language-provider";
 import { categories, categoryLabels, withExploreCategory } from "./categories";
 import type { MapLocation, MapSelection } from "./explore-map";
 import { ExploreMapView } from "./explore-map-view";
-import { PhotoAttribution } from "./photo-attribution";
 import { photoCredits } from "./photo-credits";
 import { guideText, recommendations } from "./recommendations";
 import { useExploreCategory } from "./use-explore-category";
@@ -166,7 +165,6 @@ export function ExploreGuide() {
           );
         })}
       </ul>
-      <PhotoAttribution credit={photoCredits.hero} language={language} />
     </section>
   );
 }

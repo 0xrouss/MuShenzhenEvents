@@ -50,10 +50,6 @@
   padding-block-end: 1.5rem;
 }
 
-.places > details {
-  margin-block-start: 0.5rem;
-}
-
 .sectionHeading {
   display: flex;
   flex-wrap: wrap;

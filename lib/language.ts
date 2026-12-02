@@ -1,4 +1,4 @@
-import type { Language, LocalizedEvent } from "./events/types";
+import { isRegistrationClosed, type Language, type LocalizedEvent } from "./events/types";
 
 export const languageCookie = "mushenzhen-language";
 export const locales = { en: "en-US", zh: "zh-CN" } as const;
@@ -21,7 +21,7 @@ export function eventLocation(event: LocalizedEvent, language: Language): string
 }
 
 export function eventClosure(event: LocalizedEvent, language: Language) {
-  const closed = event.listings.filter((listing) => listing.status === "closed");
+  const closed = event.listings.filter(isRegistrationClosed);
   if (!closed.length) return null;
 
   const text = messages[language];
@@ -30,7 +30,7 @@ export function eventClosure(event: LocalizedEvent, language: Language) {
   }
 
   const provider = closed.find(({ source }) => (
-    event.listings.every((listing) => listing.source !== source || listing.status === "closed")
+    event.listings.every((listing) => listing.source !== source || isRegistrationClosed(listing))
   ))?.source;
   if (!provider) return null;
 

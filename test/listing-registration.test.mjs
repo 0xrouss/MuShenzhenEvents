@@ -30,3 +30,26 @@ test("Luma imports published registration availability even when ticket inventor
     assert.equal(listing.registrationClosed, closed, availability ?? "missing availability");
   }
 });
+
+test("Sola imports full sessions as closed when no waitlist is offered", async ({ mock }) => {
+  const cases = [
+    { full: true, waitlist: false, closed: true },
+    { full: true, waitlist: true, closed: false },
+    { full: false, waitlist: false, closed: false },
+    { full: true, waitlist: undefined, closed: undefined },
+  ];
+  mock.method(globalThis, "fetch", async (url) => {
+    const { full, waitlist } = cases[Number(new URL(url).pathname.split("/").pop())];
+    return Response.json({
+      title: "Workshop",
+      status: "published",
+      registration_full: full,
+      waitlist_enabled: waitlist,
+    });
+  });
+
+  for (const [index, { full, waitlist, closed }] of cases.entries()) {
+    const listing = await fetchOriginalListingText({ source: "sola", url: `https://sola.day/event/detail/${index}` });
+    assert.equal(listing.registrationClosed, closed, `full=${full}, waitlist=${waitlist}`);
+  }
+});

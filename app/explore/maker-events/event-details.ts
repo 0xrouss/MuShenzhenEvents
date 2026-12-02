@@ -46,7 +46,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
       en: "Meet makers working on robotics, open hardware, AI, and digital fabrication. The Dec 12 Innovation Forum at the open-air Maker Garden Stage focuses on embodied intelligence.",
       zh: "与机器人、开源硬件、AI 和数字制造领域的创客交流。12 月 12 日，室外创客花园舞台的创新论坛聚焦具身智能。",
     },
-    admission: { en: "The Innovation Forum welcomes walk-ins. Alpha Camp requires a pass. Each Industry Innovation Workshop has its own sign-up. Five are free and the Tuya Smart workshop costs ¥66.", zh: "创新论坛可直接到场。Alpha Camp 需持通票。产业创新工作坊须逐场报名，其中五场免费，涂鸦智能场收费 66 元。" },
+    admission: { en: "The Innovation Forum welcomes walk-ins. The two-day Alpha Camp pass includes priority workshop reservations, lunch both days, and a programmable check-in badge. Register separately for Industry Innovation Workshops. Five are free and the Tuya Smart workshop costs ¥66.", zh: "创新论坛可直接到场。Alpha Camp 两日通票包含优先预约工作坊、两天午餐和可编程签到徽章。产业创新工作坊须逐场报名，其中五场免费，涂鸦智能场收费 66 元。" },
     transit: { en: "Use Line 13 to Shigu, Exit B, for the Design Commune in Xili.", zh: "可乘地铁 13 号线至石鼓站 B 口，前往西丽设计公社。" },
     tips: [
       { en: "Dec 12 in the Workshop Zone. Makera at 10:00–12:00, Arduino at 13:00–15:00, and NestWorks at 15:30–17:30.", zh: "12 月 12 日，工作坊区。Makera 10:00–12:00，Arduino 13:00–15:00，NestWorks 15:30–17:30。" },
@@ -57,6 +57,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
       { label: { en: "Innovation Forum program", zh: "创新论坛议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/19/2026-innovation-forum-theme-and-speaker-lineup-revealed-maker-renaissance-a-new-world-for-makers-in-the-age-of-embodied-intelligence/" },
       { label: { en: "Industry Innovation Workshop program", zh: "产业创新工作坊议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/30/registration-open-industry-innovation-workshops-are-here-6-workshops-164-seats-learn-to-build-your-own-ai-product-hands-on/" },
       { label: { en: "Alpha Camp program", zh: "Alpha Camp 活动安排" }, href: "https://www.shenzhenmakerfaire.com/2026/11/04/alpha-camp-two-days-of-hands-on-discovery-at-maker-faire-shenzhen-2026/" },
+      { label: { en: "Alpha Camp pass and badge", zh: "Alpha Camp 通票与徽章" }, href: "https://www.shenzhenmakerfaire.com/2026/12/01/meet-the-alpha-camp-badge-you-can-hack/" },
     ],
   },
   devfest: {

@@ -23,7 +23,13 @@ export type CalendarEvent = {
 
 export type SourceEvent = CalendarEvent & { externalUrl?: string | null };
 
-export type EventListing = Pick<CalendarEvent, "id" | "source" | "title" | "url" | "startAt" | "endAt" | "allDay" | "status">;
+export type EventListing = Pick<CalendarEvent, "id" | "source" | "title" | "url" | "startAt" | "endAt" | "allDay" | "status"> & {
+  registrationClosed?: boolean;
+};
+
+export function isRegistrationClosed(listing: EventListing): boolean {
+  return listing.status === "closed" || (listing.status === "scheduled" && listing.registrationClosed === true);
+}
 
 export type ScheduleEvent = CalendarEvent & { listings: EventListing[] };
 export type LocalizedEvent = ScheduleEvent & { titles: LocalizedText; locations: LocalizedText; thumbnailUrl: string | null };

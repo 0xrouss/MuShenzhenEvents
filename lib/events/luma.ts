@@ -12,6 +12,7 @@ const SOGOOD_RIDE_ID = "evt-sGy9nqmk1BbDOAf";
 const linkedEventUrls = ["https://luma.com/team-j8tg", "https://luma.com/xs8p5f6w"];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map([
+  ["evt-3A6tuPMQKoXghCF", { feed: null, venue: "Online" }], // Final community call on Google Meet
   ["evt-1yi8HmHA7h33EyB", { feed: null, venue: c2ExhibitionHall }], // Claw Hack
   ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", venue: c2ExhibitionHall }], // ClawCon
   ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: c2ExhibitionHall }], // Hardware Playground

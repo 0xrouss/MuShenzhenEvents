@@ -9,8 +9,7 @@ import { useLanguage } from "../language-provider";
 import type { MapLocation } from "./explore-map";
 import { ExploreMapView } from "./explore-map-view";
 import { CopyAddress } from "./copy-address";
-import { PhotoAttribution } from "./photo-attribution";
-import type { ExplorePhotoId, PhotoCredit } from "./photo-credits";
+import type { ExplorePhotoId } from "./photo-credits";
 import { guideText, type LocalizedText, type Coordinates } from "./recommendations";
 import type { VisitInformation } from "./visit-information";
 import styles from "./visit.module.css";
@@ -50,7 +49,7 @@ type VisitPageProps = {
   category: LocalizedText;
   district?: LocalizedText;
   appointment?: boolean;
-  photo?: { id: ExplorePhotoId; credit: PhotoCredit };
+  photo?: { id: ExplorePhotoId; subject?: LocalizedText };
   details: VisitInformation;
   dates?: readonly { start: string; end?: string }[];
   programLinks?: VisitInformation["references"];
@@ -70,7 +69,7 @@ export function VisitPage({
   const text = visitText[language];
   const labels = guideText[language];
   const title = name[language];
-  const subject = photo?.credit.subject?.[language];
+  const subject = photo?.subject?.[language];
   const photoCaption = subject === title ? undefined : subject;
   const mapPlaces: readonly MapLocation[] = coordinates ? [{ name, coordinates }] : [];
   const hasVisitFacts = dates?.length || details.hours || details.admission;
@@ -133,7 +132,6 @@ export function VisitPage({
               </ul>
             </>
           )}
-          {photo && <PhotoAttribution credit={photo.credit} language={language} />}
         </section>
 
         {hasVisitFacts && (

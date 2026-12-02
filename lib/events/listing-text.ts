@@ -13,9 +13,16 @@ type ListingReference = { source: EventSource; url: string };
 
 export function withArchivedRegistration<T extends ScheduleEvent>(event: T, archive: EventTextArchive): T {
   const listings = event.listings.map((listing): EventListing => {
-    if (listing.source !== "luma" || listing.status === "cancelled") return listing;
+    if (listing.status === "cancelled") return listing;
     const closed = archive[listing.url]?.original.registrationClosed;
     if (typeof closed !== "boolean") return listing;
+
+    if (listing.source === "sola") {
+      // The Sola calendar already carries organizer closures. Capacity can change independently.
+      if (listing.status !== "scheduled" || closed === (listing.registrationClosed ?? false)) return listing;
+      return { ...listing, registrationClosed: closed };
+    }
+
     const status = closed ? "closed" : "scheduled";
     return status === listing.status ? listing : { ...listing, status };
   });
@@ -105,15 +112,25 @@ export async function fetchOriginalListingText({ source, url }: ListingReference
     });
     if (!response.ok) throw new Error(`Sola event returned HTTP ${response.status}`);
 
-    const event: { title?: unknown; content?: unknown; image_url?: unknown } = await response.json();
+    const event: {
+      title?: unknown;
+      content?: unknown;
+      image_url?: unknown;
+      registration_full?: unknown;
+      waitlist_enabled?: unknown;
+    } = await response.json();
     if (typeof event.title !== "string") throw new Error("Sola returned an invalid event");
     const description = typeof event.content === "string" ? event.content : null;
     const embedded = (description ?? "").matchAll(/!\[[^\]\n]*\]\(\s*(?:<([^>\s]+)>|([^\s)]+))/g);
+    const registrationClosed = typeof event.registration_full === "boolean" && typeof event.waitlist_enabled === "boolean"
+      ? event.registration_full && !event.waitlist_enabled
+      : undefined;
     return {
       title: event.title,
       description,
       imageUrl: listingImageUrl(event.image_url),
       images: listingImages(Array.from(embedded, ([, angleUrl, plainUrl]) => angleUrl ?? plainUrl)),
+      ...(registrationClosed !== undefined && { registrationClosed }),
     };
   }
 

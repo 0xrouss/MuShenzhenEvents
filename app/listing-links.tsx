@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { formatListingRange, listingTimesDiffer, shenzhenDay } from "../lib/events/days";
-import type { LocalizedEvent } from "../lib/events/types";
+import { isRegistrationClosed, type LocalizedEvent } from "../lib/events/types";
 import { sourceNames } from "../lib/language";
 import { useLanguage } from "./language-provider";
 
@@ -25,8 +25,8 @@ export function ListingLinks({ event, title, hideClosed = false }: { event: Loca
             {sourceNames[listing.source]} <ArrowUpRight aria-hidden="true" size={14} />
           </a>
           {differentTimes && <span className="listing-time">{formatListingRange(listing, language, includeDate)}</span>}
-          {(listing.status === "cancelled" || (listing.status === "closed" && !hideClosed)) && (
-            <span className="event-status">{listing.status === "closed" ? text.closed : text.cancelled}</span>
+          {(listing.status === "cancelled" || (!hideClosed && isRegistrationClosed(listing))) && (
+            <span className="event-status">{listing.status === "cancelled" ? text.cancelled : text.closed}</span>
           )}
         </div>
       ))}

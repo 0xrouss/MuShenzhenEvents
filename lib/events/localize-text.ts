@@ -33,6 +33,8 @@ const chineseTitles: Record<string, string> = {
   "muShenzhen Robotics Week": "muShenzhen 硬件与机器人周",
   "Litchee Lab Paid Workshop": "南荔工坊付费工作坊",
   "BeyondTheScenes x muShenzhen Hardware Playground": "BeyondTheScenes × muShenzhen 硬件游乐场",
+  "Dance Jam": "Dance Jam 自由舞会",
+  "Intro to designing PCBs with EDA-tools and AI": "PCB 设计入门：EDA 工具与 AI",
   "Tech on, life on": "Tech On, Life On · 消费科技论坛",
   "AI Assurance · Workshop & Panel": "AI 保障 · 工作坊与圆桌讨论",
   "Garage Founder Story 1": "Garage 创始人故事（一）",
@@ -46,6 +48,7 @@ const chineseTitles: Record<string, string> = {
   "Ralphthon DayDream 🍺 FREE beer + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream 🍺 免费啤酒及最高 8,000 美元 Dream-1 使用额度",
   "Ralphthon DayDream ☕ FREE coffee + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream ☕ 免费咖啡及最高 8,000 美元 Dream-1 使用额度",
   "Ralphthon Jam 🍺 FREE beer · 3-min demos · win Even Realities G2+R1": "Ralphthon Jam 🍺 免费啤酒 · 3 分钟项目演示 · 赢取 Even Realities G2 + R1",
+  "Ralphthon Jam 🎙️ · 3-min demos · win Even Realities G2": "Ralphthon Jam 🎙️ · 3 分钟项目演示 · 赢取 Even Realities G2",
   "AAIF Shenzhen x muShenzhen Meetup #2 & AAIF 1st 🎂": "AAIF 深圳 × muShenzhen 第 2 次聚会暨 AAIF 一周年 🎂",
   "Freedom Hour": "自由时光",
   "Fountain Workshop": "Fountain 工作坊",
@@ -82,6 +85,7 @@ const c2ExhibitionHall = {
 };
 
 const locationSelections: Record<string, LocalizedText> = {
+  "Online": { en: "Online", zh: "线上" },
   "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园E栋101": {
     en: "SOGOOD Base, Room 101, Building E, Jingu Entrepreneurship Park, Longzhu 4th Road, Nanshan District, Shenzhen",
     zh: "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园 E 栋 101",
