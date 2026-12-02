@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { parseCalendarSpan } from "../../../lib/events/calendar";
-import { getEventDetails } from "../../../lib/events/details";
+import { getEventDetails, getEventSummary } from "../../../lib/events/details";
 import { parseCalendarDay, shenzhenDay } from "../../../lib/events/days";
 import { eventMap } from "../../../lib/events/event-map";
 import { eventTitle } from "../../../lib/language";
 import { getRequestLanguage } from "../../../lib/request-language";
 import { EventDetail } from "../../event-detail";
+import { RouteLoading } from "../../route-loading";
+import { RouteTransition } from "../../route-transition";
 
 type DetailPageProps = {
   params: Promise<{ id: string }>;
@@ -16,9 +20,10 @@ type DetailPageProps = {
 };
 
 export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+  await connection();
   const { id } = await params;
-  const [detail, language] = await Promise.all([getEventDetails(id), getRequestLanguage()]);
-  return detail ? { title: eventTitle(detail.event, language) } : {};
+  const [event, language] = await Promise.all([getEventSummary(id), getRequestLanguage()]);
+  return event ? { title: eventTitle(event, language) } : {};
 }
 
 function renderDescription(description: NonNullable<Awaited<ReturnType<typeof getEventDetails>>>["descriptions"]["en"]) {
@@ -34,7 +39,8 @@ function renderDescription(description: NonNullable<Awaited<ReturnType<typeof ge
   };
 }
 
-export default async function EventPage({ params, searchParams }: DetailPageProps) {
+async function EventContent({ params, searchParams }: DetailPageProps) {
+  await connection();
   const [{ id }, { day, view, span, past }] = await Promise.all([params, searchParams]);
   const detail = await getEventDetails(id);
   if (!detail) notFound();
@@ -55,5 +61,15 @@ export default async function EventPage({ params, searchParams }: DetailPageProp
       map={eventMap(detail.event)}
       backHref={`/?${backParams}`}
     />
+  );
+}
+
+export default function EventPage(props: DetailPageProps) {
+  return (
+    <RouteTransition>
+      <Suspense fallback={<div className="shell detail-page"><RouteLoading /></div>}>
+        <EventContent {...props} />
+      </Suspense>
+    </RouteTransition>
   );
 }

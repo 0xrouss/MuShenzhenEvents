@@ -65,7 +65,6 @@ export function CalendarMonth({ events, monthStart, monthEnd, activeDay, firstDa
                       className="calendar-month-event"
                       data-extended={!timed || undefined}
                       href={scheduleEventHref(event.id, date, { span: "month", showPast })}
-                      prefetch={false}
                       title={title}
                     >
                       {timed ? <time dateTime={event.startAt}>{formatShenzhenTime(event.startAt)}</time> : null}

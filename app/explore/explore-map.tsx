@@ -4,6 +4,7 @@ import "leaflet-gesture-handling";
 import "leaflet-gesture-handling/dist/leaflet-gesture-handling.css";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import { Maximize, Minus, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import type { Language } from "../../lib/events/types";
 import { guideText, type Coordinates, type LocalizedText } from "./recommendations";
@@ -68,7 +69,7 @@ function handleClusterSpace(event: KeyboardEvent<HTMLDivElement>) {
   if (event.type === "keyup") target.click();
 }
 
-function placeMarker(map: LeafletMap, place: MapLocation, language: Language) {
+function placeMarker(map: LeafletMap, place: MapLocation, language: Language, router: ReturnType<typeof useRouter>) {
   const name = place.name[language];
   const text = guideText[language];
   const pin = document.createElement("button");
@@ -94,11 +95,17 @@ function placeMarker(map: LeafletMap, place: MapLocation, language: Language) {
   close.textContent = "×";
   close.setAttribute("aria-label", mapText[language].close);
   let popupAction: HTMLElement = close;
-  if (place.href) {
+  const href = place.href;
+  if (href) {
     const link = document.createElement("a");
-    link.href = place.href;
+    link.href = href;
     link.textContent = text.visitorInfo;
     link.setAttribute("aria-label", text.visitorInfoFor(name));
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      router.push(href);
+    });
     popupAction = link;
     details.append(link);
   }
@@ -140,6 +147,7 @@ function placeMarker(map: LeafletMap, place: MapLocation, language: Language) {
   });
   placePin.on("popupopen", () => {
     pin.setAttribute("aria-expanded", "true");
+    if (href) router.prefetch(href);
     if (pin.matches(":focus-visible")) focusDetails();
   });
   placePin.on("popupclose", () => pin.setAttribute("aria-expanded", "false"));
@@ -152,6 +160,7 @@ export function ExploreMap({ places, language, label, selection }: {
   label?: string;
   selection?: MapSelection;
 }) {
+  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap>(null);
   const markersRef = useRef<{ group: MarkerClusterGroup; pins: ReturnType<typeof placeMarker>[] }>(null);
@@ -203,7 +212,7 @@ export function ExploreMap({ places, language, label, selection }: {
         iconSize: [34, 34],
       }),
     }) as MarkerClusterGroup & Layer; // The cluster package ships types for Leaflet 2, but also supports 1.9.
-    const pins = places.map((place) => placeMarker(map, place, language));
+    const pins = places.map((place) => placeMarker(map, place, language, router));
     group.addLayers(pins.map(({ layer }) => layer));
     group.addTo(map);
     markersRef.current = { group, pins };
@@ -211,7 +220,7 @@ export function ExploreMap({ places, language, label, selection }: {
       markersRef.current = null;
       group.remove();
     };
-  }, [places, language]);
+  }, [places, language, router]);
 
   useEffect(() => {
     if (!selection) return;

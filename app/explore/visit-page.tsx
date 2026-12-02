@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useId, useLayoutEffect, useRef } from "react";
 import { formatDay } from "../../lib/events/days";
 import { useLanguage } from "../language-provider";
 import type { MapLocation } from "./explore-map";
@@ -64,6 +65,8 @@ export function VisitPage({
   back, related,
 }: VisitPageProps) {
   const { language, locale, text: siteText } = useLanguage();
+  const visitId = useId();
+  const locationRef = useRef<HTMLElement>(null);
   const text = visitText[language];
   const labels = guideText[language];
   const title = name[language];
@@ -74,8 +77,20 @@ export function VisitPage({
   const address = details.address?.[language];
   const chineseAddress = copyAddress ?? details.address?.zh;
 
+  useLayoutEffect(() => {
+    const section = locationRef.current;
+    if (!section) return;
+    section.id = "location";
+    if (window.location.hash === "#location") {
+      section.scrollIntoView();
+      section.focus({ preventScroll: true });
+    }
+    // Hidden routes retain their DOM. Only the active visit page owns the fragment target.
+    return () => section.removeAttribute("id");
+  }, []);
+
   return (
-    <main id="main-content" className={`shell detail-page ${styles.visitPage}`} tabIndex={-1}>
+    <div className={`shell detail-page ${styles.visitPage}`}>
       <Link className="detail-back" href={back.href}>
         <ArrowLeft aria-hidden="true" size={17} /> {back.label[language]}
       </Link>
@@ -107,8 +122,8 @@ export function VisitPage({
       </header>
 
       <div className={`${styles.bodyGrid}${hasVisitFacts ? ` ${styles.bodyWithFacts}` : ""}`}>
-        <section className={`detail-panel ${styles.panel}`} aria-labelledby="visit-about">
-          <h2 id="visit-about">{text.about}</h2>
+        <section className={`detail-panel ${styles.panel}`} aria-labelledby={`${visitId}-about`}>
+          <h2 id={`${visitId}-about`}>{text.about}</h2>
           <p>{details.about[language]}</p>
           {details.tips && details.tips.length > 0 && (
             <>
@@ -122,8 +137,8 @@ export function VisitPage({
         </section>
 
         {hasVisitFacts && (
-          <section className={`detail-panel ${styles.panel}`} aria-labelledby="visit-facts">
-            <h2 id="visit-facts">{text.visit}</h2>
+          <section className={`detail-panel ${styles.panel}`} aria-labelledby={`${visitId}-facts`}>
+            <h2 id={`${visitId}-facts`}>{text.visit}</h2>
             <dl className={styles.facts}>
               {dates && dates.length > 0 && (
                 <div>
@@ -157,8 +172,8 @@ export function VisitPage({
         )}
       </div>
 
-      <section id="location" className={`detail-panel ${styles.location}`} aria-labelledby="visit-location" tabIndex={-1}>
-        <h2 id="visit-location"><MapPin aria-hidden="true" size={17} /> {text.location}</h2>
+      <section id="location" ref={locationRef} className={`detail-panel ${styles.location}`} aria-labelledby={`${visitId}-location`} tabIndex={-1}>
+        <h2 id={`${visitId}-location`}><MapPin aria-hidden="true" size={17} /> {text.location}</h2>
         {address && (!copyAddress || address !== copyAddress) && <p>{address}</p>}
         {copyAddress ? (
           <CopyAddress key={copyAddress} address={copyAddress} />
@@ -172,17 +187,17 @@ export function VisitPage({
       </section>
 
       {related && related.length > 0 && (
-        <section className={`detail-panel ${styles.panel} ${styles.related}`} aria-labelledby="visit-related">
-          <h2 id="visit-related">{text.related}</h2>
+        <section className={`detail-panel ${styles.panel} ${styles.related}`} aria-labelledby={`${visitId}-related`}>
+          <h2 id={`${visitId}-related`}>{text.related}</h2>
           <ul>
             {related.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} prefetch={false}>{item.name[language]} <ArrowRight aria-hidden="true" size={15} /></Link>
+                <Link href={item.href}>{item.name[language]} <ArrowRight aria-hidden="true" size={15} /></Link>
               </li>
             ))}
           </ul>
         </section>
       )}
-    </main>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { cacheLife } from "next/cache";
 import { cache } from "react";
 import { readEventTextArchive } from "./archive";
 import { getEvents } from "./index";
@@ -12,13 +12,13 @@ type Description = {
   translated: boolean;
 };
 
-const getListingText = unstable_cache(
-  async (source: EventSource, url: string) => fetchOriginalListingText({ source, url }),
-  ["mushenzhen-event-details"],
-  { revalidate: 300 },
-);
+async function getListingText(source: EventSource, url: string) {
+  "use cache: remote";
+  cacheLife({ revalidate: 300 });
+  return fetchOriginalListingText({ source, url });
+}
 
-export const getEventDetails = cache(async (id: string) => {
+export const getEventSummary = cache(async (id: string) => {
   let eventId: string;
   try {
     eventId = decodeURIComponent(id);
@@ -26,8 +26,12 @@ export const getEventDetails = cache(async (id: string) => {
     return null;
   }
 
-  const [{ events }, archive] = await Promise.all([getEvents(), readEventTextArchive()]);
-  const event = events.find((item) => item.id === eventId || item.listings.some((listing) => listing.id === eventId));
+  const { events } = await getEvents();
+  return events.find((item) => item.id === eventId || item.listings.some((listing) => listing.id === eventId)) ?? null;
+});
+
+export const getEventDetails = cache(async (id: string) => {
+  const [event, archive] = await Promise.all([getEventSummary(id), readEventTextArchive()]);
   if (!event) return null;
 
   const originals = (await Promise.all(event.listings.map(async ({ id, source, url }) => {

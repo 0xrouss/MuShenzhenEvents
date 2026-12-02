@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getRequestLanguage } from "../../lib/request-language";
-import { ExploreGuide } from "./explore-guide";
+import { RouteLoading } from "../route-loading";
+import { RouteTransition } from "../route-transition";
+import { ExploreGuide, ExploreHero } from "./explore-guide";
 import { guideText } from "./recommendations";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,5 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ExplorePage() {
-  return <ExploreGuide />;
+  return (
+    <RouteTransition>
+      <div className="shell main-content">
+        <ExploreHero />
+        <Suspense fallback={<RouteLoading />}><ExploreGuide /></Suspense>
+      </div>
+    </RouteTransition>
+  );
 }

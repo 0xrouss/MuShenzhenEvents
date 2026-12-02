@@ -1456,6 +1456,15 @@ button.agenda-calendar-day[aria-current="true"] {
   margin-top: 22px;
 }
 
+.loading-zh,
+html:lang(zh) .loading-en {
+  display: none;
+}
+
+html:lang(zh) .loading-zh {
+  display: inline;
+}
+
 .message-icon {
   width: 40px;
   height: 40px;
@@ -2095,8 +2104,32 @@ button.agenda-calendar-day[aria-current="true"] {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-fade) {
+    animation: 100ms ease-out both page-fade-out;
+  }
+
+  ::view-transition-new(.page-fade) {
+    animation: 150ms ease-out both page-fade-in;
+  }
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spinner {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none;
   }
 }

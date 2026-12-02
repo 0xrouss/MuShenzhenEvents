@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CalendarDays, CalendarX, ChevronDown, History, List, LoaderCircle, MapPin } from "lucide-react";
+import { CalendarDays, CalendarX, ChevronDown, History, List, MapPin } from "lucide-react";
 import { parseCalendarSpan, scheduleEventHref, type CalendarSpan } from "../lib/events/calendar";
 import {
   addDays, daysInRange, formatDay, formatListingRange, formatShenzhenTime, groupEventsByStartDay,
@@ -17,6 +17,7 @@ import { AgendaCalendar } from "./agenda-calendar";
 import { AgendaDay, AgendaEventCard } from "./agenda-cards";
 import { useLanguage } from "./language-provider";
 import { ListingLinks } from "./listing-links";
+import { RouteLoading } from "./route-loading";
 import { ScheduleCalendar } from "./schedule-calendar";
 
 type FeedState =
@@ -41,8 +42,8 @@ function setScheduleUrl(view: ScheduleView, day: string | null, showPast: boolea
   if (url.href !== window.location.href) window.history.replaceState(null, "", url);
 }
 
-function useTodayInShenzhen() {
-  const [today, setToday] = useState(() => shenzhenDay(Date.now()));
+function useTodayInShenzhen(initialDay: string) {
+  const [today, setToday] = useState(initialDay);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -104,7 +105,7 @@ function EventList({ events, day, showPast }: { events: DatedEvent[]; day: strin
             <AgendaEventCard
               thumbnail={event.imageUrl && <EventThumbnail key={event.imageUrl} cover={event.imageUrl} thumbnail={event.thumbnailUrl} />}
               title={(
-                <Link className="event-title-link" href={scheduleEventHref(event.id, day, { showPast })} prefetch={false}>
+                <Link className="event-title-link" href={scheduleEventHref(event.id, day, { showPast })}>
                   {title}
                 </Link>
               )}
@@ -141,12 +142,12 @@ function scrollToDate(day: string, focusHeading = false) {
   if (focusHeading) section?.querySelector("h2")?.focus({ preventScroll: true });
 }
 
-function ReadySchedule({ feed, retry }: { feed: EventsFeed; retry: () => void }) {
+function ReadySchedule({ feed, initialDay, retry }: { feed: EventsFeed; initialDay: string; retry: () => void }) {
   const { locale, text } = useLanguage();
   const searchParams = useSearchParams();
   const view = searchParams.get("view") === "calendar" ? "calendar" : "list";
   const requestedDay = parseCalendarDay(searchParams.get("day"));
-  const today = useTodayInShenzhen();
+  const today = useTodayInShenzhen(initialDay);
   // A historical bookmark opens the archive. Midnight alone should keep the upcoming view.
   const [linkedPastDay] = useState(() => requestedDay !== null && requestedDay < today ? requestedDay : null);
   const hasPastEvents = feed.events.some(({ startAt }) => shenzhenDay(startAt) < today);
@@ -280,12 +281,13 @@ function ReadySchedule({ feed, retry }: { feed: EventsFeed; retry: () => void })
   );
 }
 
-export function Schedule() {
+export function Schedule({ initialFeed, initialDay }: { initialFeed: EventsFeed | null; initialDay: string }) {
   const { text } = useLanguage();
-  const [state, setState] = useState<FeedState>({ status: "loading" });
+  const [state, setState] = useState<FeedState>(() => initialFeed ? { status: "ready", feed: initialFeed } : { status: "error" });
   const [request, setRequest] = useState(0);
 
   useEffect(() => {
+    if (request === 0) return;
     const controller = new AbortController();
 
     async function loadEvents() {
@@ -310,12 +312,7 @@ export function Schedule() {
   }
 
   if (state.status === "loading") {
-    return (
-      <div className="schedule-message schedule-load" role="status">
-        <LoaderCircle aria-hidden="true" className="spinner" size={22} />
-        <p>{text.loading}</p>
-      </div>
-    );
+    return <RouteLoading events />;
   }
 
   if (state.status === "error") {
@@ -328,5 +325,5 @@ export function Schedule() {
     );
   }
 
-  return <ReadySchedule feed={state.feed} retry={retry} />;
+  return <ReadySchedule feed={state.feed} initialDay={initialDay} retry={retry} />;
 }

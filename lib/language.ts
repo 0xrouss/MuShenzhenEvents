@@ -4,6 +4,10 @@ export const languageCookie = "mushenzhen-language";
 export const locales = { en: "en-US", zh: "zh-CN" } as const;
 export const sourceNames = { luma: "Luma", sola: "Sola Day" } as const;
 
+export const restoreLanguageBeforePaint = `if (document.cookie.split(/;\\s*/).includes(${JSON.stringify(`${languageCookie}=zh`)})) {
+  document.documentElement.lang = ${JSON.stringify(locales.zh)};
+}`;
+
 export function chooseLanguage(value: unknown): Language {
   return value === "zh" ? "zh" : "en";
 }

@@ -1,4 +1,5 @@
-import { unstable_cache } from "next/cache";
+import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 import { readEventTextArchive } from "./archive";
 import { shenzhenDay } from "./days";
 import { deduplicateEvents } from "./deduplicate";
@@ -29,14 +30,12 @@ const solaDefaultCovers = new Map([
   }],
 ]);
 
-const getCachedEvents = unstable_cache(
-  async (source: EventSource) => {
-    const events = await sources[source].fetchEvents();
-    return { events, fetchedAt: new Date().toISOString() };
-  },
-  ["mushenzhen-public-listings-v3"],
-  { revalidate: 300 },
-);
+async function getCachedEvents(source: EventSource) {
+  "use cache: remote";
+  cacheLife({ revalidate: 300 });
+  const events = await sources[source].fetchEvents();
+  return { events, fetchedAt: new Date().toISOString() };
+}
 
 export async function getEvents(selectedSources: EventSource[] = ["luma", "sola"]): Promise<EventsFeed> {
   const [results, archive] = await Promise.all([
@@ -88,12 +87,15 @@ export async function getEvents(selectedSources: EventSource[] = ["luma", "sola"
   };
 }
 
-export async function eventsResponse(selectedSources: EventSource[]): Promise<Response> {
-  const feed = await getEvents(selectedSources);
-  const anySourceAvailable = Object.values(feed.sources).some((summary) => summary.status === "ok");
+export function hasAvailableSource(feed: EventsFeed) {
+  return Object.values(feed.sources).some((summary) => summary.status === "ok");
+}
 
+export async function eventsResponse(selectedSources: EventSource[]): Promise<Response> {
+  await connection();
+  const feed = await getEvents(selectedSources);
   return Response.json(feed, {
-    status: anySourceAvailable ? 200 : 502,
+    status: hasAvailableSource(feed) ? 200 : 502,
     headers: { "Cache-Control": "no-store" },
   });
 }

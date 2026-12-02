@@ -46,7 +46,6 @@ function CalendarEvent({ event, href, style, extended = false, alternate = false
       data-alternate={alternate || undefined}
       data-short={short || undefined}
       href={href}
-      prefetch={false}
       style={style}
       title={label}
       aria-label={label}

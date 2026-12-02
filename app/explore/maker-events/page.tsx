@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { shenzhenDay } from "../../../lib/events/days";
 import { getRequestLanguage } from "../../../lib/request-language";
-import { exploreCategory, withExploreCategory } from "../categories";
+import { RouteLoading } from "../../route-loading";
+import { RouteTransition } from "../../route-transition";
 import { upcomingMakerDays } from "./events";
-import { MakerAgenda } from "./maker-agenda";
+import { MakerAgenda, MakerAgendaBack, MakerAgendaHero } from "./maker-agenda";
 import { makerText } from "./messages";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,8 +14,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: text.title, description: text.intro };
 }
 
-export default async function MakerEventsPage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
-  const { category } = await searchParams;
-  const origin = exploreCategory(category);
-  return <MakerAgenda days={upcomingMakerDays(shenzhenDay(Date.now()))} backHref={withExploreCategory("/explore", origin)} category={origin} />;
+async function MakerAgendaContent() {
+  await connection();
+  return <MakerAgenda days={upcomingMakerDays(shenzhenDay(Date.now()))} />;
+}
+
+export default function MakerEventsPage() {
+  return (
+    <RouteTransition>
+      <div className="shell main-content">
+        <Suspense><MakerAgendaBack /></Suspense>
+        <MakerAgendaHero />
+        <Suspense fallback={<RouteLoading events />}><MakerAgendaContent /></Suspense>
+      </div>
+    </RouteTransition>
+  );
 }

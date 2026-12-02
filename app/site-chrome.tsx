@@ -3,10 +3,11 @@
 import { CalendarDays, ChevronDown, Compass, Cpu, Languages, MapPin, SlidersHorizontal } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { chooseLanguage } from "../lib/language";
-import { exploreCategory, withExploreCategory } from "./explore/categories";
+import { withExploreCategory } from "./explore/categories";
+import { useExploreCategory } from "./explore/use-explore-category";
 import { useLanguage } from "./language-provider";
 import { ThemeSelect } from "./theme-select";
 
@@ -29,6 +30,15 @@ function getPhoneHeader() {
   return window.matchMedia(phoneHeaderQuery).matches;
 }
 
+export function SiteBrand({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <Link className="brand" href="/" onNavigate={onNavigate}>
+      <span className="brand-mark"><CalendarDays aria-hidden="true" size={19} /></span>
+      muMaxxing
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   const { language, setLanguage, text } = useLanguage();
   const pathname = usePathname();
@@ -40,18 +50,22 @@ export function SiteHeader() {
   const settingsRef = useRef<HTMLDivElement>(null);
   const settingsPanelRef = useRef<HTMLDivElement>(null);
   const settingsToggleRef = useRef<HTMLButtonElement>(null);
-  const categoryValues = useSearchParams().getAll("category");
+  const previousPathname = useRef(pathname);
+  const category = useExploreCategory();
   const isMakerEvents = isWithin(pathname, makerEventsPath);
   const isExplore = !isMakerEvents && isWithin(pathname, "/explore");
-  const category = (isExplore || isMakerEvents) && categoryValues.length === 1
-    ? exploreCategory(categoryValues[0])
-    : undefined;
-  const makerEventsHref = withExploreCategory(makerEventsPath, category);
+  const makerEventsHref = withExploreCategory(makerEventsPath, isExplore || isMakerEvents ? category : undefined);
   const destinations = [
     { key: "schedule", href: "/", label: text.scheduleNav, current: pathname === "/", Icon: CalendarDays },
     { key: "explore", href: "/explore", label: text.exploreNav, current: isExplore, Icon: Compass },
     { key: "maker-events", id: "maker-events", href: makerEventsHref, label: text.makerEventsNav, current: isMakerEvents, Icon: Cpu },
   ];
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    if (!window.location.hash) document.getElementById("main-content")?.focus({ preventScroll: true });
+  }, [pathname]);
 
   useEffect(() => {
     const navigation = navigationRef.current;
@@ -159,10 +173,7 @@ export function SiteHeader() {
     <header className="site-header">
       <a className="skip-link" href="#main-content">{text.skipToContent}</a>
       <div className="shell header-content">
-        <Link className="brand" href="/" onNavigate={closeSettings}>
-          <span className="brand-mark"><CalendarDays aria-hidden="true" size={19} /></span>
-          muMaxxing
-        </Link>
+        <SiteBrand onNavigate={closeSettings} />
         {phoneHeader ? [controls, navigation] : [navigation, controls]}
       </div>
     </header>
@@ -170,22 +181,25 @@ export function SiteHeader() {
 }
 
 export function ScheduleHero() {
+  return <ShenzhenHero><ScheduleHeading /></ShenzhenHero>;
+}
+
+function ScheduleHeading() {
   const { language, text } = useLanguage();
   const author = <a href="https://x.com/0xRouss" target="_blank" rel="author noreferrer">Rouss</a>;
 
   return (
-    <ShenzhenHero title={text.schedule} subtitle={text.programDates}>
+    <ShenzhenHeroHeading title={text.schedule} subtitle={text.programDates}>
       <p className="hero-byline">
         {language === "zh" ? <>由 {author} 用 ❤️ 制作</> : <>Made with ❤️ by {author}</>}
       </p>
-    </ShenzhenHero>
+    </ShenzhenHeroHeading>
   );
 }
 
-export function ShenzhenHero({ title, subtitle, children }: { title: string; subtitle: string; children?: ReactNode }) {
-  const { text } = useLanguage();
+export function ShenzhenHero({ children }: { children: ReactNode }) {
   return (
-    <section className="hero" aria-labelledby="page-title">
+    <header className="hero">
       <Image
         src="/shenzhen-skyline.webp"
         alt=""
@@ -194,12 +208,19 @@ export function ShenzhenHero({ title, subtitle, children }: { title: string; sub
         preload
         sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1088px) calc(100vw - 64px), 1024px"
       />
-      <div className="hero-content">
-        <p className="hero-location"><MapPin aria-hidden="true" size={14} /> {text.city}</p>
-        <h1 id="page-title">{title}</h1>
-        <p className="hero-dates">{subtitle}</p>
-        {children}
-      </div>
-    </section>
+      <div className="hero-content"><Suspense>{children}</Suspense></div>
+    </header>
+  );
+}
+
+export function ShenzhenHeroHeading({ title, subtitle, children }: { title: string; subtitle: string; children?: ReactNode }) {
+  const { text } = useLanguage();
+  return (
+    <>
+      <p className="hero-location"><MapPin aria-hidden="true" size={14} /> {text.city}</p>
+      <h1>{title}</h1>
+      <p className="hero-dates">{subtitle}</p>
+      {children}
+    </>
   );
 }

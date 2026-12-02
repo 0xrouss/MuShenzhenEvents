@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getRequestLanguage } from "../../../../lib/request-language";
+import { RouteLoading } from "../../../route-loading";
+import { RouteTransition } from "../../../route-transition";
 import { exploreCategory, withExploreCategory } from "../../categories";
 import { relatedPlaceLinks } from "../../place-details";
 import { VisitPage } from "../../visit-page";
@@ -18,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: event.name[language], description: event.description[language] };
 }
 
-export default async function MakerEventDetailPage({ params, searchParams }: Props) {
+async function MakerEventContent({ params, searchParams }: Props) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const event = makerEvents.find((item) => item.id === id);
   const details = makerEventDetails[id];
@@ -39,5 +42,15 @@ export default async function MakerEventDetailPage({ params, searchParams }: Pro
       back={{ href: withExploreCategory("/explore/maker-events", category), label: makerLabel }}
       related={relatedPlaceLinks(details.related, category)}
     />
+  );
+}
+
+export default function MakerEventDetailPage(props: Props) {
+  return (
+    <RouteTransition>
+      <Suspense fallback={<div className="shell detail-page"><RouteLoading /></div>}>
+        <MakerEventContent {...props} />
+      </Suspense>
+    </RouteTransition>
   );
 }

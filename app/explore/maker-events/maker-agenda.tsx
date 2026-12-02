@@ -5,9 +5,10 @@ import Link from "next/link";
 import { formatDay } from "../../../lib/events/days";
 import { AgendaDay, AgendaEventCard } from "../../agenda-cards";
 import { useLanguage } from "../../language-provider";
-import { ShenzhenHero } from "../../site-chrome";
+import { ShenzhenHero, ShenzhenHeroHeading } from "../../site-chrome";
 import { withExploreCategory, type Category } from "../categories";
 import { guideText } from "../recommendations";
+import { useExploreCategory } from "../use-explore-category";
 import type { MakerDay, MakerOccurrence } from "./events";
 import { makerText } from "./messages";
 import styles from "./maker-agenda.module.css";
@@ -50,11 +51,11 @@ function MakerCard({ event, category }: { event: MakerOccurrence; category?: Cat
       )}
       actions={(
         <div className={`event-labels ${styles.actions}`}>
-          <Link className={`event-source ${styles.details}`} href={href} prefetch={false} aria-label={copy.eventDetailsFor(name)}>
+          <Link className={`event-source ${styles.details}`} href={href} prefetch aria-label={copy.eventDetailsFor(name)}>
             {copy.eventDetails} <ArrowRight aria-hidden="true" size={14} />
           </Link>
           {event.mapQuery && (
-            <Link className={`event-source ${styles.map}`} href={`${href}#location`} prefetch={false} aria-label={event.coordinates ? guide.mapFor(name) : guide.locationFor(name)}>
+            <Link className={`event-source ${styles.map}`} href={`${href}#location`} aria-label={event.coordinates ? guide.mapFor(name) : guide.locationFor(name)}>
               <MapPin aria-hidden="true" size={14} /> {event.coordinates ? guide.map : guide.location}
             </Link>
           )}
@@ -64,37 +65,46 @@ function MakerCard({ event, category }: { event: MakerOccurrence; category?: Cat
   );
 }
 
-export function MakerAgenda({ days, backHref, category }: { days: readonly MakerDay[]; backHref: string; category?: Category }) {
-  const { language, locale, text } = useLanguage();
+function MakerAgendaHeading() {
+  const { language } = useLanguage();
   const copy = makerText[language];
+  return <ShenzhenHeroHeading title={copy.title} subtitle={copy.intro} />;
+}
+
+export function MakerAgendaHero() {
+  return <ShenzhenHero><MakerAgendaHeading /></ShenzhenHero>;
+}
+
+export function MakerAgendaBack() {
+  const { text } = useLanguage();
+  const category = useExploreCategory();
+  return <Link className="detail-back" href={withExploreCategory("/explore", category)}>{text.exploreNav}</Link>;
+}
+
+export function MakerAgenda({ days }: { days: readonly MakerDay[] }) {
+  const { locale, text } = useLanguage();
+  const category = useExploreCategory();
 
   return (
-    <main id="main-content" className="shell main-content" tabIndex={-1}>
-      <Link className="detail-back" href={backHref}>
-        {text.exploreNav}
-      </Link>
-      <ShenzhenHero title={copy.title} subtitle={copy.intro} />
-
-      <div className={styles.agenda}>
-        {days.length > 0 ? (
-          <div className="agenda-timeline">
-            {days.map(({ day, events }) => (
-              <AgendaDay key={day} day={day} id={`maker-${day}`} locale={locale}>
-                <ol className="event-list" role="list">
-                  {events.map((event) => (
-                    <li key={`${event.id}-${event.start}`}><MakerCard event={event} category={category} /></li>
-                  ))}
-                </ol>
-              </AgendaDay>
-            ))}
-          </div>
-        ) : (
-          <div className="schedule-message" role="status">
-            <span className="message-icon"><CalendarX aria-hidden="true" size={22} /></span>
-            <p>{text.noUpcomingEvents}</p>
-          </div>
-        )}
-      </div>
-    </main>
+    <div className={styles.agenda}>
+      {days.length > 0 ? (
+        <div className="agenda-timeline">
+          {days.map(({ day, events }) => (
+            <AgendaDay key={day} day={day} id={`maker-${day}`} locale={locale}>
+              <ol className="event-list" role="list">
+                {events.map((event) => (
+                  <li key={`${event.id}-${event.start}`}><MakerCard event={event} category={category} /></li>
+                ))}
+              </ol>
+            </AgendaDay>
+          ))}
+        </div>
+      ) : (
+        <div className="schedule-message" role="status">
+          <span className="message-icon"><CalendarX aria-hidden="true" size={22} /></span>
+          <p>{text.noUpcomingEvents}</p>
+        </div>
+      )}
+    </div>
   );
 }

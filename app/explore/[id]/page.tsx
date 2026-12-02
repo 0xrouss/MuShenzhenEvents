@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getRequestLanguage } from "../../../lib/request-language";
+import { RouteLoading } from "../../route-loading";
+import { RouteTransition } from "../../route-transition";
 import { categoryLabels, exploreCategory, withExploreCategory } from "../categories";
 import { photoCredits } from "../photo-credits";
 import { placeDetails, relatedPlaceLinks } from "../place-details";
@@ -19,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${place.name[language]} | Explore Shenzhen`, description: place.description[language] };
 }
 
-export default async function ExplorePlacePage({ params, searchParams }: Props) {
+async function ExplorePlaceContent({ params, searchParams }: Props) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   const place = recommendations.find((item) => item.id === id);
   const details = placeDetails[id];
@@ -40,5 +43,15 @@ export default async function ExplorePlacePage({ params, searchParams }: Props) 
       back={{ href: withExploreCategory("/explore", category), label: backLabel }}
       related={relatedPlaceLinks(details.related, category)}
     />
+  );
+}
+
+export default function ExplorePlacePage(props: Props) {
+  return (
+    <RouteTransition>
+      <Suspense fallback={<div className="shell detail-page"><RouteLoading /></div>}>
+        <ExplorePlaceContent {...props} />
+      </Suspense>
+    </RouteTransition>
   );
 }
