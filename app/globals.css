@@ -169,17 +169,13 @@ a {
 }
 
 .brand-mark, .message-icon {
-  display: grid;
   flex: none;
-  place-items: center;
   border-radius: 10px;
 }
 
 .brand-mark {
   width: 34px;
   height: 34px;
-  color: #254024;
-  background: var(--lime);
 }
 
 .site-nav {
@@ -1512,6 +1508,8 @@ html:lang(zh) .loading-zh {
 }
 
 .message-icon {
+  display: grid;
+  place-items: center;
   width: 40px;
   height: 40px;
   color: var(--link);

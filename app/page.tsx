@@ -1,3 +1,4 @@
+import type { Metadata, ResolvingMetadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getEvents, hasAvailableSource } from "../lib/events";
@@ -5,6 +6,11 @@ import { shenzhenDay } from "../lib/events/days";
 import { RouteLoading } from "./route-loading";
 import { Schedule } from "./schedule";
 import { ScheduleHero } from "./site-chrome";
+
+export async function generateMetadata(_: PageProps<"/">, parent: ResolvingMetadata): Promise<Metadata> {
+  const { openGraph } = await parent;
+  return { openGraph: { ...openGraph, url: "/" } };
+}
 
 async function ScheduleContent() {
   await connection();

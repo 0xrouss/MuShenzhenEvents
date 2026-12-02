@@ -8,6 +8,7 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type Mouse
 import { chooseLanguage } from "../lib/language";
 import { withExploreCategory } from "./explore/categories";
 import { useExploreCategory } from "./explore/use-explore-category";
+import brandIcon from "./icon.png";
 import { useLanguage } from "./language-provider";
 import { ThemeSelect } from "./theme-select";
 
@@ -33,7 +34,7 @@ function getPhoneHeader() {
 export function SiteBrand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link className="brand" href="/" onNavigate={onNavigate}>
-      <span className="brand-mark"><CalendarDays aria-hidden="true" size={19} /></span>
+      <Image className="brand-mark" src={brandIcon} alt="" width={34} height={34} loading="eager" />
       muMaxxing
     </Link>
   );
