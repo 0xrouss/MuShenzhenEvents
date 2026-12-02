@@ -22,6 +22,8 @@ for (const event of eventFeed.events as LocalizedEvent[]) {
   savedEvents.set(event.id, event);
 }
 const savedImages: Record<string, string> = eventFeed.images;
+// The Sola listing carries the confirmed Huaqiu speakers and session topics.
+const preferredDescriptionListings = new Set(["sola:3n2ya76yc543g"]);
 
 export function getSavedEventImage(url: string | null) {
   return url ? savedImages[url] ?? null : null;
@@ -76,7 +78,8 @@ async function loadDetails(event: LocalizedEvent, refresh: boolean) {
 
   const descriptions: Record<Language, Description | null> = { en: null, zh: null };
   for (const language of ["en", "zh"] as const) {
-    const selected = originals.find((record) => record.descriptions[language]);
+    const selected = originals.find((record) => preferredDescriptionListings.has(record.id) && record.descriptions[language])
+      ?? originals.find((record) => record.descriptions[language]);
     const description = selected?.descriptions[language];
     if (selected && description) {
       descriptions[language] = { text: description, source: selected.source, translated: selected.translated.includes(language) };

@@ -5,7 +5,7 @@ export type Language = "en" | "zh";
 export type LocalizedText = Record<Language, string | null>;
 
 export type EventCoordinates = { latitude: number; longitude: number };
-export type EventMapLocation = { coordinates?: EventCoordinates; address?: string };
+export type EventMapLocation = { coordinates?: EventCoordinates; address?: string; href?: string };
 
 export type CalendarEvent = {
   id: string;

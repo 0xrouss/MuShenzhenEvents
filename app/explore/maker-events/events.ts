@@ -60,8 +60,8 @@ export const makerEvents: readonly MakerEvent[] = [
     hours: "14:30–17:30",
     venue: { en: "Shenzhen · venue shared with approved attendees", zh: "深圳 · 审核通过后获取地址" },
     description: {
-      en: "Meet creators who launch products through crowdfunding and try some of their projects. Apply for a free spot by Dec 2 at 23:00.",
-      zh: "认识通过众筹发布产品的创造者，现场体验他们的项目。免费名额需审核，请在 12 月 2 日 23:00 前申请。",
+      en: "Meet creators who launch products through crowdfunding and try some of their projects. Registration has closed.",
+      zh: "认识通过众筹发布产品的创造者，现场体验他们的项目。报名已截止。",
     },
     source: "https://www.huodongxing.com/event/3886971285111",
   },
@@ -136,8 +136,8 @@ export const makerEvents: readonly MakerEvent[] = [
     mapQuery: "深圳湾万象城 BASE数字艺术中心",
     coordinates: [22.520203, 113.936004], // Shenzhen Bay MixC Zone D
     description: {
-      en: "Try consumer AI devices at the demo tables and meet the teams behind them. Look for the Public ticket for Dec 15.",
-      zh: "在展台上手体验消费级 AI 设备，和产品团队聊聊。购票时选择 12 月 15 日公众日门票。",
+      en: "Try consumer AI devices at the demo tables and meet the teams behind them. The Dec 15 Public ticket is ¥149.",
+      zh: "在展台上手体验消费级 AI 设备，和产品团队聊聊。12 月 15 日公众日门票为 149 元。",
     },
     source: "https://pulseshenzhen.com/",
   },

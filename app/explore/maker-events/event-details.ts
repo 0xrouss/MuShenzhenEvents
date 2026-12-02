@@ -29,7 +29,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
       en: "Kickstarter China’s sixth creators’ summit covers its year in crowdfunding, the retail opportunities that come after a campaign, and the role of creators in launching products. Meet founders and try some of their projects.",
       zh: "第六届 Kickstarter 中国创造者年会回顾年度众筹动态，讨论众筹结束后的零售机会和内容创作者在产品发布中的作用。现场可认识创业者并体验部分项目。",
     },
-    admission: { en: "Apply for a free place by Dec 2 at 23:00. The organizer approves places and sends the venue to accepted attendees.", zh: "请于 12 月 2 日 23:00 前申请免费名额。主办方审核后向通过者发送具体地址。" },
+    admission: { en: "Registration has closed. Approved attendees can enter for free and receive the venue address from the organizer.", zh: "报名已截止。审核通过者可免费入场，具体地址由主办方发送。" },
     tips: [
       { en: "Check-in runs from 14:30 to 15:00. The program includes an annual recap, panel discussions, and time to meet other creators.", zh: "14:30–15:00 签到。议程包括年度回顾、圆桌讨论和创造者交流。" },
     ],
@@ -89,7 +89,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
       en: "PULSE OPEN is the public hands-on day at the hardware showcase. Try consumer AI devices at the demo tables, meet their teams, and see the main hall’s projection installation.",
       zh: "PULSE OPEN 是硬件展的公众体验日，可在展台试用消费级 AI 设备、与团队交流，并看主展厅的投影装置。",
     },
-    admission: { en: "Choose the Public ticket for Dec 15. The organizer lists it separately from the launch show and founder sessions.", zh: "请选择 12 月 15 日公众日门票，发布会和创始人活动另有安排。" },
+    admission: { en: "The Dec 15 Public ticket is ¥149. Bring your e-ticket and ID.", zh: "12 月 15 日公众日门票为 149 元。入场请携带电子门票和身份证件。" },
     transit: { en: "Use the Houhai metro connection to Shenzhen Bay MixC, then head to Zone D, Level 3, unit DL307.", zh: "从后海地铁站连通深圳湾万象城，再前往 D 区 3 层 DL307。" },
     related: ["pollyfab-mixc", "bambu-lab-mixc"],
   },

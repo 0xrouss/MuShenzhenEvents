@@ -45,6 +45,7 @@ const chineseTitles: Record<string, string> = {
   "muShenzhen AI Week": "muShenzhen 人工智能周",
   "Inside the Shenzhen Robotics Ecosystem: Meet the Makers": "走进深圳机器人生态：与创客面对面",
   "Physical AI Basics Workshop": "物理 AI 入门工作坊",
+  "Build Your First PCB Board Prototype: Soldering & Assembly Workshop": "制作你的第一块 PCB 原型 · 焊接与组装工作坊",
   "Ralphthon DayDream 🍺 FREE beer + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream 🍺 免费啤酒及最高 8,000 美元 Dream-1 使用额度",
   "Ralphthon DayDream ☕ FREE coffee + up to $8K Dream-1 credits @muShenzhen": "muShenzhen · Ralphthon DayDream ☕ 免费咖啡及最高 8,000 美元 Dream-1 使用额度",
   "Ralphthon Jam 🍺 FREE beer · 3-min demos · win Even Realities G2+R1": "Ralphthon Jam 🍺 免费啤酒 · 3 分钟项目演示 · 赢取 Even Realities G2 + R1",
@@ -59,6 +60,47 @@ const titleSelections: Record<string, LocalizedText> = {
   "muShenzhen Opening｜来深圳，造未来": { en: "muShenzhen Opening Ceremony", zh: "muShenzhen 开幕仪式" },
   "Claw Hack Shenzhen (OpenClaw黑客松与工作坊)": { en: "Claw Hack Shenzhen · OpenClaw Hackathon & Workshop", zh: "深圳 Claw Hack · OpenClaw 黑客松与工作坊" },
   "ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华": { en: "ClawCon Shenzhen · Main Event", zh: "ClawCon 深圳 · 龙虾嘉年华" },
+  "ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华（带上你的龙虾！Bring your OpenClaw！）": {
+    en: "ClawCon Shenzhen · Main Event (Bring Your OpenClaw!)",
+    zh: "ClawCon 深圳 · 龙虾嘉年华（带上你的龙虾！）",
+  },
+  "[full capacity]DOBOT Robotics Showroom Visit · Shenzhen / 深圳·越疆机器人展厅参访": {
+    en: "DOBOT Robotics Showroom Visit · Shenzhen",
+    zh: "深圳 · 越疆机器人展厅参访",
+  },
+  "Thurs Dec 2 Open-Office: Electronics-PCBA-Dev Consult / Brainstorm with Paul Kos": {
+    en: "Electronics and PCB Assembly Office Hours with Paul Kos",
+    zh: "电子与 PCB 组装答疑交流 · Paul Kos",
+  },
+  "DIY Meetup at Hong Kong University of Science and Technology": {
+    en: "SZDIY Meetup at HKUST Shenzhen",
+    zh: "深圳 DIY 聚会 · 港科大深圳产学研大楼",
+  },
+  "social layer office hour": { en: "Social Layer Office Hour", zh: "Social Layer 答疑交流" },
+  "From Mind to Body | Hakomi Workshop /从头脑到身体｜Hakomi工作坊": {
+    en: "From Mind to Body · Hakomi Workshop",
+    zh: "从头脑到身体 · Hakomi 工作坊",
+  },
+  "Founders Breakfast Coffee Mixer × muShenzhen (Pilot · Pre-ClawCon) / 创早深圳 · 晨间咖啡社交局": {
+    en: "Founders Breakfast Coffee Mixer × muShenzhen (Pilot · Pre-ClawCon)",
+    zh: "创早深圳 · 晨间咖啡社交局（ClawCon 前 · 试办场）",
+  },
+  "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week Kickoff) / 创早深圳 · 晨间咖啡社交局": {
+    en: "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week Kickoff)",
+    zh: "创早深圳 · 晨间咖啡社交局（生物科技周开场）",
+  },
+  "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week) / 创早深圳 · 晨间咖啡社交局": {
+    en: "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week)",
+    zh: "创早深圳 · 晨间咖啡社交局（生物科技周）",
+  },
+  "Founders Breakfast Coffee Mixer × muShenzhen (Weekend Drop-In) / 创早深圳 · 晨间咖啡社交局": {
+    en: "Founders Breakfast Coffee Mixer × muShenzhen (Weekend Drop-In)",
+    zh: "创早深圳 · 晨间咖啡社交局（周末场）",
+  },
+  "Founders Breakfast Coffee Mixer × muShenzhen (AI Week Final) / 创早深圳 · 晨间咖啡社交局": {
+    en: "Founders Breakfast Coffee Mixer × muShenzhen (AI Week Final)",
+    zh: "创早深圳 · 晨间咖啡社交局（人工智能周收官场）",
+  },
   "Thursday Night Bouldering | 周四夜攀｜香蕉攀岩（华侨城欢乐时光）": {
     en: "Thursday Night Bouldering · Banana Climbing",
     zh: "周四夜攀 · 香蕉攀岩",
@@ -83,6 +125,10 @@ const c2ExhibitionHall = {
   en: "C2 Exhibition Hall, OCT-LOFT North, Nanshan District, Shenzhen",
   zh: "深圳市南山区华侨城创意文化园北区 C2 展厅",
 };
+const c2SocialLounge = {
+  en: "Social Lounge, C2 Exhibition Hall, OCT-LOFT North, Shenzhen",
+  zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · 交流区",
+};
 
 const locationSelections: Record<string, LocalizedText> = {
   "Online": { en: "Online", zh: "线上" },
@@ -103,6 +149,8 @@ const locationSelections: Record<string, LocalizedText> = {
   "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen": c2ExhibitionHall,
   "OCT Loft North Zone C2 Exhibition Hall, Nanshan District, Shenzhen (深圳南山区华侨城创意文化园北区 C2 展厅)": c2ExhibitionHall,
   "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen": c2ExhibitionHall,
+  "OCT-LOFT North Zone C2 Exhibition Hall (Social Lounge)": c2SocialLounge,
+  "OCT-LOFT North Zone C2 Exhibition Hall (Social Lounge) / 南山区华侨城创意文化园北区 C2 展厅": c2SocialLounge,
   "OCT-LOFT Creative Cultural Park, Shenzhen": { en: "OCT-LOFT Creative Cultural Park, Shenzhen", zh: "深圳华侨城创意文化园" },
   "muShenzhen · OCT-LOFT, Shenzhen": { en: "muShenzhen · OCT-LOFT, Shenzhen", zh: "muShenzhen · 深圳华侨城创意文化园" },
   "Shenzhen, Guangdong Province, China": { en: "Shenzhen, Guangdong, China", zh: "中国广东省深圳市" },
@@ -139,9 +187,22 @@ const locationSelections: Record<string, LocalizedText> = {
   "户外广场 Outdoor Plaza": { en: "Outdoor Plaza", zh: "户外广场" },
   "香蕉攀岩（华侨城欢乐时光店）": { en: "Banana Climbing, OCT PARK Happy Time", zh: "香蕉攀岩（华侨城欢乐时光店）" },
   "腾讯·前海企鹅岛 / Tencent Penguin Island": { en: "Tencent Penguin Island, Qianhai, Shenzhen", zh: "深圳前海 · 腾讯企鹅岛" },
+  "KUDDO COFFEE（腾讯总部园区店）": { en: "KUDDO COFFEE, Tencent Headquarters Campus", zh: "KUDDO COFFEE（腾讯总部园区店）" },
   "深圳·Jazz Bar": { en: "Jazz Bar, Shenzhen", zh: "深圳 · 爵士酒吧" },
   "江门·华秋电子": { en: "Huaqiu Electronics, Jiangmen", zh: "江门 · 华秋电子" },
   "深圳·Seeed Studio 生产线": { en: "Seeed Studio Production Line, Bao’an, Shenzhen", zh: "深圳宝安 · Seeed Studio 生产线" },
+  "中国广东省深圳市宝安区恒丰工业城B17栋": {
+    en: "Seeed Studio, Building B17, Hengfeng Industrial City, Bao’an, Shenzhen",
+    zh: "深圳市宝安区恒丰工业城 B17 栋 · Seeed Studio",
+  },
+  "宝安区航城街道鹤洲社区洲石路739号恒丰工业城": {
+    en: "Seeed Studio, Hengfeng Industrial City, 739 Zhoushi Road, Hezhou, Hangcheng, Bao’an, Shenzhen",
+    zh: "Seeed Studio · 深圳市宝安区航城街道鹤洲社区洲石路 739 号恒丰工业城",
+  },
+  "Room 101, Building 4, Honghualing Industrial Park, Nanshan, Shenzhen": {
+    en: "DOBOT Showroom, Room 101, Building 4, Honghualing Industrial Park, Nanshan, Shenzhen",
+    zh: "越疆机器人展厅 · 深圳市南山区红花岭工业区 4 栋 101 室",
+  },
   "Hong Lok Club Farm / 惠州康乐会农场": { en: "Hong Lok Club Farm, Huizhou", zh: "惠州康乐会农场" },
   "会畅科技研发中心 / Huichang Technology R&D Center": {
     en: "Minrray Building, Huichang Technology R&D Center, Longgang, Shenzhen", zh: "深圳龙岗 · 会畅科技研发中心（明日大厦）",

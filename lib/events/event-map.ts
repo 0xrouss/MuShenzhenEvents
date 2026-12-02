@@ -61,11 +61,11 @@ export function eventMap(event: LocalizedEvent): EventMap | null {
   }
 
   const pin = coordinates && areaZoom === null ? coordinates : null;
-  const href = pin
+  const href = event.mapLocation?.href ?? (pin
     ? `https://uri.amap.com/marker?${new URLSearchParams({
       position: `${pin.longitude},${pin.latitude}`, coordinate: "wgs84", name: keyword, src: "muShenzhen", callnative: "1",
     })}`
-    : amapSearchUrl(keyword, /江门|jiangmen/iu.test(keyword) ? "江门" : /惠州|huizhou/iu.test(keyword) ? "惠州" : "深圳");
+    : amapSearchUrl(keyword, /江门|jiangmen/iu.test(keyword) ? "江门" : /惠州|huizhou/iu.test(keyword) ? "惠州" : "深圳"));
 
   return { href, previewUrl: coordinates ? previewUrl(coordinates, areaZoom ?? 17, pin ? keyword : undefined) : null };
 }

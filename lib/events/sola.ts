@@ -28,6 +28,10 @@ type SolaPage = {
   meta: { page: number; next_page: number | null };
 };
 
+function amapShareUrl(value: string | undefined) {
+  return value?.match(/^(?:Amap:\s*)?(https:\/\/surl\.amap\.com\/[a-z\d]+)$/i)?.[1];
+}
+
 export async function fetchSolaEvents(): Promise<SourceEvent[]> {
   const events: SourceEvent[] = [];
   const signal = AbortSignal.timeout(15_000);
@@ -59,9 +63,14 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
         throw new Error(`Sola events page ${page} contains an incomplete event`);
       }
 
-      const address = event.place?.address?.trim();
+      const placeName = event.place?.name?.trim();
+      const placeAddress = event.place?.address?.trim();
+      const nameLink = amapShareUrl(placeName);
+      const addressLink = amapShareUrl(placeAddress);
+      const address = addressLink ? undefined : placeAddress;
+      const href = nameLink ?? addressLink;
       const venue = event.venue?.name?.trim();
-      const place = event.place?.name?.trim() || address;
+      const place = (nameLink ? undefined : placeName) || address;
       const location = [...new Set([venue, place].filter(Boolean))].join(" · ");
       let status: CalendarEvent["status"] = "scheduled";
       if (event.status === "closed") status = "closed";
@@ -76,7 +85,7 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
         allDay: false,
         status,
         location: location || publishedVenueById.get(event.id) || null,
-        ...(address && { mapLocation: { address } }),
+        ...((address || href) && { mapLocation: { ...(address && { address }), ...(href && { href }) } }),
         imageUrl: event.image_url?.startsWith("https://") ? event.image_url : null,
         url: `https://sola.day/event/detail/${encodeURIComponent(event.id)}`,
         externalUrl: event.external_url,
