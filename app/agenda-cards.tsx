@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import Image from "next/image";
+import { useState, type ReactNode } from "react";
 import { formatDay } from "../lib/events/days";
 
 const shortDate = { month: "short", day: "numeric" } as const;
@@ -17,12 +20,30 @@ export function AgendaDay({ day, id, locale, children }: { day: string; id: stri
   );
 }
 
+export function EventThumbnail({ cover, thumbnail }: { cover: string; thumbnail: string | null }) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const src = [thumbnail, cover].find((candidate) => candidate && !failed.includes(candidate));
+  if (!src) return null;
+
+  return (
+    <Image
+      className="event-thumbnail"
+      src={src}
+      alt=""
+      width={120}
+      height={120}
+      unoptimized
+      onError={() => setFailed((images) => [...images, src])}
+    />
+  );
+}
+
 export function AgendaEventCard({ title, time, thumbnail, details, actions }: {
   title: ReactNode;
   time?: ReactNode;
   thumbnail?: ReactNode;
   details?: ReactNode;
-  actions: ReactNode;
+  actions?: ReactNode;
 }) {
   return (
     <article className="event-card">
@@ -32,7 +53,7 @@ export function AgendaEventCard({ title, time, thumbnail, details, actions }: {
         <h3 className="event-title">{title}</h3>
       </header>
       {details && <div className="event-card-meta">{details}</div>}
-      <footer className="event-card-actions">{actions}</footer>
+      {actions && <footer className="event-card-actions">{actions}</footer>}
     </article>
   );
 }

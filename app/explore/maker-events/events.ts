@@ -7,6 +7,7 @@ type DateRange = { start: string; end?: string };
 type MakerEvent = {
   id: string;
   name: LocalizedText;
+  image: { cover: string; thumbnail: string };
   dates: readonly DateRange[];
   hours?: string;
   venue: LocalizedText;
@@ -23,6 +24,8 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "dmp-expo",
     name: { en: "DMP Greater Bay Area Industrial Expo", zh: "DMP 大湾区工业博览会" },
+    // Show floor photo from https://www.dmpexpo.com/
+    image: { cover: "/maker-events/dmp-expo.webp", thumbnail: "/maker-events/dmp-expo-thumbnail.webp" },
     dates: [{ start: "2026-12-03", end: "2026-12-06" }],
     venue: { en: "Shenzhen World Exhibition & Convention Center, 1 Zhancheng Rd, Bao’an", zh: "深圳国际会展中心（宝安区展城路 1 号）" },
     mapQuery: "深圳国际会展中心（宝安）",
@@ -36,6 +39,8 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "szdiy",
     name: { en: "SZDIY Open Meetup", zh: "深圳DIY 开放聚会" },
+    // Weekly meetup photo from https://szdiy.org/history
+    image: { cover: "/maker-events/szdiy.webp", thumbnail: "/maker-events/szdiy-thumbnail.webp" },
     dates: [{ start: "2026-12-03" }, { start: "2026-12-10" }, { start: "2026-12-17" }],
     hours: "19:00–22:00",
     venue: { en: "Room 314-E, HKUST Shenzhen IER Building, 9 Yuexing 1st Road, Nanshan", zh: "南山区粤兴一道 9 号香港科技大学产学研大楼 314-E 室" },
@@ -50,6 +55,7 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "kickstarter",
     name: { en: "2026 Kickstarter China Creators Summit", zh: "2026 Kickstarter 中国创造者年会" },
+    image: { cover: "/maker-events/kickstarter.webp", thumbnail: "/maker-events/kickstarter-thumbnail.webp" },
     dates: [{ start: "2026-12-05" }],
     hours: "14:30–17:30",
     venue: { en: "Shenzhen · venue shared with approved attendees", zh: "深圳 · 审核通过后获取地址" },
@@ -62,6 +68,7 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "qualcomm-robotics",
     name: { en: "Qualcomm Embodied AI and Robotics Developer Conference", zh: "高通具身智能与机器人开发者大会" },
+    image: { cover: "/maker-events/qualcomm-robotics.webp", thumbnail: "/maker-events/qualcomm-robotics-thumbnail.webp" },
     dates: [{ start: "2026-12-08" }],
     hours: "09:00–18:00",
     venue: { en: "Bolin Ballroom, 3F, Sheraton Shenzhen Nanshan, 4088 Liuxian Blvd", zh: "深圳博林天瑞喜来登酒店 3 楼博林宴会厅（南山区留仙大道 4088 号）" },
@@ -76,6 +83,7 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "maker-faire",
     name: { en: "Maker Faire Shenzhen 2026", zh: "2026 深圳创客嘉年华" },
+    image: { cover: "/maker-events/maker-faire.webp", thumbnail: "/maker-events/maker-faire-thumbnail.webp" },
     dates: [{ start: "2026-12-12", end: "2026-12-13" }],
     venue: { en: "Vanke Cloud Design Commune, Nanshan", zh: "南山区万科云设计公社" },
     mapQuery: "万科云设计公社",
@@ -89,6 +97,8 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "devfest",
     name: { en: "GDG DevFest Shenzhen 2026", zh: "2026 深圳谷歌开发者嘉年华" },
+    // Artwork from the organizer's registration page at https://www.huodongxing.com/event/8879798083400
+    image: { cover: "/maker-events/devfest.webp", thumbnail: "/maker-events/devfest-thumbnail.webp" },
     dates: [{ start: "2026-12-13" }],
     hours: "09:30–17:30",
     venue: { en: "Fuzi Conference Center, Pengrunda Plaza West Tower, 11F", zh: "鹏润达广场西座 11 楼夫子国际会议中心" },
@@ -103,6 +113,7 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "seeed-hitour",
     name: { en: "Seeed HiTour Robotics Factory Tour", zh: "Seeed HiTour 机器人工厂参访" },
+    image: { cover: "/maker-events/seeed-hitour.webp", thumbnail: "/maker-events/seeed-hitour-thumbnail.webp" },
     dates: [{ start: "2026-12-14" }],
     hours: "08:30–17:00",
     venue: { en: "Shenzhen · meeting point sent to confirmed attendees", zh: "深圳 · 集合地点另行通知确认参加者" },
@@ -115,6 +126,7 @@ export const makerEvents: readonly MakerEvent[] = [
   {
     id: "pulse-open",
     name: { en: "PULSE OPEN", zh: "PULSE OPEN AI 硬件公众日" },
+    image: { cover: "/maker-events/pulse-open.webp", thumbnail: "/maker-events/pulse-open-thumbnail.webp" },
     dates: [{ start: "2026-12-15" }],
     hours: "10:00–21:00",
     venue: {

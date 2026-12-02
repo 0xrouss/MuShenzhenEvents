@@ -36,7 +36,7 @@ async function ExplorePlaceContent({ params, searchParams }: Props) {
       category={categoryLabels[place.category]}
       district={place.district}
       appointment={place.appointment}
-      photo={place.photo ? { id: place.photo, subject: photoCredits[place.photo]?.subject } : undefined}
+      photo={place.photo ? { src: `/explore/${place.photo}.webp`, subject: photoCredits[place.photo]?.subject } : undefined}
       details={details}
       coordinates={place.coordinates}
       copyAddress={place.coordinates || place.mapQuery ? details.address?.zh : undefined}

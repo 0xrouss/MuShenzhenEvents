@@ -17,16 +17,8 @@
   line-height: 1.55;
 }
 
-.actions a {
-  min-block-size: 44px;
-}
-
-.details {
-  color: var(--event-ink);
-  background: var(--event-surface);
-}
-
 .map {
+  min-block-size: 44px;
   color: var(--link);
   background: var(--surface-hover);
 }

@@ -34,6 +34,7 @@ async function MakerEventContent({ params, searchParams }: Props) {
     <VisitPage
       name={event.name}
       category={makerLabel}
+      photo={{ src: event.image.cover }}
       dates={event.dates}
       programLinks={references}
       details={{ ...visitDetails, hours, address: event.venue }}

@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, CalendarDays, CalendarX, MapPin } from "lucide-react";
+import { CalendarDays, CalendarX, MapPin } from "lucide-react";
 import Link from "next/link";
 import { formatDay } from "../../../lib/events/days";
-import { AgendaDay, AgendaEventCard } from "../../agenda-cards";
+import { AgendaDay, AgendaEventCard, EventThumbnail } from "../../agenda-cards";
 import { useLanguage } from "../../language-provider";
 import { ShenzhenHero, ShenzhenHeroHeading } from "../../site-chrome";
 import { withExploreCategory, type Category } from "../categories";
@@ -17,14 +17,14 @@ const shortDate = { month: "short", day: "numeric" } as const;
 
 function MakerCard({ event, category }: { event: MakerOccurrence; category?: Category }) {
   const { language, locale, text } = useLanguage();
-  const copy = makerText[language];
   const guide = guideText[language];
   const name = event.name[language];
   const href = withExploreCategory(`/explore/maker-events/${event.id}`, category);
 
   return (
     <AgendaEventCard
-      title={name}
+      thumbnail={<EventThumbnail cover={event.image.cover} thumbnail={event.image.thumbnail} />}
+      title={<Link className="event-title-link" href={href} prefetch>{name}</Link>}
       time={event.end ? text.multiDay : event.hours}
       details={(
         <>
@@ -49,17 +49,10 @@ function MakerCard({ event, category }: { event: MakerOccurrence; category?: Cat
           <p className={styles.description}>{event.description[language]}</p>
         </>
       )}
-      actions={(
-        <div className={`event-labels ${styles.actions}`}>
-          <Link className={`event-source ${styles.details}`} href={href} prefetch aria-label={copy.eventDetailsFor(name)}>
-            {copy.eventDetails} <ArrowRight aria-hidden="true" size={14} />
-          </Link>
-          {event.mapQuery && (
-            <Link className={`event-source ${styles.map}`} href={`${href}#location`} aria-label={event.coordinates ? guide.mapFor(name) : guide.locationFor(name)}>
-              <MapPin aria-hidden="true" size={14} /> {event.coordinates ? guide.map : guide.location}
-            </Link>
-          )}
-        </div>
+      actions={event.mapQuery && (
+        <Link className={`event-source ${styles.map}`} href={`${href}#location`} aria-label={event.coordinates ? guide.mapFor(name) : guide.locationFor(name)}>
+          <MapPin aria-hidden="true" size={14} /> {event.coordinates ? guide.map : guide.location}
+        </Link>
       )}
     />
   );

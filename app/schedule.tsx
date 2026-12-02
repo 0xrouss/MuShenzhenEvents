@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CalendarDays, CalendarX, ChevronDown, History, List, MapPin } from "lucide-react";
@@ -14,7 +13,7 @@ import {
 import type { EventSource, EventsFeed } from "../lib/events/types";
 import { eventClosure, eventLocation, eventTitle, sourceNames } from "../lib/language";
 import { AgendaCalendar } from "./agenda-calendar";
-import { AgendaDay, AgendaEventCard } from "./agenda-cards";
+import { AgendaDay, AgendaEventCard, EventThumbnail } from "./agenda-cards";
 import { EventClosureBadge } from "./event-closure-badge";
 import { useLanguage } from "./language-provider";
 import { ListingLinks } from "./listing-links";
@@ -67,24 +66,6 @@ function useTodayInShenzhen(initialDay: string) {
   }, []);
 
   return today;
-}
-
-function EventThumbnail({ cover, thumbnail }: { cover: string; thumbnail: string | null }) {
-  const [failed, setFailed] = useState<string[]>([]);
-  const src = [thumbnail, cover].find((candidate) => candidate && !failed.includes(candidate));
-  if (!src) return null;
-
-  return (
-    <Image
-      className="event-thumbnail"
-      src={src}
-      alt=""
-      width={120}
-      height={120}
-      unoptimized
-      onError={() => setFailed((images) => [...images, src])}
-    />
-  );
 }
 
 function EventList({ events, day, showPast }: { events: DatedEvent[]; day: string; showPast: boolean }) {

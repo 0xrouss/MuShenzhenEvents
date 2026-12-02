@@ -9,7 +9,6 @@ import { useLanguage } from "../language-provider";
 import type { MapLocation } from "./explore-map";
 import { ExploreMapView } from "./explore-map-view";
 import { CopyAddress } from "./copy-address";
-import type { ExplorePhotoId } from "./photo-credits";
 import { guideText, type LocalizedText, type Coordinates } from "./recommendations";
 import type { VisitInformation } from "./visit-information";
 import styles from "./visit.module.css";
@@ -49,7 +48,7 @@ type VisitPageProps = {
   category: LocalizedText;
   district?: LocalizedText;
   appointment?: boolean;
-  photo?: { id: ExplorePhotoId; subject?: LocalizedText };
+  photo?: { src: string; subject?: LocalizedText };
   details: VisitInformation;
   dates?: readonly { start: string; end?: string }[];
   programLinks?: VisitInformation["references"];
@@ -107,7 +106,7 @@ export function VisitPage({
         {photo && (
           <figure className={styles.photo}>
             <Image
-              src={`/explore/${photo.id}.webp`}
+              src={photo.src}
               alt=""
               width={800}
               height={500}
