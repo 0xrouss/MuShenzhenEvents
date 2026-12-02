@@ -8,12 +8,21 @@ import { SiteBrand, SiteHeader } from "./site-chrome";
 import "@fontsource-variable/geist";
 import "./globals.css";
 
+const productionHostname = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "mushenzhen-events.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://${productionHostname}`),
   title: {
     default: "Event Schedule | muMaxxing",
     template: "%s | muMaxxing",
   },
   description: "Browse public muShenzhen events from Luma and Sola Day in Shenzhen time.",
+  openGraph: {
+    type: "website",
+    siteName: "muMaxxing",
+    url: "./",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
