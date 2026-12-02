@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { parseCalendarSpan } from "../../../lib/events/calendar";
-import { getEventDetails, getEventSummary } from "../../../lib/events/details";
+import { getPageEventDetails, getPageEventSummary, getSavedEventImage } from "../../../lib/events/details";
 import { parseCalendarDay, shenzhenDay } from "../../../lib/events/days";
 import { eventMap } from "../../../lib/events/event-map";
 import { eventTitle } from "../../../lib/language";
 import { getRequestLanguage } from "../../../lib/request-language";
 import { EventDetail } from "../../event-detail";
 import { RouteLoading } from "../../route-loading";
-import { RouteTransition } from "../../route-transition";
 
 type DetailPageProps = {
   params: Promise<{ id: string }>;
@@ -20,13 +18,12 @@ type DetailPageProps = {
 };
 
 export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
-  await connection();
   const { id } = await params;
-  const [event, language] = await Promise.all([getEventSummary(id), getRequestLanguage()]);
+  const [event, language] = await Promise.all([getPageEventSummary(id), getRequestLanguage()]);
   return event ? { title: eventTitle(event, language) } : {};
 }
 
-function renderDescription(description: NonNullable<Awaited<ReturnType<typeof getEventDetails>>>["descriptions"]["en"]) {
+function renderDescription(description: NonNullable<Awaited<ReturnType<typeof getPageEventDetails>>>["descriptions"]["en"]) {
   if (!description) return null;
   return {
     source: description.source,
@@ -40,9 +37,8 @@ function renderDescription(description: NonNullable<Awaited<ReturnType<typeof ge
 }
 
 async function EventContent({ params, searchParams }: DetailPageProps) {
-  await connection();
   const [{ id }, { day, view, span, past }] = await Promise.all([params, searchParams]);
-  const detail = await getEventDetails(id);
+  const detail = await getPageEventDetails(id);
   if (!detail) notFound();
   const backDay = parseCalendarDay(day) ?? shenzhenDay(detail.event.startAt);
   const backParams = new URLSearchParams({ day: backDay });
@@ -57,7 +53,8 @@ async function EventContent({ params, searchParams }: DetailPageProps) {
     <EventDetail
       event={detail.event}
       descriptions={{ en: renderDescription(detail.descriptions.en), zh: renderDescription(detail.descriptions.zh) }}
-      images={detail.images}
+      coverPreview={getSavedEventImage(detail.event.imageUrl)}
+      images={detail.images.map((source) => ({ source, preview: getSavedEventImage(source) }))}
       map={eventMap(detail.event)}
       backHref={`/?${backParams}`}
     />
@@ -65,11 +62,10 @@ async function EventContent({ params, searchParams }: DetailPageProps) {
 }
 
 export default function EventPage(props: DetailPageProps) {
+  // A page fade can keep the loading screen visible after the event data arrives.
   return (
-    <RouteTransition>
-      <Suspense fallback={<div className="shell detail-page"><RouteLoading /></div>}>
-        <EventContent {...props} />
-      </Suspense>
-    </RouteTransition>
+    <Suspense fallback={<div className="shell detail-page"><RouteLoading /></div>}>
+      <EventContent {...props} />
+    </Suspense>
   );
 }

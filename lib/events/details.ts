@@ -1,10 +1,12 @@
 import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 import { cache } from "react";
+import eventFeed from "../../data/event-feed.json";
 import { readEventTextArchive } from "./archive";
 import { getEvents } from "./index";
 import { fetchOriginalListingText, listingImages } from "./listing-text";
 import { localizeListingText } from "./localize-text";
-import type { EventSource, Language } from "./types";
+import type { EventSource, Language, LocalizedEvent } from "./types";
 
 type Description = {
   text: string;
@@ -12,35 +14,62 @@ type Description = {
   translated: boolean;
 };
 
+const savedEvents = new Map<string, LocalizedEvent>();
+for (const event of eventFeed.events as LocalizedEvent[]) {
+  for (const { id } of event.listings) {
+    if (!savedEvents.has(id)) savedEvents.set(id, event);
+  }
+  savedEvents.set(event.id, event);
+}
+const savedImages: Record<string, string> = eventFeed.images;
+
+export function getSavedEventImage(url: string | null) {
+  return url ? savedImages[url] ?? null : null;
+}
+
 async function getListingText(source: EventSource, url: string) {
   "use cache: remote";
   cacheLife({ revalidate: 300 });
   return fetchOriginalListingText({ source, url });
 }
 
-export const getEventSummary = cache(async (id: string) => {
-  let eventId: string;
+function decodeEventId(id: string) {
   try {
-    eventId = decodeURIComponent(id);
+    return decodeURIComponent(id);
   } catch {
     return null;
   }
+}
 
+function getSavedEvent(id: string) {
+  const eventId = decodeEventId(id);
+  return eventId ? savedEvents.get(eventId) : undefined;
+}
+
+const getLiveEventSummary = cache(async (id: string) => {
+  const eventId = decodeEventId(id);
+  if (!eventId) return null;
+
+  await connection();
   const { events } = await getEvents();
   return events.find((item) => item.id === eventId || item.listings.some((listing) => listing.id === eventId)) ?? null;
 });
 
-export const getEventDetails = cache(async (id: string) => {
-  const [event, archive] = await Promise.all([getEventSummary(id), readEventTextArchive()]);
-  if (!event) return null;
+export async function getPageEventSummary(id: string) {
+  return getSavedEvent(id) ?? getLiveEventSummary(id);
+}
 
+async function loadDetails(event: LocalizedEvent, refresh: boolean) {
+  const archive = await readEventTextArchive();
   const originals = (await Promise.all(event.listings.map(async ({ id, source, url }) => {
     let record = archive[url];
-    try {
-      const original = await getListingText(source, url);
-      record = localizeListingText(original, record);
-    } catch (error) {
-      console.error(`Failed to load listing details for ${id}`, error);
+    if (refresh) {
+      try {
+        const original = await getListingText(source, url);
+        record = localizeListingText(original, record);
+      } catch (error) {
+        console.error(`Failed to load listing details for ${id}`, error);
+      }
     }
     return record ? { id, source, url, ...record } : null;
   }))).filter((record) => record !== null);
@@ -65,4 +94,14 @@ export const getEventDetails = cache(async (id: string) => {
     images,
     originals,
   };
+}
+
+export const getEventDetails = cache(async (id: string) => {
+  const event = await getLiveEventSummary(id);
+  return event ? loadDetails(event, true) : null;
 });
+
+export async function getPageEventDetails(id: string) {
+  const event = getSavedEvent(id);
+  return event ? loadDetails(event, false) : getEventDetails(id);
+}

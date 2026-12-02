@@ -24,11 +24,11 @@ Each response includes `events`, `count`, `timeZone`, and a status and fetch tim
 
 Every event has `titles` and `locations` objects with English and Chinese versions, an `imageUrl` for its published cover when available, and a `listings` array with the original links, times, and statuses. The schedule and detail page show the location in the selected language. A merged event uses the Luma entry for calendar placement. The schedule shows each listing’s hours when they differ. Source summaries count original listings.
 
-## Refresh event descriptions
+## Refresh saved event details
 
-`data/event-text.json` holds the last imported original title, description, and image URLs for each listing, plus the selected English and Chinese text. Event detail pages fetch public listing text on demand and cache each fetch for five minutes. They use saved translations while the original description matches and can fall back to the archive when a listing is unavailable.
+`data/event-feed.json` holds the last complete calendar import. Detail pages for saved events use this snapshot and the English and Chinese descriptions in `data/event-text.json`. New events and the detail API can still fetch the original listings. The main schedule continues to read the live feeds.
 
-With the app running locally, run `npm run sync:text` to refresh the archive. The import prepares small cover thumbnails from the providers’ image CDNs and saves them in `public/event-thumbnails` for the schedule. The importer keeps the saved translations for source text that matches the archive and retains the previous record if a listing fails to load.
+With the app running locally, run `npm run sync:text` to refresh the saved events, descriptions, and images. Pass the app’s origin after `--` if it is running on a different port. The import saves cover and gallery previews in `public/event-images` and schedule thumbnails in `public/event-thumbnails`. The detail page links to the original images. The importer keeps matching translations, retains previous records when a listing fails to load, and updates the calendar snapshot when both feeds are available. Rebuild to serve the updated snapshot in production.
 
 Event records have source-prefixed IDs, titles, UTC start and end timestamps, and links to the original listings. Display dates in `Asia/Shanghai`. The end timestamp of an all-day event is exclusive. Location and image URLs are nullable when the feed omits them. Luma’s calendar feed omits cover images and sends some multi-day events as all-day ranges. [Luma calendar feed documentation](https://help.luma.com/p/ical-syncing#multi-day-events)
 

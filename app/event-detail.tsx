@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin } from "lucide-react";
-import Image from "next/image";
+import Image, { type ImageLoaderProps } from "next/image";
 import Link from "next/link";
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { formatDay, formatListingRange, listingTimesDiffer, shenzhenDay } from "../lib/events/days";
@@ -12,6 +12,11 @@ import { useLanguage } from "./language-provider";
 import { ListingLinks } from "./listing-links";
 
 type DescriptionView = { content: ReactNode; source: EventSource; translated: boolean };
+
+function loadLumaCover({ src, width }: ImageLoaderProps) {
+  const image = new URL(src);
+  return `${image.origin}/cdn-cgi/image/width=${width},format=auto${image.pathname}`;
+}
 
 function EventMapPreview({ src, title }: { src: string; title: string }) {
   const previewRef = useRef<HTMLIFrameElement>(null);
@@ -40,24 +45,30 @@ function EventMapPreview({ src, title }: { src: string; title: string }) {
   );
 }
 
-export function EventDetail({ event, descriptions, images, map, backHref }: {
+export function EventDetail({ event, descriptions, coverPreview, images, map, backHref }: {
   event: LocalizedEvent;
   descriptions: Record<Language, DescriptionView | null>;
-  images: string[];
+  coverPreview: string | null;
+  images: { source: string; preview: string | null }[];
   map: EventMap | null;
   backHref: string;
 }) {
   const { language, locale, text } = useLanguage();
   const eventId = useId();
   const [missingImages, setMissingImages] = useState<string[]>([]);
+  const [originalCover, setOriginalCover] = useState<string>();
   const title = eventTitle(event, language);
   const location = eventLocation(event, language);
   const date = formatDay(shenzhenDay(event.startAt), { weekday: "long", month: "long", day: "numeric", year: "numeric" }, locale);
   const descriptionLanguage = descriptions[language] ? language : language === "en" ? "zh" : "en";
   const description = descriptions[descriptionLanguage];
   const time = listingTimesDiffer(event) ? text.timesVary : formatListingRange(event, language, false);
-  const cover = [event.imageUrl, event.thumbnailUrl].find((image) => image && !missingImages.includes(image));
-  const photos = images.filter((image) => !missingImages.includes(image));
+  const cover = [coverPreview, event.imageUrl, event.thumbnailUrl].find((image) => image && !missingImages.includes(image));
+  const resizeCover = cover?.startsWith("https://images.lumacdn.com/") && cover !== originalCover;
+  const photos = images.flatMap(({ source, preview }, index) => {
+    const display = [preview, source].find((image) => image && !missingImages.includes(image));
+    return display ? [{ source, display, index }] : [];
+  });
 
   function hideImage(image: string) {
     setMissingImages((missing) => missing.includes(image) ? missing : [...missing, image]);
@@ -90,7 +101,17 @@ export function EventDetail({ event, descriptions, images, map, backHref }: {
         </div>
         {cover && (
           <a className="detail-cover" href={event.imageUrl ?? cover} target="_blank" rel="noreferrer" aria-label={text.openCover(title)}>
-            <Image src={cover} alt="" fill unoptimized loading="eager" fetchPriority="high" onError={() => hideImage(cover)} />
+            <Image
+              src={cover}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 225px, (max-width: 880px) 160px, (max-width: 1224px) calc(22vw - 31px), 240px"
+              loader={resizeCover ? loadLumaCover : undefined}
+              unoptimized={!resizeCover}
+              loading="eager"
+              fetchPriority="high"
+              onError={() => resizeCover ? setOriginalCover(cover) : hideImage(cover)}
+            />
           </a>
         )}
       </section>
@@ -133,9 +154,9 @@ export function EventDetail({ event, descriptions, images, map, backHref }: {
             <section className="detail-gallery" aria-labelledby={`${eventId}-images`}>
               <h3 id={`${eventId}-images`}>{text.eventImages}</h3>
               <div className="detail-photos">
-                {photos.map((photo, index) => (
-                  <a className="detail-photo" key={photo} href={photo} target="_blank" rel="noreferrer" aria-label={text.openEventImage(title, index + 1)}>
-                    <Image src={photo} alt="" fill unoptimized loading="lazy" onError={() => hideImage(photo)} />
+                {photos.map(({ source, display, index }) => (
+                  <a className="detail-photo" key={source} href={source} target="_blank" rel="noreferrer" aria-label={text.openEventImage(title, index + 1)}>
+                    <Image src={display} alt="" fill unoptimized loading="lazy" onError={() => hideImage(display)} />
                   </a>
                 ))}
               </div>
