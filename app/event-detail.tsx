@@ -7,7 +7,8 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { formatDay, formatListingRange, listingTimesDiffer, shenzhenDay } from "../lib/events/days";
 import type { EventMap } from "../lib/events/event-map";
 import type { EventSource, Language, LocalizedEvent } from "../lib/events/types";
-import { eventLocation, eventTitle, locales, sourceNames } from "../lib/language";
+import { eventClosure, eventLocation, eventTitle, locales, sourceNames } from "../lib/language";
+import { EventClosureBadge } from "./event-closure-badge";
 import { useLanguage } from "./language-provider";
 import { ListingLinks } from "./listing-links";
 
@@ -58,6 +59,7 @@ export function EventDetail({ event, descriptions, coverPreview, images, map, ba
   const [missingImages, setMissingImages] = useState<string[]>([]);
   const [originalCover, setOriginalCover] = useState<string>();
   const title = eventTitle(event, language);
+  const closure = eventClosure(event, language);
   const location = eventLocation(event, language);
   const date = formatDay(shenzhenDay(event.startAt), { weekday: "long", month: "long", day: "numeric", year: "numeric" }, locale);
   const descriptionLanguage = descriptions[language] ? language : language === "en" ? "zh" : "en";
@@ -83,7 +85,10 @@ export function EventDetail({ event, descriptions, coverPreview, images, map, ba
       <section className={cover ? "detail-hero detail-hero-with-cover" : "detail-hero"} aria-labelledby={`${eventId}-title`}>
         <div className="detail-heading">
           <p className="detail-date"><CalendarDays size={17} aria-hidden="true" /> {date}</p>
-          <h1 id={`${eventId}-title`}>{title}</h1>
+          <div className="detail-title">
+            <h1 id={`${eventId}-title`}>{title}</h1>
+            {closure && <EventClosureBadge label={closure.label} />}
+          </div>
           <div className="detail-facts">
             <p><Clock3 size={17} aria-hidden="true" /> {time}</p>
             {location && (
@@ -128,7 +133,7 @@ export function EventDetail({ event, descriptions, coverPreview, images, map, ba
       <div className="detail-grid">
         <aside className="detail-panel detail-sources" aria-labelledby={`${eventId}-listings`}>
           <h2 id={`${eventId}-listings`}>{text.originalListings}</h2>
-          <ListingLinks event={event} title={title} />
+          <ListingLinks event={event} title={title} hideClosed={closure !== null} />
         </aside>
 
         <article className="detail-panel detail-about" aria-labelledby={`${eventId}-description`}>

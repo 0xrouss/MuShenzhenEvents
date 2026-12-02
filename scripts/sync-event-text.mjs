@@ -1,5 +1,5 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import { fetchOriginalListingText } from "../lib/events/listing-text.ts";
+import { fetchOriginalListingText, withArchivedRegistration } from "../lib/events/listing-text.ts";
 import { localizeListingText, splitDescription } from "../lib/events/localize-text.ts";
 import { cacheEventImages } from "./cache-event-images.mjs";
 
@@ -46,7 +46,7 @@ await mkdir(directory, { recursive: true });
 const sorted = Object.fromEntries(Object.entries(archive).sort(([left], [right]) => left.localeCompare(right)));
 await saveData("event-text.json", JSON.stringify(sorted, null, 2));
 if (completeFeed) {
-  const events = feed.events.map((event) => `    ${JSON.stringify(event)}`).join(",\n");
+  const events = feed.events.map((event) => `    ${JSON.stringify(withArchivedRegistration(event, archive))}`).join(",\n");
   await saveData("event-feed.json", [
     "{",
     `  "sources": ${JSON.stringify(feed.sources)},`,

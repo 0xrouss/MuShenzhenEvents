@@ -1,13 +1,29 @@
-import type { CalendarEvent, EventSource } from "./types";
+import type { EventTextArchive } from "./localize-text";
+import type { CalendarEvent, EventListing, EventSource, ScheduleEvent } from "./types";
 
 export type OriginalListingText = {
   title: string;
   description: string | null;
   imageUrl?: string | null;
   images?: string[];
+  registrationClosed?: boolean;
 };
 
 type ListingReference = { source: EventSource; url: string };
+
+export function withArchivedRegistration<T extends ScheduleEvent>(event: T, archive: EventTextArchive): T {
+  const listings = event.listings.map((listing): EventListing => {
+    if (listing.source !== "luma" || listing.status === "cancelled") return listing;
+    const closed = archive[listing.url]?.original.registrationClosed;
+    if (typeof closed !== "boolean") return listing;
+    const status = closed ? "closed" : "scheduled";
+    return status === listing.status ? listing : { ...listing, status };
+  });
+  if (listings.every((listing, index) => listing === event.listings[index])) return event;
+
+  const primary = listings.find(({ id }) => id === event.id);
+  return { ...event, listings, status: primary?.status ?? event.status };
+}
 
 export function listingImageUrl(value: unknown): string | null {
   if (typeof value !== "string" || !URL.canParse(value)) return null;
@@ -35,6 +51,8 @@ type LumaDescriptionNode = { type?: string; attrs?: { src?: unknown }; content?:
 type LumaPageData = {
   event?: { api_id?: unknown; cover_url?: unknown; visibility?: unknown };
   description_mirror?: LumaDescriptionNode;
+  registration_availability?: unknown;
+  waitlist_active?: unknown;
 };
 type LumaEventData = {
   "@type"?: string | string[];
@@ -61,6 +79,15 @@ function lumaDescriptionImages(node: LumaDescriptionNode | undefined): unknown[]
   if (!node) return [];
   const children = Array.isArray(node.content) ? node.content.flatMap(lumaDescriptionImages) : [];
   return node.type === "image" ? [node.attrs?.src, ...children] : children;
+}
+
+function lumaRegistrationClosed(data: LumaPageData | undefined): boolean | undefined {
+  switch (data?.registration_availability) {
+    case "sold-out": return data.waitlist_active !== true;
+    case "open":
+    case "waitlist": return false;
+    default: return undefined;
+  }
 }
 
 export async function fetchOriginalListingText({ source, url }: ListingReference): Promise<OriginalListingText> {
@@ -112,11 +139,13 @@ async function fetchLumaListing(listing: URL) {
     if (!event["@type"]?.includes("Event") || typeof event.name !== "string") continue;
     const data = lumaPageData(markup);
     const coverImages = Array.isArray(event.image) ? event.image : [event.image];
+    const registrationClosed = lumaRegistrationClosed(data);
     const original: OriginalListingText = {
       title: event.name,
       description: typeof event.description === "string" ? event.description : null,
       imageUrl: listingImageUrl(data?.event?.cover_url) ?? listingImages(coverImages)[0] ?? null,
       images: listingImages(lumaDescriptionImages(data?.description_mirror)),
+      ...(registrationClosed !== undefined && { registrationClosed }),
     };
     return { event, original, data };
   }

@@ -12,9 +12,10 @@ import {
   type DatedEvent,
 } from "../lib/events/days";
 import type { EventSource, EventsFeed } from "../lib/events/types";
-import { eventLocation, eventTitle, sourceNames } from "../lib/language";
+import { eventClosure, eventLocation, eventTitle, sourceNames } from "../lib/language";
 import { AgendaCalendar } from "./agenda-calendar";
 import { AgendaDay, AgendaEventCard } from "./agenda-cards";
+import { EventClosureBadge } from "./event-closure-badge";
 import { useLanguage } from "./language-provider";
 import { ListingLinks } from "./listing-links";
 import { RouteLoading } from "./route-loading";
@@ -97,6 +98,7 @@ function EventList({ events, day, showPast }: { events: DatedEvent[]; day: strin
         ));
         const differentTimes = listingTimesDiffer(event);
         const title = eventTitle(event, language);
+        const closure = eventClosure(event, language);
         const location = eventLocation(event, language);
         const dateRange = spansDays && !differentTimes ? formatListingRange(event, language, true) : null;
 
@@ -107,6 +109,7 @@ function EventList({ events, day, showPast }: { events: DatedEvent[]; day: strin
               title={(
                 <Link className="event-title-link" href={scheduleEventHref(event.id, day, { showPast })}>
                   {title}
+                  {closure && <>{" "}<EventClosureBadge label={closure.label} /></>}
                 </Link>
               )}
               time={differentStarts ? text.timesVary : event.allDay || spansDays ? (
@@ -127,7 +130,7 @@ function EventList({ events, day, showPast }: { events: DatedEvent[]; day: strin
                   {location && <p className="event-meta event-location"><MapPin aria-hidden="true" size={16} /> <span>{location}</span></p>}
                 </>
               )}
-              actions={<ListingLinks event={event} title={title} />}
+              actions={<ListingLinks event={event} title={title} hideClosed={closure !== null} />}
             />
           </li>
         );

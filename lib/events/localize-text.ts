@@ -269,8 +269,9 @@ export function localizeListingText(original: OriginalListingText, previous?: Ar
   const sameDescription = previous && descriptionBody(previous.original.description) === body
     && (body || previous.original.title === original.title);
   const thumbnailUrl = previous?.original.imageUrl === original.imageUrl ? previous?.thumbnailUrl : undefined;
+  const registrationClosed = original.registrationClosed ?? previous?.original.registrationClosed;
   return {
-    original,
+    original: registrationClosed === undefined ? original : { ...original, registrationClosed },
     titles: splitTitle(original.title),
     descriptions: sameDescription ? previous.descriptions : splitDescription(original.description),
     translated: sameDescription ? previous.translated : [],

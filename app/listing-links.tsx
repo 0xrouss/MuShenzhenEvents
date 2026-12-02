@@ -6,7 +6,7 @@ import type { LocalizedEvent } from "../lib/events/types";
 import { sourceNames } from "../lib/language";
 import { useLanguage } from "./language-provider";
 
-export function ListingLinks({ event, title }: { event: LocalizedEvent; title: string }) {
+export function ListingLinks({ event, title, hideClosed = false }: { event: LocalizedEvent; title: string; hideClosed?: boolean }) {
   const { language, text } = useLanguage();
   const differentTimes = listingTimesDiffer(event);
   const includeDate = differentTimes && event.listings.some((listing) => shenzhenDay(listing.startAt) !== shenzhenDay(event.startAt));
@@ -25,7 +25,7 @@ export function ListingLinks({ event, title }: { event: LocalizedEvent; title: s
             {sourceNames[listing.source]} <ArrowUpRight aria-hidden="true" size={14} />
           </a>
           {differentTimes && <span className="listing-time">{formatListingRange(listing, language, includeDate)}</span>}
-          {listing.status !== "scheduled" && (
+          {(listing.status === "cancelled" || (listing.status === "closed" && !hideClosed)) && (
             <span className="event-status">{listing.status === "closed" ? text.closed : text.cancelled}</span>
           )}
         </div>

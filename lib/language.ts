@@ -20,6 +20,24 @@ export function eventLocation(event: LocalizedEvent, language: Language): string
   return event.locations[language] ?? event.locations[language === "en" ? "zh" : "en"] ?? event.location;
 }
 
+export function eventClosure(event: LocalizedEvent, language: Language) {
+  const closed = event.listings.filter((listing) => listing.status === "closed");
+  if (!closed.length) return null;
+
+  const text = messages[language];
+  if (closed.length === event.listings.length) {
+    return { label: text.registrationClosed, shortLabel: text.closed };
+  }
+
+  const provider = closed.find(({ source }) => (
+    event.listings.every((listing) => listing.source !== source || listing.status === "closed")
+  ))?.source;
+  if (!provider) return null;
+
+  const name = provider === "sola" ? "Sola" : sourceNames[provider];
+  return { label: text.closedOn(name), shortLabel: text.closedOnShort(name) };
+}
+
 export const messages = {
   en: {
     settings: "Settings",
@@ -54,6 +72,9 @@ export const messages = {
     multiDay: "Multi-day",
     timesVary: "Times vary by listing",
     closed: "Closed",
+    registrationClosed: "Registration closed",
+    closedOn: (source: string) => `Closed on ${source}`,
+    closedOnShort: (source: string) => `${source} closed`,
     cancelled: "Cancelled",
     loading: "Loading events…",
     loadError: "Couldn’t load events.",
@@ -106,6 +127,9 @@ export const messages = {
     multiDay: "跨日活动",
     timesVary: "各平台时间不同",
     closed: "已关闭",
+    registrationClosed: "报名已关闭",
+    closedOn: (source: string) => `${source} 报名已关闭`,
+    closedOnShort: (source: string) => `${source} 已关闭`,
     cancelled: "已取消",
     loading: "正在加载活动…",
     loadError: "无法加载活动。",

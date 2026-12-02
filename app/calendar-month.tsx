@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { scheduleEventHref } from "../lib/events/calendar";
 import { addDays, daysInRange, formatDay, formatShenzhenTime, mondayOfWeek, type DatedEvent } from "../lib/events/days";
-import { eventTitle } from "../lib/language";
+import { eventClosure, eventTitle } from "../lib/language";
+import { EventClosureBadge } from "./event-closure-badge";
 import { useLanguage } from "./language-provider";
 
 const weekday = { weekday: "short" } as const;
@@ -58,17 +59,23 @@ export function CalendarMonth({ events, monthStart, monthEnd, activeDay, firstDa
               <div className="calendar-month-events">
                 {previews.map((event) => {
                   const title = eventTitle(event, language);
-                  const timed = !event.allDay && event.firstDay === event.lastDay;
+                  const closure = eventClosure(event, language);
+                  const time = !event.allDay && event.firstDay === event.lastDay ? formatShenzhenTime(event.startAt) : null;
+                  const label = closure ? [title, time, closure.label].filter(Boolean).join(" · ") : title;
                   return (
                     <Link
                       key={event.id}
                       className="calendar-month-event"
-                      data-extended={!timed || undefined}
+                      data-extended={!time || undefined}
                       href={scheduleEventHref(event.id, date, { span: "month", showPast })}
-                      title={title}
+                      title={label}
+                      aria-label={closure ? label : undefined}
                     >
-                      {timed ? <time dateTime={event.startAt}>{formatShenzhenTime(event.startAt)}</time> : null}
-                      <span>{title}</span>
+                      {time && <time dateTime={event.startAt}>{time}</time>}
+                      <span className="calendar-month-event-title">
+                        {closure && <EventClosureBadge label={closure.shortLabel} compact />}
+                        {title}
+                      </span>
                     </Link>
                   );
                 })}

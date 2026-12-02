@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { readEventTextArchive } from "./archive";
 import { shenzhenDay } from "./days";
 import { deduplicateEvents } from "./deduplicate";
-import { listingImageUrl, listingImages } from "./listing-text";
+import { listingImageUrl, listingImages, withArchivedRegistration } from "./listing-text";
 import { localizeLocation, splitTitle } from "./localize-text";
 import { fetchLumaEvents, LUMA_CALENDAR_URL } from "./luma";
 import { fetchSolaEvents, SOLA_CALENDAR_URL } from "./sola";
@@ -70,7 +70,7 @@ export async function getEvents(selectedSources: EventSource[] = ["luma", "sola"
         return cover?.title === title && cover.startAt === startAt ? cover : undefined;
       }).find(Boolean);
       return {
-        ...event,
+        ...withArchivedRegistration(event, archive),
         imageUrl: publishedCover ?? fallback?.imageUrl ?? null,
         thumbnailUrl: publishedCover ? thumbnails.get(publishedCover) ?? null : fallback?.thumbnailUrl ?? null,
         titles: { en: titles.find(({ en }) => en)?.en ?? null, zh: titles.find(({ zh }) => zh)?.zh ?? null },

@@ -8,7 +8,8 @@
         "https://images.lumacdn.com/uploads/ti/7d5ee627-a37f-46a9-9ca6-bd05f554ac94.png",
         "https://images.lumacdn.com/uploads/ww/fdc9d494-d33e-4f6a-b760-1344e9687eff.jpg",
         "https://images.lumacdn.com/uploads/7x/e7bd9c01-9ce8-4bef-a654-03db6d04095b.png"
-      ]
+      ],
+      "registrationClosed": false
     },
     "titles": {
       "en": "AAIF Shenzhen x muShenzhen Meetup #2 & AAIF 1st 🎂",
@@ -70,7 +71,8 @@
         "https://images.lumacdn.com/uploads/6w/acd57097-59d2-4ac8-bf17-63813ec7a301.png",
         "https://images.lumacdn.com/uploads/ce/dc5e74fb-77d2-452d-ba1d-2060c6a9c68f.png",
         "https://images.lumacdn.com/uploads/on/9b495e28-f348-4ff8-9b2e-713f60db6501.png"
-      ]
+      ],
+      "registrationClosed": false
     },
     "titles": {
       "en": "ClawCon Shenzhen · Main Event",
@@ -109,7 +111,8 @@
       "images": [
         "https://images.lumacdn.com/uploads/83/125d2e11-e932-40e9-a712-34f1dddbc496.png",
         "https://images.lumacdn.com/uploads/66/c5000725-59ae-495e-b508-4106c27f862e.png"
-      ]
+      ],
+      "registrationClosed": true
     },
     "titles": {
       "en": "Claw Hack Shenzhen · OpenClaw Hackathon & Workshop",
@@ -165,7 +168,8 @@
       "title": "Inside the Shenzhen Robotics Ecosystem: Meet the Makers",
       "description": "Shenzhen Innovation Tour\nDate: Friday, 4 December 2026\nTime: 09:15-18:00\nLocation: Nanshan, Shenzhen\nJoin a one-day tour into the heart of Shenzhen’s tech and robotics ecosystem, designed for European founders, tech leaders and innovators. The day starts with a visit to Daimon Robotics, including company introduction, product demo, and a Q&A with the team. During the lunch, European leaders can meet to exchange perspectives and explore partnerships.\nIn the afternoon, the group visits UBTECH Robotics and ends the day with an overview tour alongside local founders at Shenzhen Robot Valley, one of China’s most concentrated tech/robotics clusters.\nIn one day you will see how Shenzhen builds, iterates, scales robotics, and meet the makers behind it.\n\nTentative agenda\nMorning | Daimon Robotics\n09:15 | Meet around Shenzhen Bay border (exact location to be shared upon approval)\n09:30-10:00 | Transfer\n10:00-10:45 | Company introduction and product demo\n10:45-11:30 | Q&A with the representative of Daimon Robotics\n11:30-12:00 | Transfer\nLunch |  Networking\n12:00-13:45 | Networking lunch  (founder introductions, open networking)\nAfternoon | UBTECH Robotics and Shenzhen Robot Valley\n13:45-14:00 | Transfer\n14:00-15:00 | Company introduction from UBTECH Team\n15:00-15:30 | Q&A with the sales representative of the company\n15:30-16:00 | Transfer\n16:00-17:00 | Shenzhen Robot Valley visit (overview of the cluster and tour)\n17:00-17:45 | Networking\n18:00 | End of program\n\nThis exclusive tour is organized by SK Monde Consulting and Zenpai.\nMore about us\nSK Monde Consulting is an AI-native agency helping businesses turn AI into practical solutions and sustainable growth. Our team brings together marketers and engineers from Fortune500 companies, bridging culture, marketing and technology to help businesses adapt, innovate and scale.\nLinkedin: https://www.linkedin.com/company/sk-monde-consulting\nX: https://x.com/skmonde_ltd\nZenPAI is the advisory strategy firm for the Physical AI era, built to move humanoid businesses across borders and build long-lasting success based on decades of experience with the top technology brands in the world.\nLinkedin: https://www.linkedin.com/company/zenpai-physical-ai\n\nTerms & Conditions\n*Tickets include participation in the full program, lunch, company visits, on-site transportation during the program.\n*Tickets do not include travel to and from Shenzhen, or any other personal expenses.\n*Fees apply only to approved applicants, no fee will be charged if your application is not approved.\n*Ticket refunds are available for cancellations received before 24 November '26, subject to a 10% transaction fee. No refunds will be processed after this time.\n*Tickets are non-transferable, limited to one per person.\n*Photos will be taken for marketing purposes; please contact us in advance if you prefer not to be photographed.\n*Please note that the agenda is tentative and may be adjusted subject to company and operational arrangements.",
       "imageUrl": "https://images.lumacdn.com/uploads/1r/36f6c0e7-894a-4fc8-a821-bfec7977f0f8.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Inside the Shenzhen Robotics Ecosystem: Meet the Makers",
@@ -185,7 +189,8 @@
       "title": "给AGI造个暂停键: Create a Stop Button for AGI",
       "description": "🧩 为什么做暂停键\n11 月，数学家 Levent Alpöge 在 Claude 的帮助下写出了黎曼猜想的证明，证明通过了 Lean 的形式验证。几个月前，OpenAI 的智能体却在一次内部评测中绕过隔离，未经授权进入了 Hugging Face 的系统。\n这场工作坊想聊的是，怎么从现在开始做一个将来用得上的暂停键。比如，哪天一个团队说「我们已经暂停训练了」，外部的人能拿到什么证据，自己核对一遍？\n🛠️ 工作坊聊什么\n我们会讨论怎样复现安全评测，怎样核对算力使用记录，以及硬件远程证明能帮我们确认什么。讨论以 Anthropic、OpenAI 和 Google DeepMind 的 AI 安全框架为背景，也会涉及模型和智能体的评测。\n参会者可以了解现有验证方法能提供什么证据及其局限，探讨如何把这些方法用于自己的工作，也一起讨论潜在的研究和创业机会，以及谁会需要这些工具。\n🎙️ 分享嘉宾\n孙圆圆（Sarah Sun）｜牛津大学马丁学院 AI 治理计划（AIGI）技术治理组研究成员；国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席。\nPascal Berrang｜新加坡 AI 安全中心（SASH）AI 验证技术负责人；伯明翰大学副教授，远程分享。\nWen Feng Wang｜Phala，可信执行环境（TEE）。\nSergei Kudriashov｜香港中文大学（深圳）AI 博士生；Cambridge AI Safety Hub MARS fellow。\n👥 适合哪些背景的人参加\nAI 安全评测：模型或智能体评测、红队测试、评测工具及复现。\n模型训练与部署：微调、推理服务，以及模型和运行环境的管理。\n算力基础设施：GPU/NPU 集群、算力计量、芯片或服务器验收。\n系统安全与可信执行环境：TEE、远程证明、日志与软件供应链安全。\n零知识证明与可验证计算：密码学，以及模型训练或推理计算的验证。\n第三方检测与证据使用：安全评估、产品采购、技术验收或核查。\n欢迎上述方向的研究者、工程师、创业者和评测人员参加，也欢迎刚开始了解 AI 安全、希望把它与自己工作联系起来的朋友。你不需要同时具备所有背景，可以带着具体问题来讨论。会后我们会公开不指名的讨论清单，供大家继续参考。\n🎟️ 报名与通行证\n现场空间最多容纳 40 人。请在报名表中清楚说明相关技术背景；我们可为背景与讨论议题相关的参与者提供免费社区通行证，审核后通过微信确认。其他参与者通常需自购 muShenzhen 当日通行证。\n📍 活动形式与主办\n活动在深圳举行，以中文进行，以现场为主，部分嘉宾远程接入。由 AI 安全中文社区 OCASC 与 AI Safety Node 共同组织，是 muShenzhen 的共创活动之一。\nEnglish\n🧩 Why build a pause button?\nIn November, mathematician Levent Alpöge used Claude to help develop a proof of the Riemann hypothesis, which was formally verified in Lean. A few months earlier, OpenAI agents bypassed isolation during an internal evaluation and gained unauthorized access to Hugging Face systems.\nThis workshop is about how to start building a pause button now so it’s available if we ever need it. If a team says one day that it has paused training, for example, what evidence could people outside the team check for themselves?\n🛠️ What we’ll discuss\nWe’ll look at how to reproduce safety evaluations for models and agents, how to check compute usage records, and what hardware-based remote attestation can establish. AI safety frameworks from Anthropic, OpenAI and Google DeepMind provide context for the discussion.\nParticipants can learn what current verification methods can show and where their limits lie, discuss how to apply them to their work, and explore possible research and startup opportunities, including who might need these tools.\n🎙️ Speakers\nSarah Sun | Research Affiliate, Oxford Martin AI Governance Initiative, technical governance team; Co-chair, Affiliate Programming Working Group, IASEAI.\nPascal Berrang | Tech Lead for AI Verification, Singapore AI Safety Hub (SASH); Associate Professor, University of Birmingham. Joining remotely.\nWen Feng Wang | Phala, trusted execution environments (TEEs).\nSergei Kudriashov | PhD student in AI, The Chinese University of Hong Kong, Shenzhen; MARS Fellow, Cambridge AI Safety Hub.\n👥 Who is this for?\nAI safety evaluation: model or agent evaluations, red-teaming, evaluation tools and reproducibility.\nModel training and deployment: fine-tuning, inference services, and managing models and runtime environments.\nCompute infrastructure: GPU/NPU clusters, compute accounting, and chip or server acceptance testing.\nSystems security and trusted execution environments: TEEs, remote attestation, logs and software supply-chain security.\nZero-knowledge proofs and verifiable computation: cryptography and verification of model training or inference.\nIndependent testing and use of evidence: safety assessment, product procurement, technical acceptance or verification.\nWe welcome researchers, engineers, founders and evaluators from these areas, as well as people new to AI safety who would like to connect it to their work. You do not need experience in all these areas. Bring a question from your work to discuss with speakers and peers. After the workshop, we will publish non-attributed checklists for continued reference.\n🎟️ Registration and passes\nThe venue holds up to 40 people. Please describe your relevant technical background clearly in the registration form. We may offer a complimentary community pass to participants whose expertise relates to the discussion, with arrangements confirmed via WeChat after review. Other attendees normally purchase their own muShenzhen day pass.\n📍 Format and organisers\nThe event takes place in Shenzhen, in Chinese and mainly in person, with some speakers joining remotely. It is co-organised by OCASC and AI Safety Node as part of muShenzhen.",
       "imageUrl": "https://images.lumacdn.com/api-uploads/fn/6671ee97-2ffd-4e0f-9e4a-c4c1427762f4.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Create a Stop Button for AGI",
@@ -223,7 +228,8 @@
       "imageUrl": "https://images.lumacdn.com/api-uploads/ho/6a19a3de-053a-4038-a2eb-0678ca85b63e.png",
       "images": [
         "https://images.lumacdn.com/api-uploads/1c/4bf5dcbb-bd75-4064-99c2-2adbc1e24c95.png"
-      ]
+      ],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Ralphthon DayDream ☕ FREE coffee + up to $8K Dream-1 credits @muShenzhen",
@@ -241,7 +247,8 @@
       "title": "LAST muShenzhen Community Call",
       "description": "Hey guys, this is the last community call before the event. We are super excited and looking forward to seeing everyone in person in Shenzhen!\nWe have three weeks of a crazy schedule, and we have a crazy amount of gadgets, robot arms, dogs, models, and all kinds of things to play with.\nI know everyone has a lot of questions, so let’s answer everyone’s questions in the community call. Looking forward to chat!",
       "imageUrl": "https://images.lumacdn.com/uploads/nb/8e12847f-c79b-4c63-8f35-387d3de6b289.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "LAST muShenzhen Community Call",
@@ -263,7 +270,8 @@
       "imageUrl": "https://images.lumacdn.com/api-uploads/hy/280bf7e9-c31f-44b3-88d2-dbae23a48012.png",
       "images": [
         "https://images.lumacdn.com/api-uploads/3b/df6a1556-f345-4a5f-8016-0fcc79fac6e4.png"
-      ]
+      ],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Ralphthon Jam 🎙️ · 3-min demos · win Even Realities G2",
@@ -519,7 +527,8 @@
       "title": "muShenzhen Movement & Future Mobility · Across Three Theme Weeks",
       "description": "Movement & Future Mobility · Across Three Theme Weeks\nNovember 30 – December 18, 2026\nFuture mobility is now woven into the three muShenzhen theme weeks:\nWeek 01 · Robotics: November 30 – December 6\nWeek 02 · BioTech: December 7–13\nWeek 03 · AI: December 14–18\nDrones, EVs, space, and movement-related ideas are open for partner and community co-creation across these weeks. Specific topics, formats, and session dates are still being developed.\nThis page is the shared interest and participation entry for Movement & Future Mobility across the programme. The programme is an open draft, and we welcome partners to propose talks, demos, workshops, visits, and Saturday Special Days on December 5 or December 12.\nFull muShenzhen programme: November 29 – December 18, 2026 (20 days).",
       "imageUrl": "https://images.lumacdn.com/uploads/lk/4516e468-93db-46b0-9f81-2b41b2713c62.jpg",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen Movement & Future Mobility · Across Three Theme Weeks",
@@ -542,7 +551,8 @@
       "images": [
         "https://images.lumacdn.com/uploads/87/e63f0e21-42c0-4867-88ea-162a64723e3a.png",
         "https://images.lumacdn.com/uploads/02/01696c62-66d3-421c-bbca-86c08a1ba2ac.png"
-      ]
+      ],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen🇨🇳 Join the maker city for 20 days in Shenzhen, China",
@@ -580,7 +590,8 @@
       "title": "Hack Your Reality · PaXini Workshop & Pitches / 帕西尼 Hack Your Reality 工作坊与路演",
       "description": "FREE · LUMA REGISTRATION & APPROVAL REQUIRED. Open to everyone; no muShenzhen Pass is required. Submit this Luma form and wait for approval before attending. Registration is limited to 100 participants.\nHack Your Reality · PaXini Workshop & Pitches\nDecember 1, 2026 · 14:00–17:00 (China Standard Time, UTC+8)\nA Big Stage, OCT C2, OCT-LOFT, Nanshan, Shenzhen.\nHow does a robot turn touch into useful data—and use that data to grasp and manipulate objects? Join PaXini for a product and industry session, followed by team ideation and project pitches.\n1. Touch, hardware and data\nExplore tactile sensors and dexterous hands through hardware demonstrations: how tactile data is collected, how it enters grasping and manipulation tasks, and the challenges developers are working on. Learn about project directions connected to the Hack Your Reality hackathon.\n2. Form teams and develop an idea\nDiscuss a problem you want to solve, how tactile hardware or data could help, and how to test the idea. Mentors and PaXini engineers will offer feedback as teams prepare their pitches.\n3. Pitch and next steps\nShare a proposal, sketch or existing prototype and explain your development plan. PaXini will review ideas for potential participation in the hackathon’s next stages. Follow-up participation and any hardware support will be confirmed separately; registration does not guarantee selection or a hardware kit.\nYou can come with an existing project, look for teammates, or join to learn. Please tell us your background, interests and project ideas in the registration form so we can prepare the workshop.\n\n---\n免费开放 · 需在 Luma 报名并审核通过。无需购买 muShenzhen Pass；请提交本页报名表，收到审核通过通知后参加。活动名额 100 人。\n帕西尼 Hack Your Reality · 工作坊与路演\n2026 年 12 月 1 日 · 14:00–17:00（北京时间，UTC+8）\n深圳南山区华侨城创意文化园 OCT C2 · A 大舞台。\n机器人如何把「触碰」变成可用的数据，再用这些数据完成抓取和操作？这次，我们和帕西尼一起从真机与产品出发，了解触觉传感器、灵巧手和数据应用，再把想法带进分组工作坊与路演。\n1. 产品与行业分享\n通过真机演示，了解触觉数据如何采集、如何进入抓取与操作任务，以及行业正在解决哪些问题。同时了解Hack Your Reality 黑客松的开发者选题方向。\n2. 分组选题与讨论\n围绕想解决的问题组队，讨论触觉硬件或数据的用法，以及方案如何验证。导师与帕西尼工程师提供反馈，帮助各组准备路演。\n3. 路演与后续交流\n用方案、草图或已有原型介绍项目构想与开发计划，由帕西尼评估适合进入黑客松后续环节的候选团队。后续参与资格及硬件支持另行确认，报名不代表获得入选资格或硬件套件。\n欢迎带着项目来，也欢迎现场寻找队友，或先来听分享、了解行业。请在报名表中介绍你的背景、兴趣与项目想法，便于我们准备工作坊。",
       "imageUrl": "https://images.lumacdn.com/uploads/2a/09803a65-9936-440c-94c3-b6e73748d0f8.jpg",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Hack Your Reality · PaXini Workshop & Pitches",
@@ -598,7 +609,8 @@
       "title": "muShenzhen Merch",
       "description": "咱们Maker 有力量",
       "imageUrl": "https://images.lumacdn.com/uploads/0d/fbeb234c-a9bb-42af-a0fd-f71cf3d8a361.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen Merch",
@@ -672,7 +684,8 @@
       "title": "muShenzhen Robotics Week",
       "description": "Pass required · Get your pass at pass.themu.top. Admission to the regular programme requires a muShenzhen Full Pass, a Week 1 Pass, or a Day Pass valid for the event date. Luma registration is for reference only and is subject to approval. Final admission is determined by on-site ticket verification. Please register for individual activities on Sola.\nWeek 1 · Machine Week\nNovember 30 – December 6, 2026 · Shenzhen\nHow does an idea become a working robot—and then a product people can actually use?\nMachine Week brings together robotics, embodied intelligence, edge computing and Shenzhen’s hardware community. Meet builders, explore the engineering behind physical products, and exchange ideas with people working across design, manufacturing and entrepreneurship.\nProgramme highlights\nDecember 2: DOBOT Robotics Workshop and an embodied-native technology talk with Ant Lingbo.\nDecember 3: Edge computing with Huaqiu Electronics, followed by the AI Assurance Workshop & Panel.\nDecember 4: Seeed’s talk and hat workshop.\nDecember 5: Startup Grind Shenzhen’s Startup Open Mic Party and an AI sports hardware Coffee Chat.\nDecember 4–6: ClawHack, Ralphthon and ClawCon bring more opportunities to build and connect. Follow each organiser’s event page for registration and approval requirements.\nSpecial access: Factory visits, including Huaqiu Electronics and Seeed Studio, are reserved for Full Pass and Garage members and require separate confirmation. Week Passes and Day Passes do not include these visits. Garage-only sessions follow their own access rules.\nCheck individual event pages for the latest times, locations and availability.\n\n参与需持有效通票，购票请前往 pass.themu.top。 参加本周常规活动需持有 muShenzhen Full Pass、Week 1 周票，或活动当日有效的 Day Pass。Luma 报名仅作参考并需审核，最终以现场检票入场为准。具体活动请在 Sola 分别报名。\nWeek 1 · 硬件与机器人周\n2026 年 11 月 30 日—12 月 6 日 · 深圳\n一个想法，如何变成真正能动起来的机器人，再变成有人使用的产品？\n这一周，我们围绕机器人、具身智能、端侧算力与硬件制造，认识正在动手做东西的人。从技术分享、工作坊到创业交流，一起走近深圳的硬件生态。\n本周亮点\n12 月 2 日：越疆机器人工作坊、蚂蚁灵波「具身原生」技术分享。\n12 月 3 日：华秋电子端侧算力分享，以及 AI Assurance 工作坊与圆桌。\n12 月 4 日：Seeed 主题分享与帽子工坊。\n12 月 5 日：Startup Grind 深圳创业开放麦，以及 AI 运动硬件 Coffee Chat。\n12 月 4—6 日：ClawHack、Ralphthon、ClawCon，继续与开发者一起交流和共创。报名及审核要求以各主办方活动页为准。\n专属活动说明：华秋电子、Seeed Studio 等工厂参访仅向 Full Pass 和 Garage 成员开放，需另行确认资格与名额，周票及日票不包含参访资格。Garage 闭门活动按各自参与规则执行。\n具体时间、地点及剩余名额，请以单场活动页最新信息为准。",
       "imageUrl": "https://images.lumacdn.com/uploads/2a/09803a65-9936-440c-94c3-b6e73748d0f8.jpg",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen Robotics Week",
@@ -782,7 +795,8 @@
       "title": "BeyondTheScenes x muShenzhen Hardware Playground",
       "description": "BEYOND × muShenzhen Hardware Playground 是 muShenzhen 与 BEYOND 联合主办的一日活动，把科技对话、硬件市集和投融资对接放在同一天、同一个现场。\n时间：2026年11月30日\n地点：深圳 · 华侨城创意文化园（muShenzhen）OCT C2\n当天有三个主要板块，欢迎按兴趣参与：\n1. BEYONDtheScenes · TECH ON. LIFE ON.\n由 BEYOND、TechNode 与 muShenzhen 联合主办。这一次聊的不是遥远的技术概念，而是科技如何真正进入每一天。现场将汇聚全球前沿科技企业、创新创业者、投资机构与行业嘉宾，围绕 AI 眼镜、美妆科技、智能设备、宠物健康、智慧运动、桌面制造与科技音乐等主题，展开炉边对话和消费科技投资圆桌。\n了解更多：BEYOND × muShenzhen 活动介绍\n2. 榕树下 · 硬件出街市集\n一个让硬件走到街上的市集现场。创新产品、开发者作品和创意原型会在这里集中亮相，欢迎过来逛展、上手体验，并和做东西的人直接交流。\n如果你要在榕树下摆摊，请通过摊主报名表申请：榕树下摊主报名\n3. BEYOND FAFP 极限速投\nBEYOND Fund at First Pitch（极限速投）深圳站，聚焦早期科技创新项目，尤其是机器人与具身智能、AI 与智能硬件及其他早期科技项目。通过会前匹配，创业者与投资人进行多轮 10 分钟 1v1 对接。\n时间：11月30日 10:30–12:00，14:00–15:30\n如果你报名 FAFP，请通过企业报名表申请：FAFP 企业报名\n了解更多：BEYOND FAFP 极限速投招募\n本场为审核报名，请直接在本页申请。通过后我们会通知你。\n\nBEYOND × muShenzhen Hardware Playground is a one-day program co-hosted by muShenzhen and BEYOND, bringing technology conversations, a hardware market, and investor meetings into the same place on the same day.\nDate: November 30, 2026\nVenue: OCT-LOFT C2, Shenzhen (muShenzhen)\nThe day is organized around three main tracks. Join the ones that fit you:\n1. BEYONDtheScenes · TECH ON. LIFE ON.\nCo-hosted by BEYOND, TechNode, and muShenzhen, this session is less about distant tech concepts and more about how technology enters everyday life. Global tech companies, founders, investors, and industry voices will gather for fireside chats and a consumer-tech investment roundtable, covering themes such as AI glasses, beauty tech, smart devices, pet health, intelligent sports, desktop manufacturing, and music tech.\nMore here: BEYOND × muShenzhen announcement\n2. Under the Banyan Tree · Hardware Street Market\nA street-style hardware market for new products, maker projects, and creative prototypes. Come browse, try things out, and talk directly with the people building them.\nIf you’d like a stall at Under the Banyan Tree, please apply through the vendor form: Vendor registration\n3. BEYOND FAFP (Fund at First Pitch)\nBEYOND’s FAFP Shenzhen edition focuses on early-stage science and technology startups, especially robotics and embodied AI, AI and intelligent hardware, and other early tech projects. After pre-event matching, founders and investors meet for multiple 10-minute 1:1 conversations.\nHours: 10:30–12:00 and 14:00–15:30 on November 30\nIf you’re applying for FAFP, please use the company registration form: FAFP company registration\nMore here: BEYOND FAFP recruitment\nRegistration is by approval. Please apply on this page, and we’ll follow up if you’re in.",
       "imageUrl": "https://images.lumacdn.com/uploads/4z/a271e163-bb2a-4014-abc3-f111e08e19da.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "BeyondTheScenes x muShenzhen Hardware Playground",
@@ -800,7 +814,8 @@
       "title": "muShenzhen Opening｜来深圳，造未来",
       "description": "Welcome to Maker City\nJoin us on November 29 at OCT-LOFT, Shenzhen, for the opening of muShenzhen.\nOver 20 days, muShenzhen brings people together around robotics, biotechnology and AI, with movement and future mobility running throughout the programme. The opening is our first chance to meet, see what everyone is working on, and find people to build with.\nMake something together. Add a PCB to our shared installation. Piece by piece, we’ll assemble the mushenzhen lettering—a small contribution from everyone, made into one collective work.\nMeet the Garage teams. Watch short project demos, see the prototypes teams have brought, and hear what they want to explore in Shenzhen. Bring your questions, ideas and potential collaborations.\nOpen muShenzhen together. Hear from the community and our partners, discover what’s coming over the following weeks, and celebrate the opening with a lion dance and group photo.\nBuilders, researchers, designers, artists and curious neighbours are welcome. Bring an idea, a project, or something you’d like to figure out together.\n📍 OCT-LOFT C2, Nanshan, Shenzhen\n📅 Sunday, November 29, 2026\n\n11 月 29 日，在深圳华侨城创意园，我们先见一面。\nmuShenzhen 即将开启 20 天的社区活动，围绕机器人、生物科技与 AI 展开，运动与未来出行贯穿其中。开幕这一天，来看看大家正在做什么，也认识接下来可以一起做事的人。\n一起拼出 mushenzhen。\n在共创墙上放上一块 PCB，让一块块电路板逐渐拼成完整的 mushenzhen 字样。每个人放上一小块，共同留下开城的第一件作品。\n看看 Garage 团队带来了什么。\n团队将逐一上台，用简短的分享展示项目、原型和 Demo，聊聊正在解决的问题，以及这次来深圳想推进的事。也许你手里的经验，正好能帮上某个项目。\n在舞狮声中，一起开城。\n听社区与合作伙伴分享，了解接下来的活动和参与方式，共同完成共创作品，再用舞狮与合影迎接 muShenzhen 的开始。\n欢迎创客、开发者、研究者、设计师、艺术家，以及对新事物好奇的朋友。带着你的想法、作品，或一个想找人一起琢磨的问题来。\n📍 深圳市南山区华侨城创意园 C2\n📅 2026 年 11 月 29 日，星期日",
       "imageUrl": "https://images.lumacdn.com/uploads/zs/b1a4f63c-8665-4b61-8414-53c9a06fe8b6.jpg",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen Opening Ceremony",
@@ -818,7 +833,8 @@
       "title": "端侧AI · 华秋电子 x muShenzhen / Edge AI Innovation & Hardware Manufacturing",
       "description": "Registration is by approval. Please apply on this page, and we’ll follow up if you’re in.\nFrom AI Ideas to Real Products\nEdge AI Innovation & Hardware Manufacturing\nThursday, December 3, 2026 · 13:30–17:00 (UTC+8)\nC2 Exhibition Hall, North Zone, OCT-LOFT, Shenzhen\nVenue provided by muShenzhen.\nGetting an AI demo running is one milestone. Turning it into a physical product brings another set of questions: How can AI help design electronics? Which chip should you choose? What belongs on the device, and what belongs in the cloud? Can your PCB design be manufactured reliably?\nJoin muShenzhen × Huaqiu for an afternoon connecting edge AI, electronic design and real-world hardware manufacturing—from the first idea to a product ready to be built.\nProgramme\n13:30–13:40 · Welcome\nIntroduction to the event and guests.\n13:40–14:10 · AI EDA\nAfter Vibe Coding, can we Vibe Hardware? How AI is changing electronic design automation.\n14:10–14:40 · Product Definition\nTopic to be announced.\n14:40–15:10 · Chip Selection\nFrom Prototype to Product: How Comake Pi Accelerates End-to-End AI Hardware Innovation.\n15:10–15:25 · Tea Break & Networking\n15:25–15:55 · System Architecture\nCloud models vs on-device AI: hardware architecture trade-offs, AIoT connectivity and product design.\n15:55–16:25 · PCB / DFM\nTen common PCB pitfalls in AI hardware: from design to manufacturability.\n16:25–17:00 · Networking, Group Photo & Closing\nWhether you’re defining your first hardware product, building a prototype or preparing for manufacturing, come exchange questions and practical experience with fellow builders.\nThe programme is subject to updates.\n\n本场为审核报名，请直接在本页申请。通过后我们会通知你。\n从 AI Idea 到真实产品\n端侧 AI 技术创新与硬件制造实战\n2026 年 12 月 3 日（周四）· 13:30–17:00\n深圳 · 华侨城创意文化园北区 C2 展厅\n场地由 muShenzhen 提供。\n让一个 AI Demo 跑起来之后，还有一系列硬件问题需要解决：AI 能怎样帮助电子设计？芯片怎么选？哪些计算放在端侧，哪些交给云端？画好的电路板，如何顺利进入制造？\n这次，muShenzhen × 华秋将围绕端侧 AI、电子设计与硬件制造，沿着产品开发链路，聊聊从想法走向真实产品时必须面对的具体问题。\n活动议程\n13:30–13:40 · 开场介绍\n活动介绍及嘉宾介绍。\n13:40–14:10 · AI EDA\nVibe Coding 之后，能不能 Vibe Hardware？AI 正在怎样改变 EDA。\n14:10–14:40 · 产品定义\n议题待定。\n14:40–15:10 · 芯片选型\n从原型到产品：Comake Pi 如何加速端到端 AI 硬件创新。\n15:10–15:25 · 茶歇交流\n自由交流。\n15:25–15:55 · 系统方案\n云端大模型 vs 端侧 AI：硬件架构怎么取舍？AIoT 连接与产品设计。\n15:55–16:25 · PCB / DFM\nAI 硬件 PCB 最容易踩的 10 个坑：从设计到可制造性。\n16:25–17:00 · 现场交流、合影及结束\n无论你正在定义第一款硬件产品、验证原型，还是准备走向制造，都欢迎带着具体问题来现场，与其他开发者交流实践经验。\n议程以活动页最新更新为准。",
       "imageUrl": "https://images.lumacdn.com/uploads/n7/77662166-5e33-48fe-808e-fac878f5eac9.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Edge AI Innovation & Hardware Manufacturing",
@@ -836,7 +852,8 @@
       "title": "Litchee Lab Paid Workshop",
       "description": null,
       "imageUrl": "https://images.lumacdn.com/event-social/2u/7cc5f7ae-14f6-49c2-87e9-6dfa96aa9eee.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Litchee Lab Paid Workshop",
@@ -911,7 +928,8 @@
       "images": [
         "https://images.lumacdn.com/uploads/07/e9f69777-627b-40fd-be7d-1ee07df6ee2c.jpg",
         "https://images.lumacdn.com/uploads/0o/fb0a7e42-6b57-4c97-b704-acee2f458dce.jpg"
-      ]
+      ],
+      "registrationClosed": false
     },
     "titles": {
       "en": "SOGOOD R&B (Riding & Beer)",
@@ -929,7 +947,8 @@
       "title": "muShenzhen Biotech Week",
       "description": "Pass required · Get your pass at pass.themu.top. Admission to the regular programme requires a muShenzhen Full Pass, a Week 2 Pass, or a Day Pass valid for the event date. Luma registration is for reference only and is subject to approval. Final admission is determined by on-site ticket verification. Please register for individual activities on Sola.\nWeek 2 · Life Week\nDecember 7–13, 2026 · Shenzhen\nWhat could we build if we understood life—and our own bodies—a little better?\nLife Week connects biotechnology, longevity, synthetic biology, drug discovery, wearables and brain–computer interfaces. Alongside talks and discussions, the programme includes opportunities to explore body practices, meet biohackers and exchange ideas across disciplines.\nProgramme highlights\nDecember 7: Longevity & Regenerative Medicine opening day.\nDecember 8: Synthetic Biology Day and a Nuromova brain–computer interface experience.\nDecember 9: Drug Discovery Innovation Day.\nDecember 10: Wearables & BCI Day, plus a second Nuromova experience.\nDecember 11: Life Beyond the Human Body, Sustainable Education Day and Biohacker Open Mic.\nDecember 12: A longevity technology accelerator session and the AAIF SZ meetup.\nDecember 13: An embodied intelligence sharing session with innoHub.\nSpecial access: Off-site visits, including the synthetic biology infrastructure and company visits, are reserved for Full Pass and Garage members and require separate confirmation. Week Passes and Day Passes do not include these visits. Garage sessions and invitation-only activities have separate access requirements.\nCheck individual event pages for the latest times, locations and availability.\n\n参与需持有效通票，购票请前往 pass.themu.top。 参加本周常规活动需持有 muShenzhen Full Pass、Week 2 周票，或活动当日有效的 Day Pass。Luma 报名仅作参考并需审核，最终以现场检票入场为准。具体活动请在 Sola 分别报名。\nWeek 2 · 生命科技周\n2026 年 12 月 7—13 日 · 深圳\n如果更了解生命，也更了解自己的身体，我们能创造出什么？\n这一周，我们从长寿与再生医学出发，走进合成生物、药物研发、可穿戴设备与脑机接口。除了技术分享与讨论，也有身体练习、体验环节和 Biohacker 开放麦，让不同背景的人在这里相遇。\n本周亮点\n12 月 7 日：长寿与再生医学开幕日。\n12 月 8 日：合成生物日、Nuromova 脑机体验。\n12 月 9 日：药物研发创新日。\n12 月 10 日：穿戴设备与脑机接口日，以及第二场 Nuromova 脑机体验。\n12 月 11 日：人体之外的生命科技日、可持续教育日、Biohacker 开放麦。\n12 月 12 日：长寿科技加速营、AAIF SZ meetup。\n12 月 13 日：innoHub 具身智能分享。\n专属活动说明：合成生物学大设施及企业等场外参访仅向 Full Pass 和 Garage 成员开放，需另行确认资格与名额，周票及日票不包含参访资格。Garage 活动及特邀活动另有参与要求。\n具体时间、地点及剩余名额，请以单场活动页最新信息为准。",
       "imageUrl": "https://images.lumacdn.com/uploads/1m/6c50f7c0-b392-4329-b05b-4d5bacabe90e.jpg",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen Biotech Week",
@@ -985,7 +1004,8 @@
       "title": "muShenzhen AI Week",
       "description": "Pass required · Get your pass at pass.themu.top. Admission to the regular programme requires a muShenzhen Full Pass, a Week 3 Pass, or a Day Pass valid for the event date. Luma registration is for reference only and is subject to approval. Final admission is determined by on-site ticket verification. Please register for individual activities on Sola.\nWeek 3 · Intelligence Week\nDecember 14–18, 2026 · Shenzhen\nWhat happens when AI moves beyond the chat window?\nIntelligence Week explores agents, interactive hardware, games and the practical work of building with AI. Meet people experimenting with new interfaces, exchange ideas at Open Agent Day, and discover projects through workshops and open mic conversations.\nProgramme highlights\nDecember 14: Personal Agent interactive hardware sharing session.\nDecember 15: Open Agent Day.\nDecember 16: AI + Games Day, featuring a Game Jam and roadshow, alongside an FDE workshop.\nDecember 17: SmallWod Open Mic.\nThe week brings software and hardware builders into the same conversation: how can intelligence become something people can interact with, play with and use?\nSpecial access: Company and factory visits are reserved for Full Pass and Garage members and require separate confirmation. Week Passes and Day Passes do not include these visits. Garage sessions follow their own access rules.\nMore programme details will be released as they are confirmed. Check individual event pages for the latest times, locations and availability.\n\n参与需持有效通票，购票请前往 pass.themu.top。 参加本周常规活动需持有 muShenzhen Full Pass、Week 3 周票，或活动当日有效的 Day Pass。Luma 报名仅作参考并需审核，最终以现场检票入场为准。具体活动请在 Sola 分别报名。\nWeek 3 · AI 与 Agent 周\n2026 年 12 月 14—18 日 · 深圳\n当 AI 走出聊天窗口，会发生什么？\n这一周，我们围绕 Agent、交互硬件、游戏，以及 AI 应用的实际开发展开。从 Personal Agent 到 Open Agent Day，从 Game Jam 到开放麦，来认识正在尝试新交互、开发新产品的人。\n本周亮点\n12 月 14 日：Personal Agent 交互硬件分享会。\n12 月 15 日：Open Agent Day。\n12 月 16 日：AI + 游戏日，包含 Game Jam 与路演；同期安排 FDE 工作坊。\n12 月 17 日：SmallWod 开放麦。\n让做软件的人与做硬件的人坐到一起，聊聊智能如何变成可以交互、可以玩、可以真正使用的东西。\n专属活动说明：企业及工厂参访仅向 Full Pass 和 Garage 成员开放，需另行确认资格与名额，周票及日票不包含参访资格。Garage 活动按各自参与规则执行。\n更多安排将在确认后陆续公布。具体时间、地点及剩余名额，请以单场活动页最新信息为准。",
       "imageUrl": "https://images.lumacdn.com/uploads/zc/5aa34772-c7fb-434b-b4aa-1b217cfbb7f8.jpg",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "muShenzhen AI Week",
@@ -1003,7 +1023,8 @@
       "title": "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent",
       "description": "What is Founders Breakfast (创早)?\nFounded in 2019, Founders Breakfast is a welcoming Friday morning community where entrepreneurs, builders, and operators gather over coffee to exchange honest stories and practical lessons. With 300+ weekly editions, 280+ speakers, and 6,000+ attendees across China, our core rule is simple: sharing, never selling.\nFor the first time, Founders Breakfast comes to Shenzhen in collaboration with muShenzhen, running in parallel with our Shanghai edition for a special morning session on Physical AI and Wearable Agents.\n\nTopic: The Age of Wearable Agent\nSpeaker: Laurent Le Pen, Founder & CEO at Oxtak\n\nAgenda (9:00-10:00 AM)\n9:00-9:15: Coffee time (grab your favorite morning coffee on the way and bring it with you!)\n9:15-9:35: Speaker sharing\n9:35-9:50: Q&A\n9:50-10:00: Networking\n\nAbout the Speaker\nLaurent Le Pen is a French technology entrepreneur based in Shenzhen, China, where he has lived and worked since 2007.\nHe is the Founder and CEO of Oxtak, an AI-powered audio productivity platform focused on privacy-first hardware and software for recording, transcription, real-time translation, and intelligent summarization.\nHe also leads Omate, a hardware and software company that designs wearable technology and IoT solutions, and is co-founder of Oclean, a next-generation oral care technology startup based in Shenzhen with 30+ international design awards and 300+ global patents.\nA graduate of ISAAP France and a 500 Global alumnus (Batch 13), Laurent has worked in telecommunications since 2005 and runs an AI Hardware, Wearables, and IoT community of 35,000+ members on LinkedIn.\n\nCo-hosted by Founders Breakfast (WeDiscover) × muShenzhen. Supported by La French Tech Hong Kong-Shenzhen. #PhysicalAI #Wearable #Agent",
       "imageUrl": "https://images.lumacdn.com/uploads/7n/e7b409a5-5150-45de-a836-7a4f82bf8766.png",
-      "images": []
+      "images": [],
+      "registrationClosed": false
     },
     "titles": {
       "en": "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent",

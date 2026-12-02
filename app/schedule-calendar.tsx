@@ -8,8 +8,9 @@ import {
   addDays, daysInRange, formatDay, formatListingRange, formatShenzhenTime,
   listingTimesDiffer, mondayOfWeek, startOfMonth, type DatedEvent,
 } from "../lib/events/days";
-import { eventTitle } from "../lib/language";
+import { eventClosure, eventTitle } from "../lib/language";
 import { CalendarMonth } from "./calendar-month";
+import { EventClosureBadge } from "./event-closure-badge";
 import { useLanguage } from "./language-provider";
 
 const hourHeight = 62;
@@ -36,9 +37,10 @@ function CalendarEvent({ event, href, style, extended = false, alternate = false
 }) {
   const { language, text } = useLanguage();
   const title = eventTitle(event, language);
+  const closure = eventClosure(event, language);
   const range = formatListingRange(event, language, extended);
   const timesDiffer = listingTimesDiffer(event);
-  const label = timesDiffer ? `${title} · ${range} · ${text.timesVary}` : `${title} · ${range}`;
+  const label = [title, range, timesDiffer ? text.timesVary : null, closure?.label].filter(Boolean).join(" · ");
 
   return (
     <Link
@@ -57,7 +59,10 @@ function CalendarEvent({ event, href, style, extended = false, alternate = false
           {timesDiffer ? <Clock3 size={11} aria-hidden="true" /> : null}
         </span>
       )}
-      <span className="calendar-event-title">{title}</span>
+      <span className="calendar-event-title">
+        {closure && <EventClosureBadge label={closure.shortLabel} compact />}
+        {title}
+      </span>
     </Link>
   );
 }

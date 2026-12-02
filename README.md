@@ -28,6 +28,8 @@ Every event has `titles` and `locations` objects with English and Chinese versio
 
 `data/event-feed.json` holds the last complete calendar import. Detail pages for saved events use this snapshot and the English and Chinese descriptions in `data/event-text.json`. New events and the detail API can still fetch the original listings. The main schedule continues to read the live feeds.
 
+The schedule and detail pages use the Luma registration status saved by the last listing import.
+
 With the app running locally, run `npm run sync:text` to refresh the saved events, descriptions, and images. Pass the app’s origin after `--` if it is running on a different port. The import saves cover and gallery previews in `public/event-images` and schedule thumbnails in `public/event-thumbnails`. The detail page links to the original images. The importer keeps matching translations, retains previous records when a listing fails to load, and updates the calendar snapshot when both feeds are available. Rebuild to serve the updated snapshot in production.
 
 Event records have source-prefixed IDs, titles, UTC start and end timestamps, and links to the original listings. Display dates in `Asia/Shanghai`. The end timestamp of an all-day event is exclusive. Location and image URLs are nullable when the feed omits them. Luma’s calendar feed omits cover images and sends some multi-day events as all-day ranges. [Luma calendar feed documentation](https://help.luma.com/p/ical-syncing#multi-day-events)

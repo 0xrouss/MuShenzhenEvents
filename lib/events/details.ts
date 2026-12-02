@@ -4,7 +4,7 @@ import { cache } from "react";
 import eventFeed from "../../data/event-feed.json";
 import { readEventTextArchive } from "./archive";
 import { getEvents } from "./index";
-import { fetchOriginalListingText, listingImages } from "./listing-text";
+import { fetchOriginalListingText, listingImages, withArchivedRegistration } from "./listing-text";
 import { localizeListingText } from "./localize-text";
 import type { EventSource, Language, LocalizedEvent } from "./types";
 
@@ -87,9 +87,10 @@ async function loadDetails(event: LocalizedEvent, refresh: boolean) {
   const imageUrl = publishedCover ?? event.imageUrl;
   const images = listingImages(originals.flatMap(({ original }) => original.images ?? []))
     .filter((image) => image !== imageUrl);
+  const registrationArchive = refresh ? Object.fromEntries(originals.map((record) => [record.url, record])) : archive;
 
   return {
-    event: { ...event, imageUrl, thumbnailUrl: imageUrl === event.imageUrl ? event.thumbnailUrl : null },
+    event: { ...withArchivedRegistration(event, registrationArchive), imageUrl, thumbnailUrl: imageUrl === event.imageUrl ? event.thumbnailUrl : null },
     descriptions,
     images,
     originals,
