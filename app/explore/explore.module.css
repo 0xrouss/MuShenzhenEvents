@@ -1,48 +1,6 @@
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-block-size: clamp(15rem, 29vw, 19rem);
-  padding: clamp(1.5rem, 4.4vw, 3.65rem);
-  overflow: clip;
-  border-radius: 23px;
-  color: #fff;
-  background: #142f24;
-}
-
-.heroImage {
-  z-index: -2;
-  object-fit: cover;
-  object-position: center 54%;
-}
-
-.hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, #102c22 0%, #102c22e8 27%, #102c228a 51%, #102c220d 81%);
-  content: "";
-}
-
-.heroText h1 {
-  max-inline-size: 12ch;
-  font-size: clamp(2.65rem, 6.1vw, 4.7rem);
-  font-weight: 740;
-  line-height: 0.99;
-  letter-spacing: -0.065em;
-}
-
-.heroText h1:lang(zh) {
-  letter-spacing: -0.035em;
-}
-
-.heroText p {
-  max-inline-size: 39ch;
-  margin-block-start: 1rem;
-  color: #e5f1e7;
-  font-size: clamp(0.98rem, 2vw, 1.13rem);
-  line-height: 1.52;
+  --hero-image-position: center 54%;
+  --hero-overlay: linear-gradient(90deg, #102c22 0%, #102c22e8 28%, #102c22b8 58%, #102c2224 100%);
 }
 
 .places {
@@ -459,20 +417,8 @@
   }
 
   .hero {
-    min-block-size: 13rem;
-    border-radius: 17px;
-  }
-
-  .heroText p {
-    margin-block-start: 0.8rem;
-  }
-
-  .heroImage {
-    object-position: 57% center;
-  }
-
-  .hero::after {
-    background: linear-gradient(90deg, #102c22f7, #102c22c4 57%, #102c2250);
+    --hero-image-position: 57% center;
+    --hero-overlay: linear-gradient(90deg, #102c22f7, #102c22c4 57%, #102c2296);
   }
 }
 

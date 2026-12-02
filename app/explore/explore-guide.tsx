@@ -3,8 +3,9 @@
 import { ChevronDown, ChevronRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../language-provider";
+import { ShenzhenHero, ShenzhenHeroHeading } from "../site-chrome";
 import { categories, categoryLabels, withExploreCategory } from "./categories";
 import type { MapLocation, MapSelection } from "./explore-map";
 import { ExploreMapView } from "./explore-map-view";
@@ -20,25 +21,16 @@ const categoryOptions = categories.map((category) => ({
 
 export function ExploreHero() {
   return (
-    <header className={styles.hero}>
-      <Image
-        src="/explore/shenzhen-skyline.webp"
-        className={styles.heroImage}
-        alt=""
-        fill
-        fetchPriority="high"
-        loading="eager"
-        sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1088px) calc(100vw - 64px), 1024px"
-      />
-      <div className={styles.heroText}><Suspense><ExploreHeroText /></Suspense></div>
-    </header>
+    <ShenzhenHero imageSrc="/explore/shenzhen-skyline.webp" className={styles.hero}>
+      <ExploreHeroText />
+    </ShenzhenHero>
   );
 }
 
 function ExploreHeroText() {
   const { language } = useLanguage();
   const text = guideText[language];
-  return <><h1>{text.title}</h1><p>{text.intro}</p></>;
+  return <ShenzhenHeroHeading title={text.title} subtitle={text.intro} showLocation={false} />;
 }
 
 export function ExploreGuide() {

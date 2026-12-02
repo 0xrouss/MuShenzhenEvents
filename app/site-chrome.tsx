@@ -185,23 +185,19 @@ export function ScheduleHero() {
 }
 
 function ScheduleHeading() {
-  const { language, text } = useLanguage();
-  const author = <a href="https://x.com/0xRouss" target="_blank" rel="author noreferrer">Rouss</a>;
-
-  return (
-    <ShenzhenHeroHeading title={text.schedule} subtitle={text.programDates}>
-      <p className="hero-byline">
-        {language === "zh" ? <>由 {author} 用 ❤️ 制作</> : <>Made with ❤️ by {author}</>}
-      </p>
-    </ShenzhenHeroHeading>
-  );
+  const { text } = useLanguage();
+  return <ShenzhenHeroHeading title={text.schedule} subtitle={text.programDates} />;
 }
 
-export function ShenzhenHero({ children }: { children: ReactNode }) {
+export function ShenzhenHero({ children, imageSrc = "/shenzhen-skyline.webp", className }: {
+  children: ReactNode;
+  imageSrc?: string;
+  className?: string;
+}) {
   return (
-    <header className="hero">
+    <header className={className ? `hero ${className}` : "hero"}>
       <Image
-        src="/shenzhen-skyline.webp"
+        src={imageSrc}
         alt=""
         className="hero-image"
         fill
@@ -213,14 +209,22 @@ export function ShenzhenHero({ children }: { children: ReactNode }) {
   );
 }
 
-export function ShenzhenHeroHeading({ title, subtitle, children }: { title: string; subtitle: string; children?: ReactNode }) {
-  const { text } = useLanguage();
+export function ShenzhenHeroHeading({ title, subtitle, showLocation = true }: {
+  title: string;
+  subtitle: string;
+  showLocation?: boolean;
+}) {
+  const { language, text } = useLanguage();
+  const author = <a href="https://x.com/0xRouss" target="_blank" rel="author noreferrer">Rouss</a>;
+
   return (
     <>
-      <p className="hero-location"><MapPin aria-hidden="true" size={14} /> {text.city}</p>
+      {showLocation && <p className="hero-location"><MapPin aria-hidden="true" size={14} /> {text.city}</p>}
       <h1>{title}</h1>
-      <p className="hero-dates">{subtitle}</p>
-      {children}
+      <p className="hero-subtitle">{subtitle}</p>
+      <p className="hero-byline">
+        {language === "zh" ? <>由 {author} 用 ❤️ 制作</> : <>Built with ❤️ by {author}</>}
+      </p>
     </>
   );
 }

@@ -6,7 +6,7 @@ import { getRequestLanguage } from "../../../lib/request-language";
 import { RouteLoading } from "../../route-loading";
 import { RouteTransition } from "../../route-transition";
 import { upcomingMakerDays } from "./events";
-import { MakerAgenda, MakerAgendaBack, MakerAgendaHero } from "./maker-agenda";
+import { MakerAgenda, MakerAgendaHero } from "./maker-agenda";
 import { makerText } from "./messages";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +23,6 @@ export default function MakerEventsPage() {
   return (
     <RouteTransition>
       <div className="shell main-content">
-        <Suspense><MakerAgendaBack /></Suspense>
         <MakerAgendaHero />
         <Suspense fallback={<RouteLoading events />}><MakerAgendaContent /></Suspense>
       </div>

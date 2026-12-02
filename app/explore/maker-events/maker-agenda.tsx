@@ -68,12 +68,6 @@ export function MakerAgendaHero() {
   return <ShenzhenHero><MakerAgendaHeading /></ShenzhenHero>;
 }
 
-export function MakerAgendaBack() {
-  const { text } = useLanguage();
-  const category = useExploreCategory();
-  return <Link className="detail-back" href={withExploreCategory("/explore", category)}>{text.exploreNav}</Link>;
-}
-
 export function MakerAgenda({ days }: { days: readonly MakerDay[] }) {
   const { locale, text } = useLanguage();
   const category = useExploreCategory();
