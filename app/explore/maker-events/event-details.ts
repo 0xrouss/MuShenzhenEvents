@@ -20,6 +20,9 @@ export const makerEventDetails: Record<string, VisitInformation> = {
     },
     admission: { en: "Free. Drop in during the meetup.", zh: "免费，聚会期间可直接到场。" },
     transit: { en: "Line 9 to Yuehaimen, Exit A. Walk about 300 metres southwest to the HKUST building and take the lift to Room 314-E.", zh: "地铁 9 号线粤海门站 A 口，向西南步行约 300 米至香港科技大学产学研大楼，前往 314-E 室。" },
+    references: [
+      { label: { en: "SZDIY website", zh: "深圳 DIY 官网" }, href: "https://szdiy.org/" },
+    ],
   },
   kickstarter: {
     about: {
