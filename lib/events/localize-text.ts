@@ -53,6 +53,8 @@ const chineseTitles: Record<string, string> = {
   "AAIF Shenzhen x muShenzhen Meetup #2 & AAIF 1st 🎂": "AAIF 深圳 × muShenzhen 第 2 次聚会暨 AAIF 一周年 🎂",
   "Freedom Hour": "自由时光",
   "Fountain Workshop": "Fountain 工作坊",
+  "MAKERS BY DAY, RAVERS BY NIGHT 🪩": "白天做创客，晚上去蹦迪 🪩",
+  "Functional Age Test": "功能年龄测试",
   "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
 };
 
@@ -80,6 +82,38 @@ const titleSelections: Record<string, LocalizedText> = {
   "From Mind to Body | Hakomi Workshop /从头脑到身体｜Hakomi工作坊": {
     en: "From Mind to Body · Hakomi Workshop",
     zh: "从头脑到身体 · Hakomi 工作坊",
+  },
+  "From Mind to Body | Self-Awareness Workshop /从头脑到身体｜自我觉察工作坊": {
+    en: "From Mind to Body · Self-Awareness Workshop",
+    zh: "从头脑到身体 · 自我觉察工作坊",
+  },
+  "0 & 1 in Motion: Binary Breathwork（Ying and Yang）": {
+    en: "0 & 1 in Motion · Binary Breathwork (Yin and Yang)",
+    zh: "动起来的 0 与 1 · 阴阳呼吸工作坊",
+  },
+  "Build in Shenzhen, Launch Globally | The $100K Startup Challenge": {
+    en: "Build in Shenzhen, Launch Globally · The $100K Startup Challenge",
+    zh: "在深圳造，向全球发 · 10 万美元创业挑战",
+  },
+  "Wake-Up Session 晨间唤醒（Derrick & 鸡丁） / Wake-Up Session": {
+    en: "Wake-Up Session with Derrick & Jiding",
+    zh: "晨间唤醒（Derrick 与鸡丁）",
+  },
+  "FAN2026 · xTool × SUSTech School of Design | 创客参访与设计交流日": {
+    en: "FAN2026 · Maker Visit & Design Exchange with xTool and SUSTech School of Design",
+    zh: "FAN2026 · xTool × 南方科技大学设计学院创客参访与设计交流日",
+  },
+  "[POSTPONED] Build Your First PCB Board Prototype: Soldering & Assembly Workshop": {
+    en: "Build Your First PCB Board Prototype: Soldering & Assembly Workshop (Rescheduled)",
+    zh: "制作你的第一块 PCB 原型 · 焊接与组装工作坊（已改期）",
+  },
+  "AI Short Film Creation Workshop Collaboration Proposal  w/TapNow/ AI 短片创作 Workshop 合作提案": {
+    en: "TapNow AI Short Film Workshop",
+    zh: "TapNow AI 短片创作工作坊",
+  },
+  "AI 硬件手作课：亲手做一个「门外安全哨兵」/AI Hardware Craft for Total Beginners": {
+    en: "AI Hardware Craft for Total Beginners",
+    zh: "AI 硬件手作课：亲手做一个「门外安全哨兵」",
   },
   "Founders Breakfast Coffee Mixer × muShenzhen (Pilot · Pre-ClawCon) / 创早深圳 · 晨间咖啡社交局": {
     en: "Founders Breakfast Coffee Mixer × muShenzhen (Pilot · Pre-ClawCon)",
@@ -209,6 +243,21 @@ const locationSelections: Record<string, LocalizedText> = {
   },
   "合成生物学大设施 · 光明科学城 / Synthetic Biology Research Facility · Guangming Science City": {
     en: "Shenzhen Synthetic Biology Research Infrastructure, Guangming Science City", zh: "深圳合成生物研究重大科技基础设施 · 光明科学城",
+  },
+  "深圳合成生物研究重大科技基础设施": {
+    en: "Shenzhen Synthetic Biology Research Infrastructure, Guangming Science City", zh: "深圳合成生物研究重大科技基础设施 · 光明科学城",
+  },
+  "Oil油": {
+    en: "OIL Club, 11A, Ground Floor, Tairan Mansion, Tairan 8th Road, Futian District, Shenzhen",
+    zh: "OIL Club 油 · 深圳市福田区泰然八路泰然大厦首层 11A",
+  },
+  "广东省深圳市宝安区新湖路与海城路交汇处前城中心(宝安大仟里)": {
+    en: "PaXini, Qiancheng Center (Bao’an Daqianli), Xinhu Road and Haicheng Road, Bao’an District, Shenzhen",
+    zh: "帕西尼 · 深圳市宝安区新湖路与海城路交汇处，前城中心（宝安大仟里）",
+  },
+  "xTool · 南山智城 A2 栋 7 楼": {
+    en: "Meet at xTool, 7/F, Building A2, Nanshan Zhicheng, Shenzhen",
+    zh: "集合地点：xTool，深圳市南山区南山智城 A2 栋 7 楼",
   },
 };
 

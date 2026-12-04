@@ -46,9 +46,10 @@ export const makerEventDetails: Record<string, VisitInformation> = {
   },
   "maker-faire": {
     about: {
-      en: "Meet makers working on robotics, open hardware, AI, and digital fabrication. The Dec 12 Innovation Forum at the open-air Maker Garden Stage focuses on embodied intelligence.",
-      zh: "与机器人、开源硬件、AI 和数字制造领域的创客交流。12 月 12 日，室外创客花园舞台的创新论坛聚焦具身智能。",
+      en: "Meet makers working on robotics, open hardware, AI, and digital fabrication. At the open-air Maker Garden Stage on Dec 12, the morning forum explores how new tools widen access to making. The afternoon forum focuses on embodied intelligence.",
+      zh: "与机器人、开源硬件、AI 和数字制造领域的创客交流。12 月 12 日，室外创客花园舞台的上午论坛探讨新工具如何拓展创客的创作可能，下午论坛聚焦具身智能。",
     },
+    hours: { en: "Dec 12 Innovation Forum, 09:30–12:00 and 14:00–17:00.", zh: "12 月 12 日创新论坛，09:30–12:00 和 14:00–17:00。" },
     admission: { en: "The Innovation Forum welcomes walk-ins. The two-day Alpha Camp pass includes priority workshop reservations, lunch both days, and a programmable check-in badge. Register separately for Industry Innovation Workshops. Five are free and the Tuya Smart workshop costs ¥66.", zh: "创新论坛可直接到场。Alpha Camp 两日通票包含优先预约工作坊、两天午餐和可编程签到徽章。产业创新工作坊须逐场报名，其中五场免费，涂鸦智能场收费 66 元。" },
     transit: { en: "Use Line 13 to Shigu, Exit B, for the Design Commune in Xili.", zh: "可乘地铁 13 号线至石鼓站 B 口，前往西丽设计公社。" },
     tips: [

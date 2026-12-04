@@ -8,15 +8,20 @@ const LUMA_FEED_URL = "https://api.lu.ma/ics/get?entity=calendar&id=cal-1IFMkJfG
 const PROGRAM_START = Date.parse("2026-11-29T00:00:00+08:00");
 const PROGRAM_END = Date.parse("2026-12-19T00:00:00+08:00");
 const SOGOOD_RIDE_ID = "evt-sGy9nqmk1BbDOAf";
-// The organizers link these public listings from the program, and their own calendars host them.
-const linkedEventUrls = ["https://luma.com/team-j8tg", "https://luma.com/xs8p5f6w"];
+// The program links these public events even when the iCalendar feed omits them.
+const linkedEventUrls = [
+  "https://luma.com/team-j8tg",
+  "https://luma.com/xs8p5f6w",
+  "https://luma.com/des3nj6r",
+  "https://luma.com/9dvpb26c",
+];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
-const publishedVenueById = new Map([
+const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([
   ["evt-3A6tuPMQKoXghCF", { feed: null, venue: "Online" }], // Final community call on Google Meet
   ["evt-1yi8HmHA7h33EyB", { feed: null, venue: c2ExhibitionHall }], // Claw Hack
   ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", venue: c2ExhibitionHall }], // ClawCon
   ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: c2ExhibitionHall }], // Hardware Playground
-  ["evt-7YKB47JhsA5Gpfs", { feed: null, venue: "Nanshan, Shenzhen, Guangdong Province, China" }], // Robotics tour
+  ["evt-7YKB47JhsA5Gpfs", { feed: null, page: "Shenzhen, China", venue: "Nanshan, Shenzhen, Guangdong Province, China" }], // Robotics tour
 ]);
 
 function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {
@@ -64,7 +69,7 @@ async function fetchLumaCalendarEvents(): Promise<CalendarEvent[]> {
     const label = event.location?.trim();
     const listedLocation = label && !/^https?:\/\//i.test(label) ? label : null;
     const published = publishedVenueById.get(sourceId);
-    const location = published && listedLocation === published.feed ? published.venue : listedLocation;
+    const location = published && (listedLocation === published.feed || listedLocation === published.page) ? published.venue : listedLocation;
     const geo = component.getFirstPropertyValue("geo");
     const coordinates = location && location === listedLocation && Array.isArray(geo) ? readCoordinates(geo[0], geo[1]) : undefined;
     events.push({
@@ -94,9 +99,12 @@ export async function fetchLumaEvents(): Promise<CalendarEvent[]> {
   for (const [index, result] of linkedEvents.entries()) {
     if (result.status === "rejected") {
       console.error(`Failed to load linked Luma event ${linkedEventUrls[index]}`, result.reason);
-    } else if (!ids.has(result.value.id)) {
-      events.push(result.value);
-      ids.add(result.value.id);
+    } else {
+      const event = result.value;
+      if (ids.has(event.id)) continue;
+      const published = publishedVenueById.get(event.id.slice("luma:".length));
+      events.push(published && published.page === event.location ? { ...event, location: published.venue } : event);
+      ids.add(event.id);
     }
   }
   return events;
