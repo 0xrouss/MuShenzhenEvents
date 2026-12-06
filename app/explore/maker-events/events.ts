@@ -96,19 +96,22 @@ export const makerEvents: readonly MakerEvent[] = [
   },
   {
     id: "devfest",
-    name: { en: "GDG DevFest Shenzhen 2026", zh: "2026 深圳谷歌开发者嘉年华" },
+    name: { en: "Google DevFest Shenzhen 2026", zh: "Google DevFest 2026 深圳开发者嘉年华" },
     // Artwork from the organizer's registration page at https://www.huodongxing.com/event/8879798083400
     image: { cover: "/maker-events/devfest.webp", thumbnail: "/maker-events/devfest-thumbnail.webp" },
     dates: [{ start: "2026-12-13" }],
-    hours: "09:30–17:30",
-    venue: { en: "Fuzi Conference Center, Pengrunda Plaza West Tower, 11F", zh: "鹏润达广场西座 11 楼夫子国际会议中心" },
+    hours: "08:00–18:00",
+    venue: {
+      en: "Fuzi International Conference Center, 11F, Pengrunda Plaza West Tower, 3368 Haibin Road, Nanshan",
+      zh: "南山区粤海街道海滨路 3368 号鹏润达广场西座 11 楼夫子国际会议中心",
+    },
     mapQuery: "鹏润达广场西座",
     coordinates: [22.521360, 113.936280], // OpenStreetMap way 737426474
     description: {
-      en: "Join talks and workshops on AI, cloud tools, and app development. Talks are in Mandarin and admission requires a paid ticket.",
-      zh: "参加 AI、云工具和应用开发主题的演讲与工作坊。演讲使用普通话，入场需购票。",
+      en: "Join a morning keynote and afternoon tracks on AI agents, web AI, Android, and cloud tools. The program includes six hands-on workshops. Talks are in Mandarin.",
+      zh: "上午有主会场主题演讲，下午设 AI 智能体、Web AI、Android 和出海云技术四个专场，并有六场实操工作坊。演讲使用普通话。",
     },
-    source: "https://gdg.community.dev/events/details/google-gdg-shenzhen-presents-greater-bay-developers-building-whats-next/",
+    source: "https://www.huodongxing.com/event/8879798083400",
   },
   {
     id: "seeed-hitour",

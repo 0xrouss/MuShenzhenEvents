@@ -66,10 +66,13 @@ export const makerEventDetails: Record<string, VisitInformation> = {
   },
   devfest: {
     about: {
-      en: "GDG Shenzhen’s DevFest brings Greater Bay Area developers together for talks and hands-on sessions about AI, cloud services, developer tools, and how to build the next generation of apps.",
-      zh: "深圳谷歌开发者社区的 DevFest 汇集大湾区开发者，通过演讲与动手环节讨论 AI、云服务、开发工具和下一代应用开发。",
+      en: "GDG Shenzhen’s DevFest focuses on building, securing, and scaling AI agents. The morning keynote is followed by afternoon tracks on AI agents, web AI, Android, and cloud tools for international products, plus six hands-on workshops.",
+      zh: "深圳谷歌开发者社区今年以「构建、保护、扩缩：智能体时代的开发者和构建者」为主题。上午是主会场主题演讲，下午设 AI 智能体、Web AI、Android 和出海云技术四个专场，以及六场实操工作坊。",
     },
-    admission: { en: "Paid ticket through GDG Shenzhen. Talks are in Mandarin.", zh: "通过深圳 GDG 购票，演讲使用普通话。" },
+    admission: {
+      en: "General admission is ¥69. Eligible full-time students through the master’s level can apply for a ¥39 ticket and must show valid student ID at check-in. Talks are in Mandarin.",
+      zh: "参会票 69 元。全日制硕士研究生及以下在校生可申请 39 元学生票，签到时须出示有效学生证。演讲使用普通话。",
+    },
     tips: [
       { en: "Use the west tower of Pengrunda Plaza. The conference center is on the 11th floor.", zh: "请从鹏润达广场西座进入，会议中心在 11 楼。" },
     ],

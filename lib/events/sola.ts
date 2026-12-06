@@ -5,9 +5,19 @@ const SOLA_EVENTS_URL = "https://api.sola.day/api/v1/events";
 const GROUP_NAME = "mushenzhen";
 const publicVisibilities = new Set(["normal", "open_registration"]);
 const testListingIds = new Set(["3n37ijqhrbsmc", "3n3ch32e2d37z"]);
-const cancelledEventId = "3n32efba4iefj"; // Sola removed the Personal Agent talk from the group feed.
-const publishedVenueById = new Map([
-  ["3n3bnq6otvqyt", "OCT-LOFT Creative Cultural Park, Shenzhen"], // Area in the public Future Human Lab listing
+// The group feed omits these cancellations, but their public detail pages still confirm them.
+const cancelledEventIds = [
+  "3n32efba4iefj", // Personal Agent talk
+  "3n3oekmttquzc", // Dec 7 PaXini visit
+  "3n3njaullxrbn", // Dec 9 Wake-Up Session
+];
+// Meeting points and directions published in the listing descriptions.
+const publishedVenueById = new Map<string, { location: string; place?: string; href?: string }>([
+  ["3n3bnq6otvqyt", { location: "OCT-LOFT Creative Cultural Park, Shenzhen" }],
+  ["3n3srgqnl4bln", { place: "Mu Entrance", location: "Entrance, C2 Exhibition Hall, OCT-LOFT North / 华侨城创意文化园北区 C2 展厅入口" }],
+  ["3n3v5r4yoi6px", { location: "7-Eleven near SEG Plaza, Huaqiangbei / 华强北赛格广场附近的 7-Eleven" }],
+  ["3n3rmoiwd6pln", { location: "Huangmugang Metro Station, Futian (meeting point) / 福田区黄木岗地铁站（集合）" }],
+  ["3n3umj3i4hspx", { place: "Tenz Spa", location: "Tenz Spa, Futian / 福田区 · Tenz Spa", href: "https://surl.amap.com/dwaB4yuW5JO" }],
 ]);
 
 type SolaEvent = {
@@ -43,11 +53,14 @@ function readSolaEvent(event: SolaEvent): SourceEvent | null {
   const placeAddress = event.place?.address?.trim();
   const nameLink = amapShareUrl(placeName);
   const addressLink = amapShareUrl(placeAddress);
-  const address = addressLink ? undefined : placeAddress;
-  const href = nameLink ?? addressLink;
+  const address = /^https?:\/\//i.test(placeAddress ?? "") || addressLink ? undefined : placeAddress;
   const venue = event.venue?.name?.trim();
   const place = (nameLink ? undefined : placeName) || address;
   const location = [...new Set([venue, place].filter(Boolean))].join(" · ");
+  const published = publishedVenueById.get(event.id);
+  const preferredVenue = published && (!location || location === published.place) ? published : undefined;
+  const mapAddress = preferredVenue ? undefined : address;
+  const href = preferredVenue?.href ?? nameLink ?? addressLink;
   let status: CalendarEvent["status"] = "scheduled";
   if (event.status === "closed") status = "closed";
   if (event.status === "cancelled" || event.status === "cancelling") status = "cancelled";
@@ -60,8 +73,8 @@ function readSolaEvent(event: SolaEvent): SourceEvent | null {
     endAt: new Date(event.end_time).toISOString(),
     allDay: false,
     status,
-    location: location || publishedVenueById.get(event.id) || null,
-    ...((address || href) && { mapLocation: { ...(address && { address }), ...(href && { href }) } }),
+    location: preferredVenue?.location ?? (location || null),
+    ...((mapAddress || href) && { mapLocation: { ...(mapAddress && { address: mapAddress }), ...(href && { href }) } }),
     imageUrl: event.image_url?.startsWith("https://") ? event.image_url : null,
     url: `https://sola.day/event/detail/${encodeURIComponent(event.id)}`,
     externalUrl: event.external_url,
@@ -101,23 +114,26 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
     page = nextPage;
   }
 
-  if (!events.some(({ id }) => id === `sola:${cancelledEventId}`)) {
+  const missingCancellations = cancelledEventIds.filter((id) => !events.some((event) => event.id === `sola:${id}`));
+  const cancellations = await Promise.all(missingCancellations.map(async (id) => {
     try {
-      const response = await fetch(`${SOLA_EVENTS_URL}/${cancelledEventId}?include_participants=false`, {
+      const response = await fetch(`${SOLA_EVENTS_URL}/${id}?include_participants=false`, {
         headers: { Accept: "application/json" },
         cache: "no-store",
         signal: AbortSignal.timeout(5_000),
       });
       if (!response.ok) throw new Error(`Sola event returned HTTP ${response.status}`);
       const event = (await response.json()) as SolaEvent;
-      if (event.id === cancelledEventId) {
+      if (event.id === id) {
         const listing = readSolaEvent(event);
-        if (listing?.status === "cancelled") events.push(listing);
+        if (listing?.status === "cancelled") return listing;
       }
     } catch (error) {
-      console.error(`Failed to confirm the Sola cancellation for ${cancelledEventId}`, error);
+      console.error(`Failed to confirm the Sola cancellation for ${id}`, error);
     }
-  }
+    return null;
+  }));
+  events.push(...cancellations.filter((event) => event !== null));
 
   return events;
 }

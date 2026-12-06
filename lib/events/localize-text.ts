@@ -56,6 +56,11 @@ const chineseTitles: Record<string, string> = {
   "MAKERS BY DAY, RAVERS BY NIGHT 🪩": "白天做创客，晚上去蹦迪 🪩",
   "Functional Age Test": "功能年龄测试",
   "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
+  "Inno100 Store Visit & Sunset Walk": "Inno100 门店探访与日落散步",
+  "OneRobotics Robotic Arms Workshop": "OneRobotics 机械臂工作坊",
+  "MAKERS BY DAY, RAVERS BY NIGHT, SPA-MAXXED 'TIL MORNING": "白天做创客，晚上去蹦迪 · Tenz Spa 深夜场",
+  "Huaqiangbei Deals #1": "华强北淘货 · 第 1 场",
+  "West Coast Swing: Connect, Play & Express Yourself": "西海岸摇摆舞：互动、即兴与表达",
 };
 
 const titleSelections: Record<string, LocalizedText> = {
@@ -65,6 +70,34 @@ const titleSelections: Record<string, LocalizedText> = {
   "ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华（带上你的龙虾！Bring your OpenClaw！）": {
     en: "ClawCon Shenzhen · Main Event (Bring Your OpenClaw!)",
     zh: "ClawCon 深圳 · 龙虾嘉年华（带上你的龙虾！）",
+  },
+  "🦞 ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华 + Afterparty（带上你的龙虾！Bring your OpenClaw！） 🦞": {
+    en: "ClawCon Shenzhen · Main Event + Afterparty (Bring Your OpenClaw!)",
+    zh: "ClawCon 深圳 · 龙虾嘉年华与会后派对（带上你的龙虾！）",
+  },
+  "Friday Afternoon Tennis Hour | 周五网球 | 华侨城网球": {
+    en: "Friday Afternoon Tennis in OCT",
+    zh: "周五下午网球 · 华侨城",
+  },
+  "getting paying users & going viral : a crash course": {
+    en: "Getting Paying Users & Going Viral",
+    zh: "创业营销速成：找到付费用户，扩大传播",
+  },
+  "「额外付费extra fee ¥255」Home dinner with a Shenzhen family去深圳本地人家吃顿家常饭": {
+    en: "Home Dinner with a Shenzhen Family · Extra Fee ¥255",
+    zh: "去深圳本地人家吃顿家常饭 · 额外付费 255 元",
+  },
+  "「额外付费extra fee」Generative Movements: Contact Improvisation Dance Jam": {
+    en: "Generative Movements: Contact Improvisation Dance Jam · Extra Fee",
+    zh: "生成式动作：接触即兴舞会 · 额外付费",
+  },
+  "太极 × 武术: 从太极图开始的功法 Taichi x Martial Arts: from reading the Tai Chi diagram to Kung Fu": {
+    en: "Tai Chi × Martial Arts: From the Tai Chi Diagram to Kung Fu",
+    zh: "太极 × 武术：从太极图开始的功法",
+  },
+  "Seeed Studio Production Line Visit / Seeed Studio 生产线参访 · 12-05 13:30–15:00": {
+    en: "Seeed Studio Production Line Visit",
+    zh: "Seeed Studio 生产线参访",
   },
   "[full capacity]DOBOT Robotics Showroom Visit · Shenzhen / 深圳·越疆机器人展厅参访": {
     en: "DOBOT Robotics Showroom Visit · Shenzhen",
@@ -185,6 +218,11 @@ const locationSelections: Record<string, LocalizedText> = {
   "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen": c2ExhibitionHall,
   "OCT-LOFT North Zone C2 Exhibition Hall (Social Lounge)": c2SocialLounge,
   "OCT-LOFT North Zone C2 Exhibition Hall (Social Lounge) / 南山区华侨城创意文化园北区 C2 展厅": c2SocialLounge,
+  "Room C, C2 Loft (OCT-LOFT North Zone C2 Exhibition Hall)": {
+    en: "Room C, C2 Loft, OCT-LOFT North, Shenzhen",
+    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · C 室",
+  },
+  "锦绣花园2期 网球场": { en: "Tennis Court, Jinxiu Garden Phase 2", zh: "锦绣花园二期网球场" },
   "OCT-LOFT Creative Cultural Park, Shenzhen": { en: "OCT-LOFT Creative Cultural Park, Shenzhen", zh: "深圳华侨城创意文化园" },
   "muShenzhen · OCT-LOFT, Shenzhen": { en: "muShenzhen · OCT-LOFT, Shenzhen", zh: "muShenzhen · 深圳华侨城创意文化园" },
   "Shenzhen, Guangdong Province, China": { en: "Shenzhen, Guangdong, China", zh: "中国广东省深圳市" },
@@ -281,6 +319,12 @@ export function splitTitle(original: string): LocalizedText {
   const title = original.trim();
   if (Object.hasOwn(titleSelections, title)) return titleSelections[title];
   if (Object.hasOwn(chineseTitles, title)) return { en: title, zh: chineseTitles[title] };
+
+  const extraFeeTitle = title.match(/^\(extra fee\)\s*(.+)$/iu)?.[1];
+  if (extraFeeTitle) {
+    const { en, zh } = splitTitle(extraFeeTitle);
+    return { en: en ? `${en} · Extra Fee` : null, zh: zh ? `${zh} · 额外付费` : null };
+  }
 
   const prefix = title.match(/^【([^】]+)】\s*(.+)$/u);
   if (prefix) {

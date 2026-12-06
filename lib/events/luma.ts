@@ -11,7 +11,9 @@ const SOGOOD_RIDE_ID = "evt-sGy9nqmk1BbDOAf";
 // The program links these public events even when the iCalendar feed omits them.
 const linkedEventUrls = [
   "https://luma.com/team-j8tg",
+  "https://luma.com/nxr53nvg",
   "https://luma.com/xs8p5f6w",
+  "https://luma.com/5qn54uk7",
   "https://luma.com/des3nj6r",
   "https://luma.com/9dvpb26c",
 ];
@@ -19,7 +21,7 @@ const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([
   ["evt-3A6tuPMQKoXghCF", { feed: null, venue: "Online" }], // Final community call on Google Meet
   ["evt-1yi8HmHA7h33EyB", { feed: null, venue: c2ExhibitionHall }], // Claw Hack
-  ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", venue: c2ExhibitionHall }], // ClawCon
+  ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", page: "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen", venue: c2ExhibitionHall }], // ClawCon
   ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: c2ExhibitionHall }], // Hardware Playground
   ["evt-7YKB47JhsA5Gpfs", { feed: null, page: "Shenzhen, China", venue: "Nanshan, Shenzhen, Guangdong Province, China" }], // Robotics tour
 ]);
