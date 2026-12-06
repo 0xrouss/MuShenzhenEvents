@@ -9,6 +9,7 @@ import type { EventMap } from "../lib/events/event-map";
 import type { EventSource, Language, LocalizedEvent } from "../lib/events/types";
 import { eventClosure, eventLocation, eventTitle, locales, sourceNames } from "../lib/language";
 import { EventClosureBadge } from "./event-closure-badge";
+import { EventCoverFallback } from "./event-cover-fallback";
 import { useLanguage } from "./language-provider";
 import { ListingLinks } from "./listing-links";
 
@@ -82,7 +83,7 @@ export function EventDetail({ event, descriptions, coverPreview, images, map, ba
         <ArrowLeft size={17} aria-hidden="true" /> {text.schedule}
       </Link>
 
-      <section className={cover ? "detail-hero detail-hero-with-cover" : "detail-hero"} aria-labelledby={`${eventId}-title`}>
+      <section className="detail-hero detail-hero-with-cover" aria-labelledby={`${eventId}-title`}>
         <div className="detail-heading">
           <p className="detail-date"><CalendarDays size={17} aria-hidden="true" /> {date}</p>
           <div className="detail-title">
@@ -104,7 +105,7 @@ export function EventDetail({ event, descriptions, coverPreview, images, map, ba
             )}
           </div>
         </div>
-        {cover && (
+        {cover ? (
           <a className="detail-cover" href={event.imageUrl ?? cover} target="_blank" rel="noreferrer" aria-label={text.openCover(title)}>
             <Image
               src={cover}
@@ -118,6 +119,8 @@ export function EventDetail({ event, descriptions, coverPreview, images, map, ba
               onError={() => resizeCover ? setOriginalCover(cover) : hideImage(cover)}
             />
           </a>
+        ) : (
+          <EventCoverFallback className="detail-cover" eager />
         )}
       </section>
 

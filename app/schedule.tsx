@@ -86,7 +86,7 @@ function EventList({ events, day, showPast }: { events: DatedEvent[]; day: strin
         return (
           <li key={event.id}>
             <AgendaEventCard
-              thumbnail={event.imageUrl && <EventThumbnail key={event.imageUrl} cover={event.imageUrl} thumbnail={event.thumbnailUrl} />}
+              thumbnail={<EventThumbnail key={event.imageUrl} cover={event.imageUrl} thumbnail={event.thumbnailUrl} />}
               title={(
                 <Link className="event-title-link" href={scheduleEventHref(event.id, day, { showPast })}>
                   {title}

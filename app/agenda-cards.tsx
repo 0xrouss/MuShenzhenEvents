@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { formatDay } from "../lib/events/days";
+import { EventCoverFallback } from "./event-cover-fallback";
 
 const shortDate = { month: "short", day: "numeric" } as const;
 const weekday = { weekday: "long" } as const;
@@ -20,10 +21,10 @@ export function AgendaDay({ day, id, locale, children }: { day: string; id: stri
   );
 }
 
-export function EventThumbnail({ cover, thumbnail }: { cover: string; thumbnail: string | null }) {
+export function EventThumbnail({ cover, thumbnail }: { cover: string | null; thumbnail: string | null }) {
   const [failed, setFailed] = useState<string[]>([]);
   const src = [thumbnail, cover].find((candidate) => candidate && !failed.includes(candidate));
-  if (!src) return null;
+  if (!src) return <EventCoverFallback className="event-thumbnail" />;
 
   return (
     <Image

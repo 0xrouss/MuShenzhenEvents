@@ -1604,6 +1604,19 @@ html:lang(zh) .loading-zh {
   object-fit: contain;
 }
 
+.event-cover-fallback {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 30% 20%, #326151, #17352b 72%);
+}
+
+.event-cover-fallback img {
+  display: block;
+  inline-size: min(58%, 5rem);
+  block-size: auto;
+  border-radius: 14%;
+}
+
 .detail-cover:focus-visible {
   outline-color: var(--lime);
 }
