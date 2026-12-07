@@ -58,6 +58,7 @@ const chineseTitles: Record<string, string> = {
   "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
   "Inno100 Store Visit & Sunset Walk": "Inno100 门店探访与日落散步",
   "OneRobotics Robotic Arms Workshop": "OneRobotics 机械臂工作坊",
+  "Maker Faire Shenzhen Alpha Camp Pop-Up at muShenzhen": "深圳创客嘉年华 Alpha Camp 创客修行馆快闪 · muShenzhen",
   "MAKERS BY DAY, RAVERS BY NIGHT, SPA-MAXXED 'TIL MORNING": "白天做创客，晚上去蹦迪 · Tenz Spa 深夜场",
   "Huaqiangbei Deals #1": "华强北淘货 · 第 1 场",
   "West Coast Swing: Connect, Play & Express Yourself": "西海岸摇摆舞：互动、即兴与表达",
@@ -95,12 +96,12 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "Tai Chi × Martial Arts: From the Tai Chi Diagram to Kung Fu",
     zh: "太极 × 武术：从太极图开始的功法",
   },
-  "Seeed Studio Production Line Visit / Seeed Studio 生产线参访 · 12-05 13:30–15:00": {
-    en: "Seeed Studio Production Line Visit",
+  "Seeed Studio Production Line Tour / Seeed Studio 生产线参访 · 12-05 13:30–15:00": {
+    en: "Seeed Studio Production Line Tour",
     zh: "Seeed Studio 生产线参访",
   },
-  "[full capacity]DOBOT Robotics Showroom Visit · Shenzhen / 深圳·越疆机器人展厅参访": {
-    en: "DOBOT Robotics Showroom Visit · Shenzhen",
+  "[full capacity]DOBOT Robotics Showroom Tour · Shenzhen / 深圳·越疆机器人展厅参访": {
+    en: "DOBOT Robotics Showroom Tour · Shenzhen",
     zh: "深圳 · 越疆机器人展厅参访",
   },
   "Thurs Dec 2 Open-Office: Electronics-PCBA-Dev Consult / Brainstorm with Paul Kos": {
@@ -132,17 +133,29 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "Wake-Up Session with Derrick & Jiding",
     zh: "晨间唤醒（Derrick 与鸡丁）",
   },
-  "FAN2026 · xTool × SUSTech School of Design | 创客参访与设计交流日": {
-    en: "FAN2026 · Maker Visit & Design Exchange with xTool and SUSTech School of Design",
+  "FAN2026 · xTool × SUSTech School of Design | 创客参访与设计交流日 · Tour": {
+    en: "FAN2026 · Maker Tour & Design Exchange with xTool and SUSTech School of Design",
     zh: "FAN2026 · xTool × 南方科技大学设计学院创客参访与设计交流日",
   },
   "[POSTPONED] Build Your First PCB Board Prototype: Soldering & Assembly Workshop": {
     en: "Build Your First PCB Board Prototype: Soldering & Assembly Workshop (Rescheduled)",
     zh: "制作你的第一块 PCB 原型 · 焊接与组装工作坊（已改期）",
   },
-  "AI Short Film Creation Workshop Collaboration Proposal  w/TapNow/ AI 短片创作 Workshop 合作提案": {
+  "TapNow AI Short Film Creation Workshop /TapNow AI 短片创作 Workshop=": {
     en: "TapNow AI Short Film Workshop",
     zh: "TapNow AI 短片创作工作坊",
+  },
+  "硬件工作坊与黑客松 | 练八部金刚功，造修仙法器/Hardware Workshop & Hackathon | Practice Eight-Part Jin Gang Gong, Build a Cultivation Gadget": {
+    en: "Hardware Workshop & Hackathon · Eight-Part Jin Gang Gong and Cultivation Gadgets",
+    zh: "硬件工作坊与黑客松 · 练八部金刚功，造修仙法器",
+  },
+  "Stop Spraying Sh*t. Start Selling | Sales Story Workshop": {
+    en: "Stop Spraying Sh*t. Start Selling · Sales Story Workshop",
+    zh: "别再乱推销，开始做销售 · 销售故事工作坊",
+  },
+  "Agentic AI for Makers · AAIF 深圳聚会 / AAIF Shenzhen Meetup": {
+    en: "Agentic AI for Makers · AAIF Shenzhen Meetup",
+    zh: "创客的智能体 AI · AAIF 深圳聚会",
   },
   "AI 硬件手作课：亲手做一个「门外安全哨兵」/AI Hardware Craft for Total Beginners": {
     en: "AI Hardware Craft for Total Beginners",
@@ -156,9 +169,9 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week Kickoff)",
     zh: "创早深圳 · 晨间咖啡社交局（生物科技周开场）",
   },
-  "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week) / 创早深圳 · 晨间咖啡社交局": {
-    en: "Founders Breakfast Coffee Mixer × muShenzhen (Biotech Week)",
-    zh: "创早深圳 · 晨间咖啡社交局（生物科技周）",
+  "创炼Founders Pitch × muShenzhen (Biotech Week) / 创早深圳": {
+    en: "Founders Pitch Shenzhen × muShenzhen (Biotech Week)",
+    zh: "创炼深圳 × muShenzhen（生物科技周）",
   },
   "Founders Breakfast Coffee Mixer × muShenzhen (Weekend Drop-In) / 创早深圳 · 晨间咖啡社交局": {
     en: "Founders Breakfast Coffee Mixer × muShenzhen (Weekend Drop-In)",
@@ -174,12 +187,12 @@ const titleSelections: Record<string, LocalizedText> = {
   },
   "给 AGI 装个暂停键: Verifying AI Safety Commitments": { en: "Verifying AI Safety Commitments", zh: "给 AGI 装个暂停键：核验 AI 安全承诺" },
   "给AGI造个暂停键: Create a Stop Button for AGI": { en: "Create a Stop Button for AGI", zh: "给 AGI 造个暂停键" },
-  "[Close registration]江门 · 华秋电子工厂参访 / Huaqiu Electronics Factory Visit · Jiangmen": {
-    en: "Huaqiu Electronics Factory Visit · Jiangmen",
+  "[Close registration]江门 · 华秋电子工厂参访 / Huaqiu Electronics Factory Tour · Jiangmen": {
+    en: "Huaqiu Electronics Factory Tour · Jiangmen",
     zh: "江门 · 华秋电子工厂参访",
   },
-  "[Full Capacity, close registration]Seeed Studio 生产线参访 / Seeed Studio Production Line Visit": {
-    en: "Seeed Studio Production Line Visit",
+  "[Full Capacity, close registration]Seeed Studio 生产线参访 / Seeed Studio Production Line Tour": {
+    en: "Seeed Studio Production Line Tour",
     zh: "Seeed Studio 生产线参访",
   },
   "太空科技与 AI 新药创制 · 陈宇综教授（深圳湾实验室 / 清华大学） / Space Tech & AI Drug Discovery · Prof. Yuzong Chen (SZBL / Tsinghua)": {
@@ -316,7 +329,7 @@ function translatedPair(value: string): { en: string; zh: string } | null {
 }
 
 export function splitTitle(original: string): LocalizedText {
-  const title = original.trim();
+  const title = original.replaceAll("\u200B", "").trim();
   if (Object.hasOwn(titleSelections, title)) return titleSelections[title];
   if (Object.hasOwn(chineseTitles, title)) return { en: title, zh: chineseTitles[title] };
 

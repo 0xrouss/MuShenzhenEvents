@@ -50,7 +50,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
       zh: "与机器人、开源硬件、AI 和数字制造领域的创客交流。12 月 12 日，室外创客花园舞台的上午论坛探讨新工具如何拓展创客的创作可能，下午论坛聚焦具身智能。",
     },
     hours: { en: "Dec 12 Innovation Forum, 09:30–12:00 and 14:00–17:00.", zh: "12 月 12 日创新论坛，09:30–12:00 和 14:00–17:00。" },
-    admission: { en: "The Innovation Forum welcomes walk-ins. The two-day Alpha Camp pass includes priority workshop reservations, lunch both days, and a programmable check-in badge. Register separately for Industry Innovation Workshops. Five are free and the Tuya Smart workshop costs ¥66.", zh: "创新论坛可直接到场。Alpha Camp 两日通票包含优先预约工作坊、两天午餐和可编程签到徽章。产业创新工作坊须逐场报名，其中五场免费，涂鸦智能场收费 66 元。" },
+    admission: { en: "The Innovation Forum welcomes walk-ins. The ¥599 Alpha Camp two-day pass includes lunch both days and a programmable badge. Pass holders can reserve workshops now. Register separately for Industry Innovation Workshops. Five are free and the Tuya Smart workshop costs ¥66.", zh: "创新论坛可直接到场。Alpha Camp 创客修行馆两日通票售价 599 元，含两天午餐及可编程徽章，持票人现可预约工作坊。产业创新工作坊须逐场报名，其中五场免费，涂鸦智能场收费 66 元。" },
     transit: { en: "Use Line 13 to Shigu, Exit B, for the Design Commune in Xili.", zh: "可乘地铁 13 号线至石鼓站 B 口，前往西丽设计公社。" },
     tips: [
       { en: "Dec 12 in the Workshop Zone. Makera at 10:00–12:00, Arduino at 13:00–15:00, and NestWorks at 15:30–17:30.", zh: "12 月 12 日，工作坊区。Makera 10:00–12:00，Arduino 13:00–15:00，NestWorks 15:30–17:30。" },
@@ -60,7 +60,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
     references: [
       { label: { en: "Innovation Forum program", zh: "创新论坛议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/19/2026-innovation-forum-theme-and-speaker-lineup-revealed-maker-renaissance-a-new-world-for-makers-in-the-age-of-embodied-intelligence/" },
       { label: { en: "Industry Innovation Workshop program", zh: "产业创新工作坊议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/30/registration-open-industry-innovation-workshops-are-here-6-workshops-164-seats-learn-to-build-your-own-ai-product-hands-on/" },
-      { label: { en: "Alpha Camp program", zh: "Alpha Camp 活动安排" }, href: "https://www.shenzhenmakerfaire.com/2026/11/04/alpha-camp-two-days-of-hands-on-discovery-at-maker-faire-shenzhen-2026/" },
+      { label: { en: "Alpha Camp schedule and reservations", zh: "Alpha Camp 议程与预约" }, href: "https://www.shenzhenmakerfaire.com/2026/12/07/5-days-to-go-book-your-spot-at-alpha-camps-35-workshops/" },
       { label: { en: "Alpha Camp pass and badge", zh: "Alpha Camp 通票与徽章" }, href: "https://www.shenzhenmakerfaire.com/2026/12/01/meet-the-alpha-camp-badge-you-can-hack/" },
     ],
   },
@@ -69,12 +69,16 @@ export const makerEventDetails: Record<string, VisitInformation> = {
       en: "GDG Shenzhen’s DevFest focuses on building, securing, and scaling AI agents. The morning keynote is followed by afternoon tracks on AI agents, web AI, Android, and cloud tools for international products, plus six hands-on workshops.",
       zh: "深圳谷歌开发者社区今年以「构建、保护、扩缩：智能体时代的开发者和构建者」为主题。上午是主会场主题演讲，下午设 AI 智能体、Web AI、Android 和出海云技术四个专场，以及六场实操工作坊。",
     },
+    hours: { en: "Event hours 08:00–18:00. GDG program 09:30–17:30.", zh: "活动时段 08:00–18:00，GDG 议程 09:30–17:30。" },
     admission: {
       en: "General admission is ¥69. Eligible full-time students through the master’s level can apply for a ¥39 ticket and must show valid student ID at check-in. Talks are in Mandarin.",
       zh: "参会票 69 元。全日制硕士研究生及以下在校生可申请 39 元学生票，签到时须出示有效学生证。演讲使用普通话。",
     },
     tips: [
       { en: "Use the west tower of Pengrunda Plaza. The conference center is on the 11th floor.", zh: "请从鹏润达广场西座进入，会议中心在 11 楼。" },
+    ],
+    references: [
+      { label: { en: "GDG Shenzhen program", zh: "深圳谷歌开发者社区议程" }, href: "https://gdg.community.dev/events/details/google-gdg-shenzhen-presents-greater-bay-developers-building-whats-next/" },
     ],
   },
   "seeed-hitour": {

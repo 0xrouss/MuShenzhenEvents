@@ -85,12 +85,12 @@ export const makerEvents: readonly MakerEvent[] = [
     name: { en: "Maker Faire Shenzhen 2026", zh: "2026 深圳创客嘉年华" },
     image: { cover: "/maker-events/maker-faire.webp", thumbnail: "/maker-events/maker-faire-thumbnail.webp" },
     dates: [{ start: "2026-12-12", end: "2026-12-13" }],
-    venue: { en: "Vanke Cloud City Design Commune, Dashi 2nd Road, Nanshan", zh: "南山区大石二路万科云城设计公社" },
+    venue: { en: "Vanke Design Commune, Dashi 2nd Road, Nanshan", zh: "南山区大石二路万科云设计公社" },
     mapQuery: "万科云设计公社",
     coordinates: [22.578900, 113.935418], // Vanke Design Commune
     description: {
-      en: "Meet the makers behind robots and open hardware projects. The Innovation Forum runs Dec 12, 09:30–12:00 and 14:00–17:00, at the Maker Garden Stage. Alpha Camp workshops require a separate pass.",
-      zh: "看机器人和开源硬件展品，与创客交流。创新论坛于 12 月 12 日 09:30–12:00 和 14:00–17:00 在创客花园舞台举行。Alpha Camp 工作坊需另购通票。",
+      en: "Meet the makers behind robots and open hardware projects. The Innovation Forum runs Dec 12, 09:30–12:00 and 14:00–17:00, at the Maker Garden Stage. Alpha Camp has 37 sessions over two days. Pass holders can reserve sessions now.",
+      zh: "看机器人和开源硬件展品，与创客交流。创新论坛于 12 月 12 日 09:30–12:00 和 14:00–17:00 在创客花园舞台举行。Alpha Camp 创客修行馆两天共安排 37 场活动，通票持有人现可预约。",
     },
     source: "https://www.shenzhenmakerfaire.com/",
   },

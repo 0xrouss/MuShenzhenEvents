@@ -120,7 +120,10 @@ export async function fetchOriginalListingText({ source, url }: ListingReference
       waitlist_enabled?: unknown;
     } = await response.json();
     if (typeof event.title !== "string") throw new Error("Sola returned an invalid event");
-    const description = typeof event.content === "string" ? event.content : null;
+    // Keep the text of inline image captions and omit embedded binary data from the text archive.
+    const description = typeof event.content === "string"
+      ? event.content.replace(/!\[([^\]\n]*)\]\(\s*<?data:image\/[^>\s)]+>?\s*\)/gi, "$1")
+      : null;
     const embedded = (description ?? "").matchAll(/!\[[^\]\n]*\]\(\s*(?:<([^>\s]+)>|([^\s)]+))/g);
     const registrationClosed = typeof event.registration_full === "boolean" && typeof event.waitlist_enabled === "boolean"
       ? event.registration_full && !event.waitlist_enabled

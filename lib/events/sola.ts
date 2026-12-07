@@ -8,16 +8,32 @@ const testListingIds = new Set(["3n37ijqhrbsmc", "3n3ch32e2d37z"]);
 // The group feed omits these cancellations, but their public detail pages still confirm them.
 const cancelledEventIds = [
   "3n32efba4iefj", // Personal Agent talk
+  "3n3rmoiwd6pln", // Dec 6 home dinner
   "3n3oekmttquzc", // Dec 7 PaXini visit
+  "3n3o6uoj2evzc", // Dec 8 Founders Breakfast coffee mixer
   "3n3njaullxrbn", // Dec 9 Wake-Up Session
 ];
 // Meeting points and directions published in the listing descriptions.
-const publishedVenueById = new Map<string, { location: string; place?: string; href?: string }>([
+const publishedVenueById = new Map<string, { location: string; place?: string; address?: string; href?: string }>([
   ["3n3bnq6otvqyt", { location: "OCT-LOFT Creative Cultural Park, Shenzhen" }],
   ["3n3srgqnl4bln", { place: "Mu Entrance", location: "Entrance, C2 Exhibition Hall, OCT-LOFT North / 华侨城创意文化园北区 C2 展厅入口" }],
   ["3n3v5r4yoi6px", { location: "7-Eleven near SEG Plaza, Huaqiangbei / 华强北赛格广场附近的 7-Eleven" }],
   ["3n3rmoiwd6pln", { location: "Huangmugang Metro Station, Futian (meeting point) / 福田区黄木岗地铁站（集合）" }],
   ["3n3umj3i4hspx", { place: "Tenz Spa", location: "Tenz Spa, Futian / 福田区 · Tenz Spa", href: "https://surl.amap.com/dwaB4yuW5JO" }],
+  ["3n3c45x4gcwyt", {
+    location: "会畅科技研发中心 / Huichang Technology R&D Center",
+    address: "广东省深圳市龙岗区吉华街道布澜路甘李工业园甘李六路5号明日大厦",
+  }],
+  ["3n3c45xrvj7yt", { location: "深圳合成生物研究重大科技基础设施" }],
+  ["3n3oekn4fhjzc", { location: "PaXini / 帕西尼" }],
+  ["3n3llojffduw7", { location: "Formlabs 展厅 / Formlabs Showroom" }],
+  ["3n3lrodcungw7", { location: "江门·华秋电子" }],
+  ["3n3c45yf3mjyt", { location: "C2 Exhibition Hall, OCT-LOFT North (meeting point) / 华侨城创意文化园北区 C2 展厅（集合）" }],
+  ["3n3hharnbaotc", { location: "Hong Lok Club Farm / 惠州康乐会农场" }],
+  ["3n3tindcgcnk3", {
+    place: "C 动手现场 / Workshop Room",
+    location: "Outdoor Plaza at muShenzhen Hub, under the banyan tree / muShenzhen 主会场 · 户外广场榕树下",
+  }],
 ]);
 
 type SolaEvent = {
@@ -59,7 +75,7 @@ function readSolaEvent(event: SolaEvent): SourceEvent | null {
   const location = [...new Set([venue, place].filter(Boolean))].join(" · ");
   const published = publishedVenueById.get(event.id);
   const preferredVenue = published && (!location || location === published.place) ? published : undefined;
-  const mapAddress = preferredVenue ? undefined : address;
+  const mapAddress = preferredVenue ? preferredVenue.address : address;
   const href = preferredVenue?.href ?? nameLink ?? addressLink;
   let status: CalendarEvent["status"] = "scheduled";
   if (event.status === "closed") status = "closed";

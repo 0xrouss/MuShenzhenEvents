@@ -16,6 +16,7 @@ const linkedEventUrls = [
   "https://luma.com/5qn54uk7",
   "https://luma.com/des3nj6r",
   "https://luma.com/9dvpb26c",
+  "https://luma.com/the-r3tn", // Biotech Week remains public while the program is in progress.
 ];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([
@@ -24,6 +25,7 @@ const publishedVenueById = new Map<string, { feed: string | null; page?: string;
   ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", page: "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen", venue: c2ExhibitionHall }], // ClawCon
   ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: c2ExhibitionHall }], // Hardware Playground
   ["evt-7YKB47JhsA5Gpfs", { feed: null, page: "Shenzhen, China", venue: "Nanshan, Shenzhen, Guangdong Province, China" }], // Robotics tour
+  ["evt-PaRsNmaRHoE4UaM", { feed: "Shenzhen, Guangdong Province, China", page: "Shenzhen", venue: "Shenzhen, Guangdong Province, China" }], // Biotech Week
 ]);
 
 function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {
