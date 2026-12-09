@@ -56,8 +56,15 @@ const chineseTitles: Record<string, string> = {
   "MAKERS BY DAY, RAVERS BY NIGHT 🪩": "白天做创客，晚上去蹦迪 🪩",
   "Functional Age Test": "功能年龄测试",
   "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
+  "Founders Breakfast Shenzhen #002 × muShenzhen (Guest Speaker TBA)": "创早深圳第 2 期 × muShenzhen（主讲嘉宾待公布）",
+  "Founders Breakfast Morning Coffee Mixer × muShenzhen (Weekend Drop-In)": "创早深圳 · 晨间咖啡社交局（周末场）",
+  "Founders Breakfast Morning Coffee Mixer × muShenzhen (AI Week Final)": "创早深圳 · 晨间咖啡社交局（人工智能周收官场）",
   "Inno100 Store Visit & Sunset Walk": "Inno100 门店探访与日落散步",
   "OneRobotics Robotic Arms Workshop": "OneRobotics 机械臂工作坊",
+  "OneRobotics Practical Robotic Arms Workshop": "OneRobotics 机械臂实操工作坊",
+  "Discover, Create & Celebrate: A Journey into Chinese Culture": "探索、创作与庆祝 · 中国文化体验工作坊",
+  "Mu at PLAY X · Debí Tirar Más Fotos": "Mu 相约 PLAY X · Debí Tirar Más Fotos 主题派对",
+  "LinkLoud Roundtable": "LinkLoud 圆桌交流",
   "Maker Faire Shenzhen Alpha Camp Pop-Up at muShenzhen": "深圳创客嘉年华 Alpha Camp 创客修行馆快闪 · muShenzhen",
   "MAKERS BY DAY, RAVERS BY NIGHT, SPA-MAXXED 'TIL MORNING": "白天做创客，晚上去蹦迪 · Tenz Spa 深夜场",
   "Huaqiangbei Deals #1": "华强北淘货 · 第 1 场",
@@ -173,6 +180,18 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "Founders Pitch Shenzhen × muShenzhen (Biotech Week)",
     zh: "创炼深圳 × muShenzhen（生物科技周）",
   },
+  "Founders Pitch Shenzhen × muShenzhen (创炼深圳)": {
+    en: "Founders Pitch Shenzhen × muShenzhen (Biotech Week)",
+    zh: "创炼深圳 × muShenzhen（生物科技周）",
+  },
+  "AI Socratic — Shenzhen 🇨🇳 深圳 — 2026 → 2027": {
+    en: "AI Socratic · Shenzhen · 2026 → 2027",
+    zh: "AI Socratic · 深圳 · 2026 → 2027",
+  },
+  "SmallWOD 开放麦：Cool Stuff That Ships / SmallWOD Open Mic": {
+    en: "SmallWOD Open Mic: Cool Stuff That Ships",
+    zh: "SmallWOD 开放麦：Cool Stuff That Ships",
+  },
   "Founders Breakfast Coffee Mixer × muShenzhen (Weekend Drop-In) / 创早深圳 · 晨间咖啡社交局": {
     en: "Founders Breakfast Coffee Mixer × muShenzhen (Weekend Drop-In)",
     zh: "创早深圳 · 晨间咖啡社交局（周末场）",
@@ -209,6 +228,10 @@ const c2SocialLounge = {
   en: "Social Lounge, C2 Exhibition Hall, OCT-LOFT North, Shenzhen",
   zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · 交流区",
 };
+const c2LoftRoomC = {
+  en: "Room C, C2 Loft, OCT-LOFT North, Shenzhen",
+  zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · C 室",
+};
 
 const locationSelections: Record<string, LocalizedText> = {
   "Online": { en: "Online", zh: "线上" },
@@ -231,9 +254,11 @@ const locationSelections: Record<string, LocalizedText> = {
   "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen": c2ExhibitionHall,
   "OCT-LOFT North Zone C2 Exhibition Hall (Social Lounge)": c2SocialLounge,
   "OCT-LOFT North Zone C2 Exhibition Hall (Social Lounge) / 南山区华侨城创意文化园北区 C2 展厅": c2SocialLounge,
-  "Room C, C2 Loft (OCT-LOFT North Zone C2 Exhibition Hall)": {
-    en: "Room C, C2 Loft, OCT-LOFT North, Shenzhen",
-    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · C 室",
+  "Room C, C2 Loft (OCT-LOFT North Zone C2 Exhibition Hall)": c2LoftRoomC,
+  "Room C, C2 Loft (OCT-LOFT North Zone C2 Exhibition Hall), Nanshan District, Shenzhen": c2LoftRoomC,
+  "Area B (Small Event Space), C2 Loft (OCT-LOFT North Zone C2 Exhibition Hall)": {
+    en: "B Small Event Space, C2 Loft, OCT-LOFT North, Shenzhen",
+    zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · B 小剧场",
   },
   "锦绣花园2期 网球场": { en: "Tennis Court, Jinxiu Garden Phase 2", zh: "锦绣花园二期网球场" },
   "OCT-LOFT Creative Cultural Park, Shenzhen": { en: "OCT-LOFT Creative Cultural Park, Shenzhen", zh: "深圳华侨城创意文化园" },

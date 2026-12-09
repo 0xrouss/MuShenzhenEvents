@@ -10,6 +10,10 @@ const confirmedPairs = new Map([
   ["sola:3n32ef546rjfj", "luma:evt-BLs8e0GHr7G3HCq"], // Ralphthon DayDream
   ["sola:3n32efauvhufj", "luma:evt-HVj97mJTdyD9RHP"], // AAIF Shenzhen meetup
   ["sola:3n37bugfzrvrk", "sola:3n3hharnbaotc"], // Reissued Hong Lok Club Farm trip
+  ["sola:3n3o74hinsazc", "luma:evt-7uaCjE2ylTcmO5R"], // Founders Pitch Shenzhen
+  ["sola:3n32ef7ln3ifj", "sola:3n46aqf554mz3"], // Reissued Education & Sustainability Day overview
+  ["sola:3n3o7ketkjbzc", "luma:evt-qS8OavmJHN1VijX"], // Dec 13 Founders Breakfast coffee mixer
+  ["sola:3n3o7se3kp2zc", "luma:evt-Q91PEWCpTbxoM9S"], // Dec 17 Founders Breakfast coffee mixer
 ]);
 
 function comparableTitle(title: string): string {

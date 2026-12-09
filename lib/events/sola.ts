@@ -10,8 +10,11 @@ const cancelledEventIds = [
   "3n32efba4iefj", // Personal Agent talk
   "3n3rmoiwd6pln", // Dec 6 home dinner
   "3n3oekmttquzc", // Dec 7 PaXini visit
+  "3n34irc735qk6", // Dec 8 3D printing and test fitting workshop
   "3n3o6uoj2evzc", // Dec 8 Founders Breakfast coffee mixer
   "3n3njaullxrbn", // Dec 9 Wake-Up Session
+  "3n32ef7ln3ifj", // Superseded Education & Sustainability Day listing
+  "3n3o7ketkjbzc", // Superseded Dec 13 Founders Breakfast coffee mixer listing
 ];
 // Meeting points and directions published in the listing descriptions.
 const publishedVenueById = new Map<string, { location: string; place?: string; address?: string; href?: string }>([
@@ -33,6 +36,10 @@ const publishedVenueById = new Map<string, { location: string; place?: string; a
   ["3n3tindcgcnk3", {
     place: "C 动手现场 / Workshop Room",
     location: "Outdoor Plaza at muShenzhen Hub, under the banyan tree / muShenzhen 主会场 · 户外广场榕树下",
+  }],
+  ["3n467n3ngtdz3", {
+    location: "West Plaza, Level G, Link CentralWalk, Futian (meeting point) / 福田领展中心城 G 层西广场（集合）",
+    href: "https://www.amap.com/place/B0M6LP4RUZ",
   }],
 ]);
 

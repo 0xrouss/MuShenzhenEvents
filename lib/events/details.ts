@@ -22,8 +22,10 @@ for (const event of eventFeed.events as LocalizedEvent[]) {
   savedEvents.set(event.id, event);
 }
 const savedImages: Record<string, string> = eventFeed.images;
-// The Sola listing carries the confirmed Huaqiu speakers and session topics.
-const preferredDescriptionListings = new Set(["sola:3n2ya76yc543g"]);
+const preferredDescriptionListings = new Set([
+  "sola:3n2ya76yc543g", // Confirmed Huaqiu speakers and session topics
+  "sola:3n3o74hinsazc", // Founders Pitch registration instructions for speakers and audience
+]);
 
 export function getSavedEventImage(url: string | null) {
   return url ? savedImages[url] ?? null : null;
