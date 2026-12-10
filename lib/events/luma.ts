@@ -17,6 +17,7 @@ const linkedEventUrls = [
   "https://luma.com/des3nj6r",
   "https://luma.com/9dvpb26c",
   "https://luma.com/the-r3tn", // Biotech Week remains public while the program is in progress.
+  "https://luma.com/the-rd4g", // Alpha Camp Pop-Up remains public after the event.
 ];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([

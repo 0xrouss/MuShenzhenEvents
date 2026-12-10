@@ -188,6 +188,14 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "AI Socratic · Shenzhen · 2026 → 2027",
     zh: "AI Socratic · 深圳 · 2026 → 2027",
   },
+  "(Alcohol-Free)Beer Yoga · Connection Lab": {
+    en: "Alcohol-Free Beer Yoga · Connection Lab",
+    zh: "无酒精啤酒瑜伽 · 身心连接工作坊",
+  },
+  "一起泡澡吗？Spa night, anyone?": {
+    en: "Spa Night, Anyone?",
+    zh: "一起泡澡吗？",
+  },
   "SmallWOD 开放麦：Cool Stuff That Ships / SmallWOD Open Mic": {
     en: "SmallWOD Open Mic: Cool Stuff That Ships",
     zh: "SmallWOD 开放麦：Cool Stuff That Ships",

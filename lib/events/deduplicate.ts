@@ -15,6 +15,9 @@ const confirmedPairs = new Map([
   ["sola:3n3o7ketkjbzc", "luma:evt-qS8OavmJHN1VijX"], // Dec 13 Founders Breakfast coffee mixer
   ["sola:3n3o7se3kp2zc", "luma:evt-Q91PEWCpTbxoM9S"], // Dec 17 Founders Breakfast coffee mixer
 ]);
+const preferredVenueListings = new Set([
+  "sola:3n3o74hinsazc", // Founders Pitch moved from Room B to Workshop Room C on Sola.
+]);
 
 function comparableTitle(title: string): string {
   const parts = title.normalize("NFKC").toLowerCase()
@@ -96,10 +99,12 @@ export function deduplicateEvents(events: SourceEvent[]): ScheduleEvent[] {
   return events.filter((event) => !matchedSola.has(event)).map((event) => {
     const other = matches.get(event);
     const { externalUrl: _externalUrl, ...primary } = event;
-    const mapLocation = event.mapLocation ?? (!event.location || event.location === other?.location ? other?.mapLocation : undefined);
+    const venue = other?.location && preferredVenueListings.has(other.id) ? other : event;
+    if (venue !== event) delete primary.mapLocation;
+    const mapLocation = venue.mapLocation ?? (!venue.location || venue.location === other?.location ? other?.mapLocation : undefined);
     return {
       ...primary,
-      location: event.location ?? other?.location ?? null,
+      location: venue.location ?? other?.location ?? null,
       ...(mapLocation && { mapLocation }),
       imageUrl: event.imageUrl ?? other?.imageUrl ?? null,
       listings: other ? [listingDetails(event), listingDetails(other)] : [listingDetails(event)],
