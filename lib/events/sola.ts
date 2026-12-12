@@ -5,8 +5,8 @@ const SOLA_EVENTS_URL = "https://api.sola.day/api/v1/events";
 const GROUP_NAME = "mushenzhen";
 const publicVisibilities = new Set(["normal", "open_registration"]);
 const testListingIds = new Set(["3n37ijqhrbsmc", "3n3ch32e2d37z"]);
-// The group feed omits these cancellations, but their public detail pages still confirm them.
-const cancelledEventIds = [
+// Previously published listings can disappear from the group while cancelled or awaiting approval.
+const omittedEventIds = [
   "3n32efba4iefj", // Personal Agent talk
   "3n3rmoiwd6pln", // Dec 6 home dinner
   "3n3oekmttquzc", // Dec 7 PaXini visit
@@ -15,10 +15,13 @@ const cancelledEventIds = [
   "3n3njaullxrbn", // Dec 9 Wake-Up Session
   "3n32ef7ln3ifj", // Superseded Education & Sustainability Day listing
   "3n3liuvpzyxw7", // Dec 11 Garage Design Sprint
+  "3n3hharnbaotc", // Dec 13 Hong Lok Club Farm trip
   "3n3o7ketkjbzc", // Superseded Dec 13 Founders Breakfast coffee mixer listing
+  "3n3ojejpowwzc", // PCB workshop rescheduled for Dec 15, pending confirmation
 ];
 // Meeting points and directions published in the listing descriptions.
 const publishedVenueById = new Map<string, { location: string; place?: string; address?: string; href?: string }>([
+  ["3n3eevo3xgj7z", { location: "muShenzhen Garage / muShenzhen 创客车库" }],
   ["3n3bnq6otvqyt", { location: "OCT-LOFT Creative Cultural Park, Shenzhen" }],
   ["3n3srgqnl4bln", { place: "Mu Entrance", location: "Entrance, C2 Exhibition Hall, OCT-LOFT North / 华侨城创意文化园北区 C2 展厅入口" }],
   ["3n3v5r4yoi6px", { location: "7-Eleven near SEG Plaza, Huaqiangbei / 华强北赛格广场附近的 7-Eleven" }],
@@ -48,8 +51,30 @@ const publishedVenueById = new Map<string, { location: string; place?: string; a
     address: "深圳前海泰康医院",
   }],
   ["3n4a5nr2wzrz3", {
-    location: "TENZ Spa, Futian Port (ground-floor lobby) / 汤崎·汤泉生活 TENZ（福田口岸店）一楼大堂",
-    href: "https://www.amap.com/place/B0H1OSR3JV",
+    location: "AQILA Hot Spring & Spa (ground-floor lobby) / 阿奇拉汤泉一楼大堂",
+    address: "阿奇拉汤泉",
+  }],
+  ["3n4bnnagj4ez3", {
+    place: "Open Space · 3D Printer Station / 开放区 · 3D 打印站",
+    location: "3D Printer Station, Open Space, C2 Exhibition Hall, OCT-LOFT North / 华侨城创意文化园北区 C2 展厅开放区 · 3D 打印站",
+  }],
+  ["3n4c7o57p46z3", {
+    place: "深圳市南山区高新南区粤兴一道9号（香港科技大学产学研大楼314-E） https://www.amap.com/place/B02F37WPFK",
+    location: "Room 314-E, HKUST Shenzhen IER Building, 9 Yuexing 1st Road, Nanshan / 深圳市南山区粤兴一道 9 号香港科技大学产学研大楼 314-E 室",
+    href: "https://www.amap.com/place/B02F37WPFK",
+  }],
+  ["3n4cbtzvoatz3", {
+    location: "Huangmugang Metro Station, Futian (meet at 18:15) / 福田区黄木岗地铁站（18:15 集合）",
+    address: "黄木岗地铁站",
+  }],
+  ["3n3tj3tcfktk3", {
+    place: "户外广场 Outdoor Plaza",
+    location: "Outdoor Plaza at muShenzhen Hub, under the banyan tree / muShenzhen 主会场 · 户外广场榕树下",
+  }],
+  ["3n3r42v2q7wln", {
+    place: "价值工厂 / Value Factory",
+    location: "Shekou Value Factory, Nanshan, Shenzhen / 深圳市南山区蛇口价值工厂",
+    address: "蛇口价值工厂",
   }],
 ]);
 
@@ -95,6 +120,7 @@ function readSolaEvent(event: SolaEvent): SourceEvent | null {
   const mapAddress = preferredVenue ? preferredVenue.address : address;
   const href = preferredVenue?.href ?? nameLink ?? addressLink;
   let status: CalendarEvent["status"] = "scheduled";
+  if (event.status === "pending") status = "pending";
   if (event.status === "closed") status = "closed";
   if (event.status === "cancelled" || event.status === "cancelling") status = "cancelled";
 
@@ -147,8 +173,8 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
     page = nextPage;
   }
 
-  const missingCancellations = cancelledEventIds.filter((id) => !events.some((event) => event.id === `sola:${id}`));
-  const cancellations = await Promise.all(missingCancellations.map(async (id) => {
+  const missing = omittedEventIds.filter((id) => !events.some((event) => event.id === `sola:${id}`));
+  const details = await Promise.all(missing.map(async (id) => {
     try {
       const response = await fetch(`${SOLA_EVENTS_URL}/${id}?include_participants=false`, {
         headers: { Accept: "application/json" },
@@ -159,14 +185,14 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
       const event = (await response.json()) as SolaEvent;
       if (event.id === id) {
         const listing = readSolaEvent(event);
-        if (listing?.status === "cancelled") return listing;
+        if (listing?.status === "cancelled" || listing?.status === "pending") return listing;
       }
     } catch (error) {
-      console.error(`Failed to confirm the Sola cancellation for ${id}`, error);
+      console.error(`Failed to confirm the Sola listing status for ${id}`, error);
     }
     return null;
   }));
-  events.push(...cancellations.filter((event) => event !== null));
+  events.push(...details.filter((event) => event !== null));
 
   return events;
 }

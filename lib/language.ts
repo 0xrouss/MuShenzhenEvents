@@ -13,7 +13,8 @@ export function chooseLanguage(value: unknown): Language {
 }
 
 export function eventTitle(event: LocalizedEvent, language: Language): string {
-  return event.titles[language] ?? event.titles[language === "en" ? "zh" : "en"] ?? event.title;
+  const title = event.titles[language] ?? event.titles[language === "en" ? "zh" : "en"] ?? event.title;
+  return event.status === "pending" ? `${messages[language].pending} · ${title}` : title;
 }
 
 export function eventLocation(event: LocalizedEvent, language: Language): string | null {
@@ -76,6 +77,7 @@ export const messages = {
     closedOn: (source: string) => `Closed on ${source}`,
     closedOnShort: (source: string) => `${source} closed`,
     cancelled: "Cancelled",
+    pending: "Pending confirmation",
     loading: "Loading events…",
     loadError: "Couldn’t load events.",
     unavailable: (sources: string[]) => `${sources.join(" and ")} events are temporarily unavailable.`,
@@ -131,6 +133,7 @@ export const messages = {
     closedOn: (source: string) => `${source} 报名已关闭`,
     closedOnShort: (source: string) => `${source} 已关闭`,
     cancelled: "已取消",
+    pending: "待确认",
     loading: "正在加载活动…",
     loadError: "无法加载活动。",
     unavailable: (sources: string[]) => `暂时无法获取 ${sources.join(" 和 ")} 的活动。`,

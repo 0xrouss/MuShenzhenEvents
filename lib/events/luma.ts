@@ -18,15 +18,26 @@ const linkedEventUrls = [
   "https://luma.com/9dvpb26c",
   "https://luma.com/the-r3tn", // Biotech Week remains public while the program is in progress.
   "https://luma.com/the-rd4g", // Alpha Camp Pop-Up remains public after the event.
+  "https://luma.com/lc7s15ch", // Founders Pitch
+  "https://luma.com/01mkdbpc", // AAIF Shenzhen meetup
+  "https://luma.com/fptlcxty", // Founders Breakfast Shenzhen #002
+  "https://luma.com/3vperchk", // INNOHUB's embodied AI meetup
+  "https://luma.com/the-vuqr", // AI Week
 ];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([
   ["evt-3A6tuPMQKoXghCF", { feed: null, venue: "Online" }], // Final community call on Google Meet
+  ["evt-4Q0jNCfy49MlhGp", { feed: null, venue: "TBA" }], // Merchandise pickup
+  ["evt-9yQFp7Ps4IkuIHj", { feed: null, venue: "TBA" }], // Litchee Lab paid workshop
   ["evt-1yi8HmHA7h33EyB", { feed: null, venue: c2ExhibitionHall }], // Claw Hack
   ["evt-2BfqezBKA0fEUjI", { feed: "Nanshan, Shenzhen, Guangdong Province, China", page: "OCT-Loft Northern District C2 Exhibition Hall, Shenzhen", venue: c2ExhibitionHall }], // ClawCon
   ["evt-BiDbP1d2JXO3E7m", { feed: "华侨城创意文化园, China, Guang Dong Sheng, Shen Zhen Shi, Nan Shan Qu, 创意文化园 邮政编码: 518053", venue: c2ExhibitionHall }], // Hardware Playground
   ["evt-7YKB47JhsA5Gpfs", { feed: null, page: "Shenzhen, China", venue: "Nanshan, Shenzhen, Guangdong Province, China" }], // Robotics tour
   ["evt-PaRsNmaRHoE4UaM", { feed: "Shenzhen, Guangdong Province, China", page: "Shenzhen", venue: "Shenzhen, Guangdong Province, China" }], // Biotech Week
+  ["evt-FDUcCvVR19HgXR2", { feed: "Shenzhen, Guangdong Province, China", page: "Shenzhen", venue: "Shenzhen, Guangdong Province, China" }], // AI Week
+  ["evt-S8Qdnx8xM1fNh8Z", { feed: "华侨城创意文化园", page: "华侨城创意文化园", venue: "B 小剧场 / Small event space" }],
+  ["evt-AUvNkaiDvj8wMQd", { feed: null, venue: "Main entrance, Sea World Culture and Arts Center, Shekou / 蛇口海上世界文化艺术中心正门" }],
+  ["evt-nF1aVBdWPMg3CiA", { feed: "C2, OCT-LOFT Creative Culture Park, Nanshan", venue: c2ExhibitionHall }],
 ]);
 
 function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {

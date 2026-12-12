@@ -46,10 +46,10 @@ export const makerEventDetails: Record<string, VisitInformation> = {
   },
   "maker-faire": {
     about: {
-      en: "Meet makers working on robotics, open hardware, AI, and digital fabrication. At the open-air Maker Garden Stage on Dec 12, the morning forum explores how new tools widen access to making. The afternoon forum focuses on embodied intelligence. Exhibitors are also hosting 18 hands-on workshops, including PCB badge painting and desktop CNC.",
-      zh: "与机器人、开源硬件、AI 和数字制造领域的创客交流。12 月 12 日，室外创客花园舞台的上午论坛探讨新工具如何拓展创客的创作可能，下午论坛聚焦具身智能。展商还将带来 18 场动手体验工作坊，包括 PCB 徽章彩绘和桌面 CNC 加工。",
+      en: "Meet makers at 151 booths and explore nearly 1,000 hardware projects. The Dec 12 Innovation Forum in the lecture hall area covers new tools for makers and embodied intelligence. On Dec 13, makers tell the story of a project in 15 minutes at Maker Open Mic. The weekend also includes 24 industry and hands-on workshops, from PCB badge painting to desktop CNC.",
+      zh: "在 151 个展位认识创客，体验近千件硬件作品。12 月 12 日，设计公社演讲区的创新论坛聚焦创作工具与具身智能。13 日的创客开放麦上，每位创客用 15 分钟讲述项目背后的故事。周末还有 24 场产业创新及互动体验工作坊，包括 PCB 徽章彩绘和桌面 CNC 加工。",
     },
-    hours: { en: "Dec 12 Innovation Forum, 09:30–12:00 and 14:00–17:00.", zh: "12 月 12 日创新论坛，09:30–12:00 和 14:00–17:00。" },
+    hours: { en: "Dec 12–13, 09:00–18:00. Exhibits 10:00–17:00 and Alpha Camp 10:00–18:00 both days. Innovation Forum Dec 12, 09:00–18:00.", zh: "12 月 12–13 日 09:00–18:00。两天的创客创新展均为 10:00–17:00，Alpha Camp 创客修行馆为 10:00–18:00。创新论坛于 12 月 12 日 09:00–18:00 举行。" },
     admission: { en: "The Innovation Forum welcomes walk-ins. The ¥599 Alpha Camp two-day pass includes lunch both days and a programmable badge. Pass holders can reserve workshops now. Register separately for Industry Innovation Workshops. Five are free and the Tuya Smart workshop costs ¥66.", zh: "创新论坛可直接到场。Alpha Camp 创客修行馆两日通票售价 599 元，含两天午餐及可编程徽章，持票人现可预约工作坊。产业创新工作坊须逐场报名，其中五场免费，涂鸦智能场收费 66 元。" },
     transit: { en: "Use Line 13 to Shigu, Exit B, for the Design Commune in Xili.", zh: "可乘地铁 13 号线至石鼓站 B 口，前往西丽设计公社。" },
     tips: [
@@ -58,6 +58,7 @@ export const makerEventDetails: Record<string, VisitInformation> = {
     ],
     related: ["chaihuo-makerspace", "akimbo-xili-design-commune"],
     references: [
+      { label: { en: "Visitor guide and opening hours", zh: "观展指南与开放时间" }, href: "https://www.shenzhenmakerfaire.com/2026/12/10/2-days-to-go-the-ultimate-visitors-guide-is-here/" },
       { label: { en: "Innovation Forum program", zh: "创新论坛议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/19/2026-innovation-forum-theme-and-speaker-lineup-revealed-maker-renaissance-a-new-world-for-makers-in-the-age-of-embodied-intelligence/" },
       { label: { en: "Industry Innovation Workshop program", zh: "产业创新工作坊议程" }, href: "https://www.shenzhenmakerfaire.com/2026/11/30/registration-open-industry-innovation-workshops-are-here-6-workshops-164-seats-learn-to-build-your-own-ai-product-hands-on/" },
       { label: { en: "Interactive workshop times and registration", zh: "互动体验工作坊时间与报名" }, href: "https://www.shenzhenmakerfaire.com/2026/12/09/3-days-to-go-18-interactive-experience-workshops-fun-for-both-adults-and-kids-come-get-hands-on-this-weekend-and-unlock-infinite-creativity/" },

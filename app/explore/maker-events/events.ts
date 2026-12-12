@@ -89,8 +89,8 @@ export const makerEvents: readonly MakerEvent[] = [
     mapQuery: "万科云设计公社",
     coordinates: [22.578900, 113.935418], // Vanke Design Commune
     description: {
-      en: "Meet the makers behind robots and open hardware projects. The Innovation Forum runs Dec 12, 09:30–12:00 and 14:00–17:00, at the Maker Garden Stage. Alpha Camp has 37 sessions over two days. Pass holders can reserve sessions now.",
-      zh: "看机器人和开源硬件展品，与创客交流。创新论坛于 12 月 12 日 09:30–12:00 和 14:00–17:00 在创客花园舞台举行。Alpha Camp 创客修行馆两天共安排 37 场活动，通票持有人现可预约。",
+      en: "Explore 151 booths and nearly 1,000 hardware projects. The fair runs 09:00–18:00 both days, with exhibits open 10:00–17:00. Catch the Innovation Forum on Dec 12 and Maker Open Mic on Dec 13.",
+      zh: "逛 151 个展位，体验近千件硬件作品。嘉年华两天均为 09:00–18:00，创客创新展开放时间为 10:00–17:00。12 月 12 日有创新论坛，13 日有创客开放麦。",
     },
     source: "https://www.shenzhenmakerfaire.com/",
   },

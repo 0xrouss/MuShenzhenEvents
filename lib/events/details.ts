@@ -25,6 +25,10 @@ const savedImages: Record<string, string> = eventFeed.images;
 const preferredDescriptionListings = new Set([
   "sola:3n2ya76yc543g", // Confirmed Huaqiu speakers and session topics
   "sola:3n3o74hinsazc", // Founders Pitch registration instructions for speakers and audience
+  "sola:3n3qrfucrw73d", // TapNow's required registration form
+  "sola:3n32efbnge5fj", // Vibe Jam submission rules and schedule
+  "sola:3n3o7se3kp2zc", // Updated room for the Dec 17 coffee mixer
+  "sola:3n32efbzimhfj", // SmallWOD admission instructions and Luma application link
 ]);
 
 export function getSavedEventImage(url: string | null) {

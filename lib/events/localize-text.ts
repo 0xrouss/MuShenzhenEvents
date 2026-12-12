@@ -57,6 +57,7 @@ const chineseTitles: Record<string, string> = {
   "Functional Age Test": "功能年龄测试",
   "Founders Breakfast Shenzhen #001 × muShenzhen: The Age of Wearable Agent": "创早深圳第 1 期 × muShenzhen：可穿戴智能体时代",
   "Founders Breakfast Shenzhen #002 × muShenzhen (Guest Speaker TBA)": "创早深圳第 2 期 × muShenzhen（主讲嘉宾待公布）",
+  "Founders Breakfast Shenzhen #002 × muShenzhen: Hunger Forgets: What It Takes to Build an AI That Remembers You": "创早深圳第 2 期 × muShenzhen：饥饿会淡忘，怎样让 AI 记住你？",
   "Founders Breakfast Morning Coffee Mixer × muShenzhen (Weekend Drop-In)": "创早深圳 · 晨间咖啡社交局（周末场）",
   "Founders Breakfast Morning Coffee Mixer × muShenzhen (AI Week Final)": "创早深圳 · 晨间咖啡社交局（人工智能周收官场）",
   "Inno100 Store Visit & Sunset Walk": "Inno100 门店探访与日落散步",
@@ -69,6 +70,15 @@ const chineseTitles: Record<string, string> = {
   "MAKERS BY DAY, RAVERS BY NIGHT, SPA-MAXXED 'TIL MORNING": "白天做创客，晚上去蹦迪 · Tenz Spa 深夜场",
   "Huaqiangbei Deals #1": "华强北淘货 · 第 1 场",
   "West Coast Swing: Connect, Play & Express Yourself": "西海岸摇摆舞：互动、即兴与表达",
+  "Hardware as Code: Design and implementation of Cyanotype": "硬件即代码：Cyanotype 的设计与实现",
+  "Special presentation by Daosheng Synbiology: Synthetic Biology Indigo Bodhi Bead Blue Dye Workshop": "Daosheng Synbiology 特别呈现：合成生物靛蓝菩提子染色工作坊",
+  "☯️ TAIJIQUAN & DAQIANG — The Martial Arts Experience": "☯️ 太极拳与大枪武艺 · 武术体验之晨",
+  "Embodied AI DIY Kits Popup": "具身智能 DIY 套件快闪摊位",
+  "MicroDuck Electronics — What Else Can We Build?": "MicroDuck 电子零件还能做什么？",
+  "Introduce your AI-related work! Intelligence Week Road show!": "智能周项目路演 · 来介绍你的 AI 作品！",
+  "SHEKOU GEOGRAPHIC CYCLING": "蛇口人文地理骑行",
+  "Western GTM Roast: From Shenzhen to the West, Selling Physical AI & Robotics": "欧美市场现场诊断：深圳的具身智能与机器人产品如何出海",
+  "Music Jam - Being a Music star in one hour": "Music Jam · 一小时成为音乐之星",
 };
 
 const titleSelections: Record<string, LocalizedText> = {
@@ -151,6 +161,52 @@ const titleSelections: Record<string, LocalizedText> = {
   "TapNow AI Short Film Creation Workshop /TapNow AI 短片创作 Workshop=": {
     en: "TapNow AI Short Film Workshop",
     zh: "TapNow AI 短片创作工作坊",
+  },
+  "TapNow AI Short Film Creation Workshop /TapNow AI 短片创作 Workshop": {
+    en: "TapNow AI Short Film Creation Workshop",
+    zh: "TapNow AI 短片创作工作坊",
+  },
+  "未来松 Creatorthon｜Launch 启动仪式": { en: "Creatorthon Launch", zh: "未来松 Creatorthon 启动仪式" },
+  "2026具身关键词 | 2026 Keywords in Embodied AI": { en: "2026 Keywords in Embodied AI", zh: "2026 具身关键词" },
+  "「Extra ¥255」Home dinner with a Shenzhen family 来深圳本地人家吃顿家常饭": {
+    en: "Home Dinner with a Shenzhen Family · Extra Fee ¥255",
+    zh: "来深圳本地人家吃顿家常饭 · 额外付费 255 元",
+  },
+  "Proof of Intelligence: AI 创新设计挑战赛 @muShenZhen": {
+    en: "Proof of Intelligence: AI Ideathon at muShenzhen",
+    zh: "Proof of Intelligence · muShenzhen AI 创新设计挑战赛",
+  },
+  "Lunch Break Reset: Save Your Neck & Shoulders/午间放松：拯救你的肩颈": {
+    en: "Lunch Break Reset: Save Your Neck & Shoulders",
+    zh: "午间放松：拯救你的肩颈",
+  },
+  "Let’s Build with Agents · Open Agent Day / 和 Agent 一起开工": {
+    en: "Let’s Build with Agents · Open Agent Day",
+    zh: "和 Agent 一起开工 · 开放智能体日",
+  },
+  "Shenzhen Through Your Eyes · 你眼中的深圳 | beer provided": {
+    en: "Shenzhen Through Your Eyes · Beer Provided",
+    zh: "你眼中的深圳 · 提供啤酒",
+  },
+  "muShenzhen Vibe Jam × CYTE: Build a Game in 8 Hours / 在深圳，8 小时做个游戏": {
+    en: "muShenzhen Vibe Jam × CYTE: Build a Game in 8 Hours",
+    zh: "muShenzhen Vibe Jam × CYTE · 在深圳，8 小时做个游戏",
+  },
+  "「FDE」Demo 挺酷，周一能用吗？Cool demo. Can we use it on Monday?": {
+    en: "FDE · Cool Demo. Can We Use It on Monday?",
+    zh: "「FDE」Demo 挺酷，周一能用吗？",
+  },
+  "AI ORACLE｜手造周易  当东方古老智慧遇见 AI 与开源硬件 / AI ORACLE | Build Your Own I Ching Device  Ancient Eastern Wisdom Meets AI & Open-Source Hardware": {
+    en: "AI Oracle · Build Your Own I Ching Device with Open-Source Hardware",
+    zh: "AI ORACLE · 手造周易：当东方古老智慧遇见 AI 与开源硬件",
+  },
+  "Cool Stuff That Ships | SmallWOD Open Mic · Shenzhen / 好产品，全球开箱：中外硬件创业者深圳见吗？": {
+    en: "Cool Stuff That Ships · SmallWOD Open Mic Shenzhen",
+    zh: "SmallWOD 深圳开放麦 · 好产品，全球开箱：中外硬件创业者深圳见吗？",
+  },
+  "Beyond Productivity: Personal Agents for a Better Life 超越生产力，让 Personal Agent 通向更好的生活": {
+    en: "Beyond Productivity: Personal Agents for a Better Life",
+    zh: "超越生产力，让 Personal Agent 通向更好的生活",
   },
   "硬件工作坊与黑客松 | 练八部金刚功，造修仙法器/Hardware Workshop & Hackathon | Practice Eight-Part Jin Gang Gong, Build a Cultivation Gadget": {
     en: "Hardware Workshop & Hackathon · Eight-Part Jin Gang Gong and Cultivation Gadgets",
@@ -242,6 +298,7 @@ const c2LoftRoomC = {
 };
 
 const locationSelections: Record<string, LocalizedText> = {
+  "TBA": { en: "Venue to be announced", zh: "地点待公布" },
   "Online": { en: "Online", zh: "线上" },
   "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园E栋101": {
     en: "SOGOOD Base, Room 101, Building E, Jingu Entrepreneurship Park, Longzhu 4th Road, Nanshan District, Shenzhen",
@@ -302,7 +359,7 @@ const locationSelections: Record<string, LocalizedText> = {
   },
   "C 动手现场 / Workshop Room": { en: "C Workshop Room, muShenzhen Hub", zh: "muShenzhen 主会场 · C 动手现场" },
   "D 软着陆 / Soft Room": { en: "D Soft Room, muShenzhen Hub", zh: "muShenzhen 主会场 · D 软着陆" },
-  "户外广场 Outdoor Plaza": { en: "Outdoor Plaza", zh: "户外广场" },
+  "户外广场 Outdoor Plaza": { en: "Outdoor Plaza, muShenzhen Hub", zh: "muShenzhen 主会场 · 户外广场" },
   "香蕉攀岩（华侨城欢乐时光店）": { en: "Banana Climbing, OCT PARK Happy Time", zh: "香蕉攀岩（华侨城欢乐时光店）" },
   "腾讯·前海企鹅岛 / Tencent Penguin Island": { en: "Tencent Penguin Island, Qianhai, Shenzhen", zh: "深圳前海 · 腾讯企鹅岛" },
   "KUDDO COFFEE（腾讯总部园区店）": { en: "KUDDO COFFEE, Tencent Headquarters Campus", zh: "KUDDO COFFEE（腾讯总部园区店）" },

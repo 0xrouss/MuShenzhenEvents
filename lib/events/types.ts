@@ -14,7 +14,7 @@ export type CalendarEvent = {
   startAt: string;
   endAt: string;
   allDay: boolean;
-  status: "scheduled" | "closed" | "cancelled";
+  status: "scheduled" | "pending" | "closed" | "cancelled";
   location: string | null;
   mapLocation?: EventMapLocation;
   imageUrl: string | null;
