@@ -22,7 +22,9 @@ const linkedEventUrls = [
   "https://luma.com/01mkdbpc", // AAIF Shenzhen meetup
   "https://luma.com/fptlcxty", // Founders Breakfast Shenzhen #002
   "https://luma.com/3vperchk", // INNOHUB's embodied AI meetup
+  "https://luma.com/hackquest-tfaj", // Proof of Intelligence AI Ideathon
   "https://luma.com/the-vuqr", // AI Week
+  "https://luma.com/the-8hzb", // TapNow AI short film workshop
 ];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([

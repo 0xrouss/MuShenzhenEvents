@@ -13,6 +13,16 @@ test("a bilingual title keeps its session and fee qualifiers in the chosen langu
   });
 });
 
+test("extra spaces in a listing title do not break the translation or change the original", () => {
+  const title = "REPPS × MU  BURPEE CHALLENGE  SHENZHEN EDITION ⚡";
+  const record = localizeListingText({ title, description: null });
+  assert.equal(record.original.title, title);
+  assert.deepEqual(record.titles, {
+    en: "REPPS × MU Burpee Challenge · Shenzhen Edition ⚡",
+    zh: "REPPS × MU 波比跳挑战赛 · 深圳站 ⚡",
+  });
+});
+
 test("archived original text stays intact when Markdown descriptions are split", () => {
   const original = {
     title: "Demo day / 演示日",

@@ -20,6 +20,7 @@ const confirmedPairs = new Map([
 const preferredVenueListings = new Set([
   "sola:3n3o74hinsazc", // Founders Pitch moved from Room B to Workshop Room C on Sola.
   "sola:3n3hguvda4ltc", // Founders Breakfast #001 specifies Room B.
+  "sola:3n4en63dkooz3", // The 14:30 agent panel specifies Space A within C2.
   "sola:3n4cazzuggkz3", // Western GTM Roast specifies Room B.
   "sola:3n3o7se3kp2zc", // The Dec 17 coffee mixer moved to Room B on Sola.
 ]);

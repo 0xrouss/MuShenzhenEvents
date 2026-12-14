@@ -18,8 +18,13 @@ const omittedEventIds = [
   "3n3hharnbaotc", // Dec 13 Hong Lok Club Farm trip
   "3n3o7ketkjbzc", // Superseded Dec 13 Founders Breakfast coffee mixer listing
   "3n3ojejpowwzc", // PCB workshop rescheduled for Dec 15, pending confirmation
+  "3n3tj3tcfktk3", // Dec 17 Tea and Qing
 ];
-// Meeting points and directions published in the listing descriptions.
+// Meeting points and directions from the listings. Use TBA only while the venue is empty.
+const printerStation = {
+  place: "Open Space · 3D Printer Station / 开放区 · 3D 打印站",
+  location: "3D Printer Station, Open Space, C2 Exhibition Hall, OCT-LOFT North / 华侨城创意文化园北区 C2 展厅开放区 · 3D 打印站",
+};
 const publishedVenueById = new Map<string, { location: string; place?: string; address?: string; href?: string }>([
   ["3n3eevo3xgj7z", { location: "muShenzhen Garage / muShenzhen 创客车库" }],
   ["3n3bnq6otvqyt", { location: "OCT-LOFT Creative Cultural Park, Shenzhen" }],
@@ -54,12 +59,10 @@ const publishedVenueById = new Map<string, { location: string; place?: string; a
     location: "AQILA Hot Spring & Spa (ground-floor lobby) / 阿奇拉汤泉一楼大堂",
     address: "阿奇拉汤泉",
   }],
-  ["3n4bnnagj4ez3", {
-    place: "Open Space · 3D Printer Station / 开放区 · 3D 打印站",
-    location: "3D Printer Station, Open Space, C2 Exhibition Hall, OCT-LOFT North / 华侨城创意文化园北区 C2 展厅开放区 · 3D 打印站",
-  }],
+  ["3n4bnnagj4ez3", printerStation],
+  ["3n4lqkc3swf5d", printerStation],
   ["3n4c7o57p46z3", {
-    place: "深圳市南山区高新南区粤兴一道9号（香港科技大学产学研大楼314-E） https://www.amap.com/place/B02F37WPFK",
+    place: "香港科技大学产学研大楼 314-E",
     location: "Room 314-E, HKUST Shenzhen IER Building, 9 Yuexing 1st Road, Nanshan / 深圳市南山区粤兴一道 9 号香港科技大学产学研大楼 314-E 室",
     href: "https://www.amap.com/place/B02F37WPFK",
   }],
@@ -76,6 +79,8 @@ const publishedVenueById = new Map<string, { location: string; place?: string; a
     location: "Shekou Value Factory, Nanshan, Shenzhen / 深圳市南山区蛇口价值工厂",
     address: "蛇口价值工厂",
   }],
+  ["3n4ehkoxet5z3", { location: "TBA" }], // Intelligence Week roadshow
+  ["3n4m6kzcuth5d", { location: "TBA" }], // Closing ceremony
 ]);
 
 type SolaEvent = {

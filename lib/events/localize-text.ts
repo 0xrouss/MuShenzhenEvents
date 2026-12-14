@@ -79,6 +79,7 @@ const chineseTitles: Record<string, string> = {
   "SHEKOU GEOGRAPHIC CYCLING": "蛇口人文地理骑行",
   "Western GTM Roast: From Shenzhen to the West, Selling Physical AI & Robotics": "欧美市场现场诊断：深圳的具身智能与机器人产品如何出海",
   "Music Jam - Being a Music star in one hour": "Music Jam · 一小时成为音乐之星",
+  "Embedded-Debug / Board-Bringup Tools and Tips": "嵌入式开发与新板调试工具及技巧",
 };
 
 const titleSelections: Record<string, LocalizedText> = {
@@ -184,6 +185,42 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "Let’s Build with Agents · Open Agent Day",
     zh: "和 Agent 一起开工 · 开放智能体日",
   },
+  "Let’s Build with Agents · Open Agent Day / 和 Agent 一起开工-Clawhunt co-host": {
+    en: "Let’s Build with Agents · Open Agent Day · Co-hosted by ClawHunt",
+    zh: "和 Agent 一起开工 · 开放智能体日 · ClawHunt 联合主办",
+  },
+  "From Public Goods to Sovereign Computing: GCC's Exploration of Open Hardware 从公共物品到自主计算：GCC 的开源硬件探索": {
+    en: "From Public Goods to Sovereign Computing: GCC’s Exploration of Open Hardware",
+    zh: "从公共物品到自主计算：GCC 的开源硬件探索",
+  },
+  "GCC x muShenzhen｜PQ and PPQAI": {
+    en: "GCC × muShenzhen · PQ and PPQAI",
+    zh: "GCC × muShenzhen · PQ 与 PPQAI",
+  },
+  "REPPS × MU BURPEE CHALLENGE SHENZHEN EDITION ⚡": {
+    en: "REPPS × MU Burpee Challenge · Shenzhen Edition ⚡",
+    zh: "REPPS × MU 波比跳挑战赛 · 深圳站 ⚡",
+  },
+  "Aì语言 Lets visualize Aì: Connecting Corner 相亲": {
+    en: "Connecting Corner · Let’s Visualize Aì · The Language of Love",
+    zh: "相亲角 · 让爱具象化 · 爱的语言",
+  },
+  "Aì爱｜lets visualize Aì(love)-Connecting Corner Xiangqin": {
+    en: "Connecting Corner · Let’s Visualize Aì (Love)",
+    zh: "相亲角 · 让爱具象化 · Aì 爱",
+  },
+  "Aì的具象化｜lets visualize Aì - Connecting Corner Xiangqin": {
+    en: "Connecting Corner · Let’s Visualize Aì",
+    zh: "相亲角 · 爱的具象化",
+  },
+  "GCC 文化活动｜京剧练习与学习工作坊 / Peking Opera Practicing and Learning Workshop": {
+    en: "GCC Cultural Workshop · Learn and Practice Peking Opera",
+    zh: "GCC 文化活动 · 京剧练习与学习工作坊",
+  },
+  "3D Printing Workshop · Session 2 · FDM + SLA / 3D 打印入门工作坊 · 第二场": {
+    en: "3D Printing Workshop · Session 2 · FDM + SLA",
+    zh: "3D 打印入门工作坊 · 第二场 · FDM 与 SLA",
+  },
   "Shenzhen Through Your Eyes · 你眼中的深圳 | beer provided": {
     en: "Shenzhen Through Your Eyes · Beer Provided",
     zh: "你眼中的深圳 · 提供啤酒",
@@ -196,7 +233,7 @@ const titleSelections: Record<string, LocalizedText> = {
     en: "FDE · Cool Demo. Can We Use It on Monday?",
     zh: "「FDE」Demo 挺酷，周一能用吗？",
   },
-  "AI ORACLE｜手造周易  当东方古老智慧遇见 AI 与开源硬件 / AI ORACLE | Build Your Own I Ching Device  Ancient Eastern Wisdom Meets AI & Open-Source Hardware": {
+  "AI ORACLE｜手造周易 当东方古老智慧遇见 AI 与开源硬件 / AI ORACLE | Build Your Own I Ching Device Ancient Eastern Wisdom Meets AI & Open-Source Hardware": {
     en: "AI Oracle · Build Your Own I Ching Device with Open-Source Hardware",
     zh: "AI ORACLE · 手造周易：当东方古老智慧遇见 AI 与开源硬件",
   },
@@ -207,6 +244,10 @@ const titleSelections: Record<string, LocalizedText> = {
   "Beyond Productivity: Personal Agents for a Better Life 超越生产力，让 Personal Agent 通向更好的生活": {
     en: "Beyond Productivity: Personal Agents for a Better Life",
     zh: "超越生产力，让 Personal Agent 通向更好的生活",
+  },
+  "硬件工作坊与黑客松 | 练八部金刚功，造修仙法器/Hardware Workshop & Hackathon | Practice Jin Gang Gong, Build a Cultivation Gadget": {
+    en: "Hardware Workshop & Hackathon · Practice Jin Gang Gong, Build a Cultivation Gadget",
+    zh: "硬件工作坊与黑客松 · 练八部金刚功，造修仙法器",
   },
   "硬件工作坊与黑客松 | 练八部金刚功，造修仙法器/Hardware Workshop & Hackathon | Practice Eight-Part Jin Gang Gong, Build a Cultivation Gadget": {
     en: "Hardware Workshop & Hackathon · Eight-Part Jin Gang Gong and Cultivation Gadgets",
@@ -296,6 +337,10 @@ const c2LoftRoomC = {
   en: "Room C, C2 Loft, OCT-LOFT North, Shenzhen",
   zh: "深圳市南山区华侨城创意文化园北区 C2 展厅 · C 室",
 };
+const paxini = {
+  en: "PaXini, Qiancheng Center (Bao’an Daqianli), Xinhu Road and Haicheng Road, Bao’an District, Shenzhen",
+  zh: "帕西尼 · 深圳市宝安区新湖路与海城路交汇处，前城中心（宝安大仟里）",
+};
 
 const locationSelections: Record<string, LocalizedText> = {
   "TBA": { en: "Venue to be announced", zh: "地点待公布" },
@@ -370,6 +415,10 @@ const locationSelections: Record<string, LocalizedText> = {
     en: "Seeed Studio, Building B17, Hengfeng Industrial City, Bao’an, Shenzhen",
     zh: "深圳市宝安区恒丰工业城 B17 栋 · Seeed Studio",
   },
+  "恒丰工业城B17栋": {
+    en: "Seeed Studio, Building B17, Hengfeng Industrial City, 739 Zhoushi Road, Bao’an, Shenzhen",
+    zh: "Seeed Studio · 深圳市宝安区洲石路 739 号恒丰工业城 B17 栋",
+  },
   "宝安区航城街道鹤洲社区洲石路739号恒丰工业城": {
     en: "Seeed Studio, Hengfeng Industrial City, 739 Zhoushi Road, Hezhou, Hangcheng, Bao’an, Shenzhen",
     zh: "Seeed Studio · 深圳市宝安区航城街道鹤洲社区洲石路 739 号恒丰工业城",
@@ -392,9 +441,15 @@ const locationSelections: Record<string, LocalizedText> = {
     en: "OIL Club, 11A, Ground Floor, Tairan Mansion, Tairan 8th Road, Futian District, Shenzhen",
     zh: "OIL Club 油 · 深圳市福田区泰然八路泰然大厦首层 11A",
   },
-  "广东省深圳市宝安区新湖路与海城路交汇处前城中心(宝安大仟里)": {
-    en: "PaXini, Qiancheng Center (Bao’an Daqianli), Xinhu Road and Haicheng Road, Bao’an District, Shenzhen",
-    zh: "帕西尼 · 深圳市宝安区新湖路与海城路交汇处，前城中心（宝安大仟里）",
+  "广东省深圳市宝安区新湖路与海城路交汇处前城中心(宝安大仟里)": paxini,
+  "前城中心（宝安大仟里）": paxini,
+  "深圳·M5Stack / M5Stack": {
+    en: "M5Stack, Area A, Expo Bay South Coast, Bao’an, Shenzhen (140 m from Shenzhen World South Metro Exit C)",
+    zh: "M5Stack · 深圳市宝安区会展湾南岸广场 A 区（国展南地铁站 C 口步行 140 米）",
+  },
+  "深圳·智航无人机 / Zhihang Drone Company": {
+    en: "Zhihang Drone Company, 5/F, Building E, Hongwei Industrial Park, 6 Liuxian 3rd Road, Bao’an, Shenzhen",
+    zh: "智航无人机 · 深圳市宝安区新安街道兴东社区 70 区留仙三路 6 号鸿威工业区 E 栋 5 楼",
   },
   "xTool · 南山智城 A2 栋 7 楼": {
     en: "Meet at xTool, 7/F, Building A2, Nanshan Zhicheng, Shenzhen",
@@ -419,7 +474,7 @@ function translatedPair(value: string): { en: string; zh: string } | null {
 }
 
 export function splitTitle(original: string): LocalizedText {
-  const title = original.replaceAll("\u200B", "").trim();
+  const title = original.replaceAll("\u200B", "").replace(/\s+/gu, " ").trim();
   if (Object.hasOwn(titleSelections, title)) return titleSelections[title];
   if (Object.hasOwn(chineseTitles, title)) return { en: title, zh: chineseTitles[title] };
 
