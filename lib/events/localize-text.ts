@@ -80,9 +80,48 @@ const chineseTitles: Record<string, string> = {
   "Western GTM Roast: From Shenzhen to the West, Selling Physical AI & Robotics": "欧美市场现场诊断：深圳的具身智能与机器人产品如何出海",
   "Music Jam - Being a Music star in one hour": "Music Jam · 一小时成为音乐之星",
   "Embedded-Debug / Board-Bringup Tools and Tips": "嵌入式开发与新板调试工具及技巧",
+  "Inside a DIY MicroDuck — Wiring Guide": "拆开 DIY MicroDuck · 机器人内部走线指南",
+  "Testing Full-Body Zeroing Jigs for a DIY MicroDuck": "DIY MicroDuck 全身关节归零夹具测试",
+  "How Do Mini Robots Celebrate Christmas in Shenzhen?": "迷你机器人在深圳怎么过圣诞节？",
+  "Human Flourishing: A Private Cultural Tour": "人文与创造力 · 玛丝菲尔总部私人文化之旅",
+  "Thursday Tea, Friday Wee": "周四品茶，周五畅快",
+  "Martial Stew: Meeting Chinese Sword and Spear Across Dynasties @ MuShenzhen": "武术乱炖 · 与历代中国剑枪相遇",
+  "IOSF × INNO100 Afterparty": "IOSF × INNO100 交流派对",
 };
 
 const titleSelections: Record<string, LocalizedText> = {
+  "Bachata Lesson & dancing in Futian -": {
+    en: "Bachata Lesson & Dancing in Futian",
+    zh: "福田巴恰塔舞入门课与舞会",
+  },
+  "Human–AI Collaboration · When AI Agents Become Clinical Scientists / 人机协作·当AI Agent成为临床科学家": {
+    en: "Human–AI Collaboration · When AI Agents Become Clinical Scientists",
+    zh: "人机协作 · 当 AI Agent 成为临床科学家",
+  },
+  "[Registration closed] (extra fee) Pony.ai Showroom Tour / 小马智行公司展厅参访": {
+    en: "Pony.ai Showroom Tour · Extra Fee",
+    zh: "小马智行公司展厅参访 · 额外付费",
+  },
+  "Beyond Software Delivery: The Essence and Future of FDE 超越软件交付：FDE 的本质与未来": {
+    en: "Beyond Software Delivery: The Essence and Future of FDE",
+    zh: "超越软件交付：FDE 的本质与未来",
+  },
+  "Founders Breakfast Shenzhen #003 × muShenzhen: My Start-up 4-word Formula: Focus, Perfection, Word-of-mouth, Speed": {
+    en: "Founders Breakfast Shenzhen #003 × muShenzhen · My Start-up Formula: Focus, Perfection, Word of Mouth, Speed",
+    zh: "创早深圳第 3 期 × muShenzhen · 创业的四个关键词：专注、极致、口碑、快",
+  },
+  "Came for muShenzhen. Stay for Shenzhen- Visas, Work Permits & Startup Opportunities in Nanshan 因 muShenzhen 而来，为深圳而留——南山签证、工作许可与创业机遇": {
+    en: "Came for muShenzhen. Stay for Shenzhen · Visas, Work Permits & Startup Opportunities in Nanshan",
+    zh: "因 muShenzhen 而来，为深圳而留 · 南山签证、工作许可与创业机遇",
+  },
+  "GCC × muShenzhen｜Who Gets the Grant? A Live Public-Goods Funding Experiment": {
+    en: "GCC × muShenzhen · Who Gets the Grant? A Live Public-Goods Funding Experiment",
+    zh: "GCC × muShenzhen · 谁能获得资助？一场公共物品资助现场实验",
+  },
+  "muShenzhen DAY 20｜趁这座城还在，来见一面吧！ · Last Day, Come Play!": {
+    en: "muShenzhen Day 20 · Last Day, Come Play!",
+    zh: "muShenzhen 第 20 天 · 趁这座城还在，来见一面吧！",
+  },
   "muShenzhen Opening｜来深圳，造未来": { en: "muShenzhen Opening Ceremony", zh: "muShenzhen 开幕仪式" },
   "Claw Hack Shenzhen (OpenClaw黑客松与工作坊)": { en: "Claw Hack Shenzhen · OpenClaw Hackathon & Workshop", zh: "深圳 Claw Hack · OpenClaw 黑客松与工作坊" },
   "ClawCon Shenzhen 深圳｜Main Event 龙虾嘉年华": { en: "ClawCon Shenzhen · Main Event", zh: "ClawCon 深圳 · 龙虾嘉年华" },
@@ -344,6 +383,10 @@ const paxini = {
 
 const locationSelections: Record<string, LocalizedText> = {
   "TBA": { en: "Venue to be announced", zh: "地点待公布" },
+  "Vine Cafe Bistro藤蔓花园餐吧": {
+    en: "Vine Cafe Bistro, Unit 154, Shopping Park North, Futian (beside Shopping Park Metro Exit B)",
+    zh: "藤蔓花园餐吧 · 深圳市福田区城建购物公园北园 154 号（购物公园地铁站 B 口旁）",
+  },
   "Online": { en: "Online", zh: "线上" },
   "SOGOOD 玩物壮志基地，深圳市南山区龙珠四路金谷创业园E栋101": {
     en: "SOGOOD Base, Room 101, Building E, Jingu Entrepreneurship Park, Longzhu 4th Road, Nanshan District, Shenzhen",

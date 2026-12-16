@@ -17,7 +17,6 @@ const omittedEventIds = [
   "3n3liuvpzyxw7", // Dec 11 Garage Design Sprint
   "3n3hharnbaotc", // Dec 13 Hong Lok Club Farm trip
   "3n3o7ketkjbzc", // Superseded Dec 13 Founders Breakfast coffee mixer listing
-  "3n3ojejpowwzc", // PCB workshop rescheduled for Dec 15, pending confirmation
   "3n3tj3tcfktk3", // Dec 17 Tea and Qing
 ];
 // Meeting points and directions from the listings. Use TBA only while the venue is empty.
@@ -76,11 +75,29 @@ const publishedVenueById = new Map<string, { location: string; place?: string; a
   }],
   ["3n3r42v2q7wln", {
     place: "价值工厂 / Value Factory",
-    location: "Shekou Value Factory, Nanshan, Shenzhen / 深圳市南山区蛇口价值工厂",
-    address: "蛇口价值工厂",
+    location: "Shekou Value Factory, 8 Haiwan Road, Nanshan, Shenzhen / 深圳市南山区海湾路 8 号蛇口价值工厂",
+    address: "深圳市南山区海湾路8号蛇口价值工厂",
+    href: "https://ditu.amap.com/place/B0FFFQ2S6Z",
+  }],
+  ["3n4ompkizpuoi", {
+    place: "Meeting Point : (Sharp 9:45AM)📍Marisfrolg Pavilion, West Gate(西门)",
+    location: "Marisfrolg Mansion, West Gate, Longhua (meet by 09:30) / 深圳市龙华区玛丝菲尔大厦西门（09:30 前集合）",
+    address: "玛丝菲尔大厦(西门)",
+    href: "https://surl.amap.com/1pfJOQihfaV",
+  }],
+  ["3n4mqcgp7ot5d", {
+    place: "West Plaza, Link CentralWalk (PLAY X)",
+    location: "PLAY X, West Plaza, Level G, Link CentralWalk, 3 Fuhua 1st Road, Futian / 福田区福华一路 3 号领展中心城 G 层西广场 PLAY X",
+    address: "深圳市福田区福华一路3号领展中心城G层西广场",
+    href: "https://www.amap.com/place/B0M6LP4RUZ",
   }],
   ["3n4ehkoxet5z3", { location: "TBA" }], // Intelligence Week roadshow
-  ["3n4m6kzcuth5d", { location: "TBA" }], // Closing ceremony
+  ["3n3oeknhgbbzc", {
+    place: "前城中心（宝安大仟里）",
+    location: "PaXini at Qiancheng Center (Bao’an Daqianli), then OneRobotics, Bao’an, Shenzhen / 深圳市宝安区前城中心（宝安大仟里）帕西尼展厅，随后前往卧安机器人",
+    address: "广东省深圳市宝安区新湖路与海城路交汇处前城中心(宝安大仟里)",
+  }],
+  ["3n4m6kzcuth5d", { location: "华侨城创意文化园北区C2展厅" }], // Closing ceremony poster and Day 20 program
 ]);
 
 type SolaEvent = {
@@ -99,7 +116,7 @@ type SolaEvent = {
 
 type SolaPage = {
   data: SolaEvent[];
-  meta: { page: number; next_page: number | null };
+  meta: { page: number; next_page: number | null; total?: number };
 };
 
 function amapShareUrl(value: string | undefined) {
@@ -145,12 +162,10 @@ function readSolaEvent(event: SolaEvent): SourceEvent | null {
   };
 }
 
-export async function fetchSolaEvents(): Promise<SourceEvent[]> {
-  const events: SourceEvent[] = [];
-  const signal = AbortSignal.timeout(15_000);
-
+async function fetchGroupPages(rows: Map<string, SolaEvent>, limit: number, signal: AbortSignal) {
+  let total: number | undefined;
   for (let page: number | null = 1; page !== null;) {
-    const query = new URLSearchParams({ group_id: GROUP_NAME, page: String(page), limit: "100" });
+    const query = new URLSearchParams({ group_id: GROUP_NAME, page: String(page), limit: String(limit) });
     const response = await fetch(`${SOLA_EVENTS_URL}?${query}`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
@@ -170,12 +185,28 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
       throw new Error(`Sola returned invalid pagination for events page ${page}`);
     }
 
-    for (const event of payload.data) {
-      const listing = readSolaEvent(event);
-      if (listing) events.push(listing);
-    }
-
+    total = payload.meta.total;
+    for (const event of payload.data) rows.set(event.id, event);
     page = nextPage;
+  }
+  return total;
+}
+
+export async function fetchSolaEvents(): Promise<SourceEvent[]> {
+  const signal = AbortSignal.timeout(15_000);
+  const rows = new Map<string, SolaEvent>();
+  // Sessions with the same start time can trade places across page boundaries.
+  // Compare all IDs before filtering and retry with different boundaries if any were skipped.
+  const pageSize = 200;
+  const total = await fetchGroupPages(rows, pageSize, signal);
+  if (total !== undefined && rows.size < total) {
+    const expected = await fetchGroupPages(rows, Math.min(total, pageSize - 1), signal);
+    if (rows.size < (expected ?? total)) throw new Error("Sola returned an incomplete group calendar");
+  }
+  const events: SourceEvent[] = [];
+  for (const event of rows.values()) {
+    const listing = readSolaEvent(event);
+    if (listing) events.push(listing);
   }
 
   const missing = omittedEventIds.filter((id) => !events.some((event) => event.id === `sola:${id}`));
@@ -184,7 +215,7 @@ export async function fetchSolaEvents(): Promise<SourceEvent[]> {
       const response = await fetch(`${SOLA_EVENTS_URL}/${id}?include_participants=false`, {
         headers: { Accept: "application/json" },
         cache: "no-store",
-        signal: AbortSignal.timeout(5_000),
+        signal,
       });
       if (!response.ok) throw new Error(`Sola event returned HTTP ${response.status}`);
       const event = (await response.json()) as SolaEvent;

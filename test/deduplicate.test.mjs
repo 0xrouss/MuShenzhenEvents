@@ -77,3 +77,16 @@ test("an ambiguous match keeps every listing available", () => {
     [originals[0].url], [originals[1].url], [originals[2].url],
   ]);
 });
+
+test("Founders Breakfast keeps its calendar ID while showing the updated Sola talk, poster and room", () => {
+  const luma = listing("luma", "evt-Q91PEWCpTbxoM9S", "Coffee Mixer", { location: "Room C", imageUrl: "mixer.jpg" });
+  const sola = listing("sola", "3n3o7se3kp2zc", "Founders Breakfast Shenzhen #003", { location: "Room B", imageUrl: "talk.jpg" });
+  const events = deduplicateEvents([sola, luma]);
+  assert.equal(events.length, 1);
+  const [event] = events;
+  assert.equal(event.id, luma.id);
+  assert.equal(event.title, sola.title);
+  assert.equal(event.location, sola.location);
+  assert.equal(event.imageUrl, sola.imageUrl);
+  assert.deepEqual(event.listings.map(({ title }) => title), [sola.title, luma.title]);
+});

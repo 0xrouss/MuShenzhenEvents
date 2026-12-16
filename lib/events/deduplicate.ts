@@ -15,14 +15,14 @@ const confirmedPairs = new Map([
   ["sola:3n32efb2o2efj", "luma:evt-21bGDTwIJBzAb5I"], // Proof of Intelligence AI Ideathon
   ["sola:3n3o7ketkjbzc", "luma:evt-qS8OavmJHN1VijX"], // Dec 13 Founders Breakfast coffee mixer
   ["sola:3n3qrfucrw73d", "luma:evt-fdLyYcq82ggtdus"], // TapNow short film workshop
-  ["sola:3n3o7se3kp2zc", "luma:evt-Q91PEWCpTbxoM9S"], // Dec 17 Founders Breakfast coffee mixer
+  ["sola:3n3o7se3kp2zc", "luma:evt-Q91PEWCpTbxoM9S"], // Dec 17 Founders Breakfast #003
 ]);
 const preferredVenueListings = new Set([
   "sola:3n3o74hinsazc", // Founders Pitch moved from Room B to Workshop Room C on Sola.
   "sola:3n3hguvda4ltc", // Founders Breakfast #001 specifies Room B.
   "sola:3n4en63dkooz3", // The 14:30 agent panel specifies Space A within C2.
   "sola:3n4cazzuggkz3", // Western GTM Roast specifies Room B.
-  "sola:3n3o7se3kp2zc", // The Dec 17 coffee mixer moved to Room B on Sola.
+  "sola:3n3o7se3kp2zc", // The Dec 17 talk moved to Room B on Sola.
 ]);
 
 function comparableTitle(title: string): string {
@@ -106,14 +106,19 @@ export function deduplicateEvents(events: SourceEvent[]): ScheduleEvent[] {
     const other = matches.get(event);
     const { externalUrl: _externalUrl, ...primary } = event;
     const venue = other?.location && preferredVenueListings.has(other.id) ? other : event;
+    // Sola replaced the generic coffee mixer with the speaker announcement and poster.
+    // Keep the calendar ID and times stable while using the updated listing first.
+    const listings = other ? [event, other] : [event];
+    if (other?.id === "sola:3n3o7se3kp2zc") listings.reverse();
     if (venue !== event) delete primary.mapLocation;
     const mapLocation = venue.mapLocation ?? (!venue.location || venue.location === other?.location ? other?.mapLocation : undefined);
     return {
       ...primary,
+      title: listings[0].title,
       location: venue.location ?? other?.location ?? null,
       ...(mapLocation && { mapLocation }),
-      imageUrl: event.imageUrl ?? other?.imageUrl ?? null,
-      listings: other ? [listingDetails(event), listingDetails(other)] : [listingDetails(event)],
+      imageUrl: listings[0].imageUrl ?? listings[1]?.imageUrl ?? null,
+      listings: listings.map(listingDetails),
     };
   });
 }

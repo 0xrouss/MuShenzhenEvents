@@ -25,6 +25,9 @@ const linkedEventUrls = [
   "https://luma.com/hackquest-tfaj", // Proof of Intelligence AI Ideathon
   "https://luma.com/the-vuqr", // AI Week
   "https://luma.com/the-8hzb", // TapNow AI short film workshop
+  "https://luma.com/the-i8e5", // Open Agent Day
+  "https://luma.com/the-yt4c", // How Agents Deliver Real Work
+  "https://luma.com/the-sfl7", // Vibe Jam
 ];
 const c2ExhibitionHall = "华侨城创意文化园北区C2展厅";
 const publishedVenueById = new Map<string, { feed: string | null; page?: string; venue: string }>([
@@ -40,6 +43,10 @@ const publishedVenueById = new Map<string, { feed: string | null; page?: string;
   ["evt-S8Qdnx8xM1fNh8Z", { feed: "华侨城创意文化园", page: "华侨城创意文化园", venue: "B 小剧场 / Small event space" }],
   ["evt-AUvNkaiDvj8wMQd", { feed: null, venue: "Main entrance, Sea World Culture and Arts Center, Shekou / 蛇口海上世界文化艺术中心正门" }],
   ["evt-nF1aVBdWPMg3CiA", { feed: "C2, OCT-LOFT Creative Culture Park, Nanshan", venue: c2ExhibitionHall }],
+  ["evt-V6j1iwwrLOicz5K", {
+    feed: "Shenzhen, China",
+    venue: "INNO100, Level 1, North Hall, Shenzhen Bay Culture Square, Nanshan (northeast entrance near Talent Park) / 深圳市南山区深圳湾文化广场北馆 L1 层 INNO100（东北门，近人才公园）",
+  }],
 ]);
 
 function toTimestamp(time: InstanceType<typeof ICAL.Time>): string {
